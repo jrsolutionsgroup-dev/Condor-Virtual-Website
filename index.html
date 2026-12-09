@@ -182,7 +182,7 @@
           </a>
         </div>
 
-        <!-- Clean Live vAOMS Telemetry Strip (Soft Rounded Container, No Grids) -->
+        <!-- Clean Live vAOMS Telemetry Strip -->
         <div class="pt-8">
           <div class="rounded-3xl bg-white dark:bg-condor-darkCard shadow-warm px-6 py-7 sm:px-10 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-8">
             <div class="text-left space-y-1">
@@ -219,7 +219,7 @@
       </div>
     </section>
 
-    <!-- Editorial Operations Overview (Soft, Spacious & Uncluttered) -->
+    <!-- Editorial Operations Overview -->
     <section id="operations" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-5xl mx-auto space-y-14">
         <div class="max-w-2xl space-y-4">
@@ -234,7 +234,6 @@
           </p>
         </div>
 
-        <!-- Clean 3-Column Feature Flow (Soft Rounded Cards without Harsh Borders) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 shadow-warm space-y-4">
             <div class="w-11 h-11 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 flex items-center justify-center text-condor-espresso dark:text-condor-beach">
@@ -281,11 +280,10 @@
       </div>
     </section>
 
-    <!-- Flight Deck EFB Showcase (Warm Dark Rounded Stage) -->
+    <!-- Flight Deck EFB Showcase -->
     <section id="efb" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto rounded-[32px] bg-[#1A1816] text-stone-100 p-7 sm:p-12 lg:p-14 shadow-warmLg overflow-hidden relative">
         
-        <!-- Header & Pill View Switcher -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="max-w-2xl space-y-3">
             <span class="inline-block px-3.5 py-1 rounded-full bg-condor-beach/15 text-condor-beach font-display text-xs font-semibold">
@@ -295,367 +293,422 @@
               Your whole flight. One EFB.
             </h2>
             <p class="text-stone-400 text-sm sm:text-base leading-relaxed" data-i18n="efb_desc">
-              Built for Condor Virtual pilots by JR Sim Solutions. Access your SimBrief OFP, interactive checklists, live weather, Navigraph/Lido charts, and Hoppie ACARS right in your browser on PC, tablet, or phone.
+              Built for Condor Virtual pilots by JR Sim Solutions. Access SimBrief OFPs, interactive checklists, live METAR/ATIS/NOTAMs, Hoppie ACARS &amp; CPDLC, and your personal logbook on PC, tablet, or phone.
             </p>
           </div>
 
-          <!-- Rounded Pill Switcher -->
-          <div class="inline-flex rounded-full bg-stone-900 p-1.5 self-start font-display text-xs font-semibold">
-            <button type="button" onclick="switchEfbSnapshot('banner')" id="efb-tab-banner" class="px-4 py-2 rounded-full bg-condor-beach text-condor-espresso transition-all" data-i18n="efb_tab_overview">
-              Suite Overview
+          <div class="inline-flex flex-wrap items-center gap-1.5 bg-white/5 p-1.5 rounded-full self-start lg:self-end" role="tablist">
+            <button type="button" onclick="switchEfbView('suite')" id="efb-tab-suite" class="px-4 py-2 rounded-full text-xs font-display font-semibold bg-condor-beach text-condor-espresso transition-all" data-i18n="efb_tab1">
+              Multi-Device Suite
             </button>
-            <button type="button" onclick="switchEfbSnapshot('desktop')" id="efb-tab-desktop" class="px-4 py-2 rounded-full text-stone-400 hover:text-white transition-all" data-i18n="efb_tab_desktop">
-              Flight Deck
+            <button type="button" onclick="switchEfbView('desktop')" id="efb-tab-desktop" class="px-4 py-2 rounded-full text-xs font-display font-semibold text-stone-300 hover:text-white transition-all" data-i18n="efb_tab2">
+              Flight Deck App
             </button>
-            <button type="button" onclick="switchEfbSnapshot('mobile')" id="efb-tab-mobile" class="px-4 py-2 rounded-full text-stone-400 hover:text-white transition-all" data-i18n="efb_tab_mobile">
-              Mobile View
+            <button type="button" onclick="switchEfbView('mobile')" id="efb-tab-mobile" class="px-4 py-2 rounded-full text-xs font-display font-semibold text-stone-300 hover:text-white transition-all" data-i18n="efb_tab3">
+              Mobile Companion
             </button>
           </div>
         </div>
 
-        <!-- SNAPSHOT 1: Suite Overview -->
-        <div id="efb-view-banner" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-5 space-y-6">
-            <svg class="h-9 w-auto text-condor-beach" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <text x="2" y="54" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-0.04em">condor</text>
-              <text x="118" y="82" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.02em">virtual</text>
-              <g transform="translate(226, 8)">
-                <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="4.5" />
-                <path d="M13 31H32L30 36.5H23L65 61V69L13 31Z" fill="currentColor" />
-                <path d="M40 31H69L50 49L45.5 44.5L56.5 36.5H40C37.5 36.5 36 38 36 40.5L31.5 37.5C32.5 33.2 35.8 31 40 31Z" fill="currentColor" />
-              </g>
-            </svg>
-
-            <p class="text-sm sm:text-base text-stone-300 leading-relaxed" data-i18n="efb_banner_copy">
-              OFP, checklists, live weather, ACARS and your logbook, built for Condor Virtual pilots. On your PC, tablet or phone.
-            </p>
-
-            <div class="flex flex-wrap gap-2 text-xs font-medium text-stone-200">
-              <span class="px-3.5 py-1.5 rounded-full bg-stone-800/90">SimBrief OFP</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-stone-800/90" data-i18n="pill_checklists">Interactive Checklists</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-stone-800/90">METAR • ATIS • NOTAMs</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-stone-800/90">Hoppie ACARS &amp; CPDLC</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-stone-800/90" data-i18n="pill_logbook">Logbook &amp; Stats</span>
-            </div>
-
-            <div class="pt-2">
-              <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-condor-beach hover:bg-condor-beachHover text-condor-espresso font-display font-bold text-sm transition-colors">
-                <span data-i18n="efb_cta">Available for vCFG Pilots</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Softly Rounded EFB Mockup Snapshot -->
-          <div class="lg:col-span-7 relative">
-            <div class="rounded-2xl bg-[#23211E] p-5 shadow-2xl space-y-4">
-              <div class="flex items-center justify-between gap-2 text-[11px] text-stone-400 overflow-x-auto pb-2 border-b border-stone-800">
-                <div class="flex items-center gap-3.5 whitespace-nowrap">
-                  <span class="text-condor-beach font-display font-bold">condor virtual</span>
-                  <span class="text-white font-semibold">Home</span>
-                  <span>Checklists</span>
-                  <span>OFP</span>
-                  <span>Weather</span>
-                  <span>Charts</span>
-                  <span>ACARS</span>
+        <!-- EFB Snapshot Display Container -->
+        <div class="rounded-3xl bg-[#121110] border border-white/10 overflow-hidden shadow-2xl">
+          
+          <!-- VIEW 1: Multi-Device Suite -->
+          <div id="efb-view-suite" class="p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5 space-y-5">
+                <div class="flex items-center gap-2.5 text-condor-beach">
+                  <span class="font-display font-extrabold text-2xl tracking-tight">condor</span>
+                  <span class="font-display font-bold text-sm">virtual</span>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-condor-island/20 text-condor-island font-semibold text-[10px] whitespace-nowrap">Refresh OFP</span>
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-display text-base font-bold text-condor-beach">Welcome aboard</p>
-                  <p class="text-xs text-stone-400">Condor Virtual • Flight Deck EFB</p>
-                </div>
-                <div class="flex items-center gap-2 tabular text-xs">
-                  <span class="px-3 py-1 rounded-full bg-stone-900 text-stone-200 font-semibold" id="efb-utc-clock">13:19 UTC</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  Your whole flight.<br/><span class="text-condor-beach">One EFB.</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed" data-i18n="efb_banner_copy">
+                  OFP, checklists, live weather, ACARS and your logbook, built for Condor Virtual pilots. Works directly in your browser on PC, tablet, or phone—no install file needed.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">SimBrief OFP</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">Interactive Checklists</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">METAR • ATIS • NOTAMs</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">Hoppie ACARS &amp; CPDLC</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">Logbook &amp; Stats</span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="sm:col-span-2 p-4 rounded-2xl bg-[#1A1816] space-y-3">
-                  <div class="flex items-center justify-between text-xs text-stone-400">
-                    <span>Current flight</span>
-                    <span class="text-condor-beach font-semibold">CFG1253</span>
-                  </div>
-                  <div class="font-display text-xl font-extrabold text-white">
-                    EDDF <span class="text-condor-beach mx-1">→</span> GCLP
-                  </div>
-                  <div class="grid grid-cols-3 gap-2 text-xs tabular">
-                    <div class="p-2 rounded-xl bg-stone-900/90">
-                      <span class="block text-[10px] text-stone-500">Aircraft</span>
-                      <span class="text-white font-semibold">A21N D-AIAF</span>
+              <div class="lg:col-span-7 relative">
+                <div class="rounded-2xl bg-[#19191B] border border-white/10 p-4 sm:p-5 shadow-xl">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10 text-[11px] text-stone-400">
+                    <div class="flex items-center gap-3">
+                      <span class="text-condor-beach font-display font-bold">condor virtual</span>
+                      <span class="text-white font-medium">Home</span>
+                      <span class="hidden sm:inline">Checklists</span>
+                      <span class="hidden sm:inline">OFP</span>
+                      <span class="hidden sm:inline">Weather</span>
+                      <span class="hidden sm:inline">Charts</span>
+                      <span class="hidden sm:inline">ACARS</span>
                     </div>
-                    <div class="p-2 rounded-xl bg-stone-900/90">
-                      <span class="block text-[10px] text-stone-500">Flight Time</span>
-                      <span class="text-white font-semibold">4h 31m</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-condor-island text-white font-semibold text-[10px]">Refresh OFP</span>
+                  </div>
+
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <div class="font-display text-sm sm:text-base font-bold text-condor-beach">Welcome aboard</div>
+                      <div class="text-[11px] text-stone-500">Condor Virtual • Flight Deck EFB</div>
                     </div>
-                    <div class="p-2 rounded-xl bg-stone-900/90">
-                      <span class="block text-[10px] text-stone-500">Block Fuel</span>
-                      <span class="text-white font-semibold">12,850 kg</span>
+                    <div class="flex items-center gap-2 tabular text-xs">
+                      <div class="px-3 py-1 rounded-xl bg-white/5 text-stone-200 font-semibold">13:19 <span class="text-[9px] text-stone-500">UTC</span></div>
+                      <div class="px-3 py-1 rounded-xl bg-white/5 text-stone-200 font-semibold">14:19 <span class="text-[9px] text-stone-500">LOC</span></div>
                     </div>
                   </div>
-                </div>
 
-                <div class="p-4 rounded-2xl bg-[#1A1816] flex flex-col justify-between space-y-2 tabular text-xs">
-                  <span class="text-stone-400">Airports</span>
-                  <div class="space-y-1.5">
-                    <div class="px-3 py-1.5 rounded-xl bg-condor-island/15 text-white flex justify-between font-semibold">
-                      <span>EDDF</span><span class="text-condor-island text-[10px]">DEP</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+                    <div class="sm:col-span-2 rounded-2xl bg-white/[0.03] p-3.5 space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] text-stone-400">Current flight</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/10 text-stone-300">Open OFP</span>
+                      </div>
+                      <div class="font-display text-lg font-bold text-white tracking-wide">EDDF → GCLP</div>
+                      <div class="grid grid-cols-3 gap-2 pt-1 text-[11px] tabular">
+                        <div class="bg-black/30 px-2.5 py-1.5 rounded-xl">
+                          <span class="block text-[9px] text-stone-500">Flight</span>
+                          <span class="text-stone-200 font-semibold">CFG1253</span>
+                        </div>
+                        <div class="bg-black/30 px-2.5 py-1.5 rounded-xl">
+                          <span class="block text-[9px] text-stone-500">Aircraft</span>
+                          <span class="text-stone-200 font-semibold">A21N (D-AIAF)</span>
+                        </div>
+                        <div class="bg-black/30 px-2.5 py-1.5 rounded-xl">
+                          <span class="block text-[9px] text-stone-500">Block Fuel</span>
+                          <span class="text-stone-200 font-semibold">17,850 KG</span>
+                        </div>
+                      </div>
                     </div>
-                    <div class="px-3 py-1.5 rounded-xl bg-condor-island/15 text-white flex justify-between font-semibold">
-                      <span>GCLP</span><span class="text-condor-island text-[10px]">ARR</span>
+
+                    <div class="rounded-2xl bg-white/[0.03] p-3.5 flex flex-col justify-between">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] text-stone-400">Airports</span>
+                        <span class="text-[10px] text-condor-beach">Weather</span>
+                      </div>
+                      <div class="space-y-1.5 text-[11px] font-semibold">
+                        <div class="px-2.5 py-1 rounded-lg bg-condor-island/15 text-emerald-300 flex justify-between">
+                          <span>EDDF</span><span class="text-[9px] opacity-80">DEP</span>
+                        </div>
+                        <div class="px-2.5 py-1 rounded-lg bg-condor-island/15 text-emerald-300 flex justify-between">
+                          <span>GCLP</span><span class="text-[9px] opacity-80">ARR</span>
+                        </div>
+                        <div class="px-2.5 py-1 rounded-lg bg-condor-sunshine/15 text-amber-300 flex justify-between">
+                          <span>GCXO</span><span class="text-[9px] opacity-80">ALT</span>
+                        </div>
+                      </div>
                     </div>
-                    <div class="px-3 py-1.5 rounded-xl bg-condor-sunshine/15 text-white flex justify-between font-semibold">
-                      <span>GCXO</span><span class="text-condor-sunshine text-[10px]">ALT</span>
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                    <div class="rounded-xl bg-white/[0.03] p-2.5">
+                      <span class="block font-semibold text-stone-200">Checklists</span>
+                      <span class="text-[10px] text-stone-500">Normal &amp; abnormal</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.03] p-2.5">
+                      <span class="block font-semibold text-stone-200">Documentation</span>
+                      <span class="text-[10px] text-stone-500">FCOM, SOP &amp; QRH</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.03] p-2.5">
+                      <span class="block font-semibold text-stone-200">ACARS</span>
+                      <span class="text-[10px] text-stone-500">Hoppie telex &amp; CPDLC</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.03] p-2.5">
+                      <span class="block font-semibold text-stone-200">Charts</span>
+                      <span class="text-[10px] text-stone-500">ChartFox &amp; Navigraph</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- SNAPSHOT 2: Desktop Flight Deck Modules -->
-        <div id="efb-view-desktop" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="p-6 rounded-2xl bg-[#23211E] space-y-2">
-            <span class="text-xs font-display font-semibold text-condor-beach">Checklists</span>
-            <h4 class="font-display text-base font-bold text-white">Interactive Flight Deck SOPs</h4>
-            <p class="text-xs text-stone-400 leading-relaxed">Normal and abnormal procedures tailored to the A320neo, A321neo, A330-900neo, and B757-300.</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-[#23211E] space-y-2">
-            <span class="text-xs font-display font-semibold text-condor-beach">Weather &amp; NOTAMs</span>
-            <h4 class="font-display text-base font-bold text-white">Live Aviation Weather</h4>
-            <p class="text-xs text-stone-400 leading-relaxed">Instant METAR, TAF, ATIS, and route NOTAM retrieval for departure, arrival, and alternates.</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-[#23211E] space-y-2">
-            <span class="text-xs font-display font-semibold text-condor-beach">Charts</span>
-            <h4 class="font-display text-base font-bold text-white">Navigraph &amp; Lido Support</h4>
-            <p class="text-xs text-stone-400 leading-relaxed">Pin SID, STAR, approach, and taxi charts alongside your SimBrief operational flight plan.</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-[#23211E] space-y-2">
-            <span class="text-xs font-display font-semibold text-condor-beach">ACARS &amp; GSX</span>
-            <h4 class="font-display text-base font-bold text-white">Hoppie CPDLC &amp; Ground</h4>
-            <p class="text-xs text-stone-400 leading-relaxed">Request PDC/OCL clearances, exchange telex messages, and monitor GSX ground services.</p>
-          </div>
-        </div>
+          <!-- VIEW 2: Flight Deck Desktop Modules -->
+          <div id="efb-view-desktop" class="hidden p-6 sm:p-10 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">Condor Virtual — Flight Deck EFB Modules</h3>
+                <p class="text-xs text-stone-400">Integrated browser workspace with live SimBrief sync, GSX ground service controls, and scratchpad.</p>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-condor-passion/20 text-red-300 text-xs font-semibold">For Flight Simulation Only</span>
+            </div>
 
-        <!-- SNAPSHOT 3: Mobile Companion -->
-        <div id="efb-view-mobile" class="hidden">
-          <div class="max-w-xs mx-auto rounded-[28px] bg-[#23211E] p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-sm text-condor-beach">condor virtual</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-condor-island/20 text-condor-island text-[10px] font-semibold">Mobile Sync</span>
-            </div>
-            <div>
-              <h4 class="font-display text-base font-bold text-white">Welcome aboard</h4>
-              <p class="text-xs text-stone-400">EDDF → GCLP • CFG1253</p>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs tabular">
-              <div class="p-2.5 rounded-2xl bg-[#1A1816]">
-                <span class="block text-[10px] text-stone-500">Type</span>
-                <span class="font-bold text-white">A21N</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">Checklists</div>
+                <p class="text-xs text-stone-400">Interactive Airbus &amp; Boeing normal and abnormal procedures synced to flight phase.</p>
               </div>
-              <div class="p-2.5 rounded-2xl bg-[#1A1816]">
-                <span class="block text-[10px] text-stone-500">Time</span>
-                <span class="font-bold text-white">4:31</span>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">Documentation</div>
+                <p class="text-xs text-stone-400">Quick-access FCOM, SOPs, QRH references, and Condor Virtual operational manuals.</p>
               </div>
-              <div class="p-2.5 rounded-2xl bg-[#1A1816]">
-                <span class="block text-[10px] text-stone-500">PAX</span>
-                <span class="font-bold text-white">212</span>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">SimBrief OFP</div>
+                <p class="text-xs text-stone-400">One-click Refresh OFP loading route, winds aloft, fuel weights, and alternate airports.</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">Live Weather</div>
+                <p class="text-xs text-stone-400">Real-time METAR, ATIS, TAF, and NOTAM feeds for departure, arrival, and alternates.</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">Charts Integration</div>
+                <p class="text-xs text-stone-400">Seamless access to ChartFox, Navigraph, and Lido terminal charts right inside the EFB.</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">Notifications</div>
+                <p class="text-xs text-stone-400">vPilot incoming messages, SELCAL alerts, and ATC contact-me prompts.</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">ACARS &amp; GSX</div>
+                <p class="text-xs text-stone-400">Hoppie telex, CPDLC clearances, and remote GSX ground services handling.</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
+                <div class="text-condor-beach font-display font-bold text-sm">Scratchpad &amp; Utilities</div>
+                <p class="text-xs text-stone-400">Pen/keyboard ATC clearance notes and instant aviation unit conversions.</p>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Subtle Rounded 5-Stripe Condor Accent -->
-        <div class="w-full h-1.5 flex rounded-full overflow-hidden mt-10 opacity-90">
-          <div class="flex-1 bg-condor-island"></div>
-          <div class="flex-1 bg-condor-sunshine"></div>
-          <div class="flex-1 bg-condor-sea"></div>
-          <div class="flex-1 bg-condor-passion"></div>
-          <div class="flex-1 bg-condor-beach"></div>
+          <!-- VIEW 3: Mobile Companion -->
+          <div id="efb-view-mobile" class="hidden p-6 sm:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-5 flex justify-center">
+                <div class="w-72 rounded-[32px] bg-[#19191B] border-2 border-white/15 p-4 shadow-2xl space-y-3.5">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                    <span class="font-display text-xs font-extrabold text-condor-beach">condor <span class="font-normal text-stone-300">virtual</span></span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-condor-island text-[10px] font-semibold text-white">Refresh OFP</span>
+                  </div>
+                  <div>
+                    <div class="font-display text-sm font-bold text-condor-beach">Welcome aboard</div>
+                    <div class="text-[10px] text-stone-500">Condor Virtual • Mobile EFB</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 tabular text-center">
+                    <div class="bg-white/5 rounded-xl py-1.5">
+                      <span class="block text-[9px] text-stone-500">UTC</span>
+                      <span class="text-xs font-bold text-white">13:19</span>
+                    </div>
+                    <div class="bg-white/5 rounded-xl py-1.5">
+                      <span class="block text-[9px] text-stone-500">LOCAL</span>
+                      <span class="text-xs font-bold text-white">14:19</span>
+                    </div>
+                  </div>
+                  <div class="rounded-2xl bg-white/[0.04] p-3 space-y-2">
+                    <div class="flex justify-between text-[10px] text-stone-400">
+                      <span>Current flight</span>
+                      <span class="text-condor-beach">Open OFP</span>
+                    </div>
+                    <div class="font-display text-base font-bold text-white">EDDF → GCLP</div>
+                    <div class="grid grid-cols-3 gap-1.5 text-[10px] tabular">
+                      <div class="bg-black/40 p-1.5 rounded-lg">
+                        <span class="block text-stone-500 text-[8px]">Flight</span>
+                        <span class="text-stone-200 font-semibold">CFG1253</span>
+                      </div>
+                      <div class="bg-black/40 p-1.5 rounded-lg">
+                        <span class="block text-stone-500 text-[8px]">Aircraft</span>
+                        <span class="text-stone-200 font-semibold">A21N</span>
+                      </div>
+                      <div class="bg-black/40 p-1.5 rounded-lg">
+                        <span class="block text-stone-500 text-[8px]">Time</span>
+                        <span class="text-stone-200 font-semibold">4:31</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex gap-1.5 text-[10px] font-semibold">
+                    <span class="flex-1 text-center py-1.5 rounded-lg bg-condor-island/20 text-emerald-300">EDDF DEP</span>
+                    <span class="flex-1 text-center py-1.5 rounded-lg bg-condor-island/20 text-emerald-300">GCLP ARR</span>
+                    <span class="flex-1 text-center py-1.5 rounded-lg bg-condor-sunshine/20 text-amber-300">GCXO ALT</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 space-y-4">
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beach">Second-Screen Companion</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white" data-i18n="efb_mobile_title">
+                  Use your iPad or smartphone as a dedicated cockpit EFB.
+                </h3>
+                <p class="text-sm text-stone-400 leading-relaxed" data-i18n="efb_mobile_desc">
+                  Keep your simulator monitor uncluttered. Open the Condor Virtual Flight Deck EFB on any tablet or phone on your network to monitor fuel burn, run checklists, read METARs, and handle Hoppie CPDLC messages touch-first.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-1.5 w-full flex" aria-hidden="true">
+            <div class="flex-1 bg-condor-island"></div>
+            <div class="flex-1 bg-condor-sunshine"></div>
+            <div class="flex-1 bg-condor-sea"></div>
+            <div class="flex-1 bg-condor-passion"></div>
+            <div class="flex-1 bg-condor-beach"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Flights & Fleet Overview (Clean Horizontal List Rows — No Boxy Grids) -->
+    <!-- Live Operations & Active Condor Fleet -->
     <section id="fleet" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto space-y-16">
+      <div class="max-w-6xl mx-auto space-y-16">
         
-        <!-- Active Flights List -->
-        <div class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="live_kicker">
-                Live Radar
-              </span>
-              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white mt-1" data-i18n="live_flights_title">
-                Currently in the Air
-              </h2>
-            </div>
-            <span id="live-flights-count" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-condor-beachSoft dark:bg-condor-darkCard text-xs font-display font-semibold text-condor-taupe dark:text-condor-beach self-start sm:self-auto">
-              0 active flights
-            </span>
-          </div>
-
-          <div id="live-flights-list" class="rounded-3xl bg-white dark:bg-condor-darkCard shadow-warm divide-y divide-stone-100 dark:divide-stone-800/80 overflow-hidden">
-            <div class="p-8 text-center text-sm text-condor-taupe dark:text-stone-400">
-              Loading live vAOMS flight data...
-            </div>
-          </div>
-        </div>
-
-        <!-- Streamlined Fleet Directory with Primary & Nested Sub-Tabs -->
+        <!-- Live Flights in the Air -->
         <div class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white" data-i18n="fleet_title">
-                Active Condor Fleet
-              </h3>
-              <p class="text-sm text-condor-taupe dark:text-stone-400 mt-1" data-i18n="fleet_subtitle">
-                Current active airframes only (excluding aircraft on order) • Synced with vAOMS.
-              </p>
+            <div class="space-y-1">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="live_kicker">
+                Live Radar Feed
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="live_flights_title">
+                Active Flights in the Air
+              </h2>
+            </div>
+            <button type="button" onclick="fetchVaomsData(true)" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-condor-darkCard shadow-warm text-xs font-display font-semibold text-condor-espresso dark:text-stone-200 hover:bg-condor-beachSoft/60 transition-colors">
+              <svg id="refresh-icon" class="w-3.5 h-3.5 text-condor-beachHover" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span data-i18n="btn_refresh">Refresh Feed</span>
+            </button>
+          </div>
+
+          <div id="live-flights-list" class="space-y-3">
+            <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+              Connecting to vAOMS live radar...
+            </div>
+          </div>
+        </div>
+
+        <!-- Condor Virtual Fleet Directory -->
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div class="space-y-1">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="fleet_kicker">
+                Current Active Fleet
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="fleet_title">
+                Condor Virtual Fleet
+              </h2>
             </div>
 
-            <!-- Primary Category Pill Filters -->
-            <div class="flex flex-wrap items-center gap-2 font-display text-xs font-semibold">
-              <button type="button" onclick="selectFleetCategory('ALL')" data-cat="ALL" class="fleet-cat-btn px-4 py-2 rounded-full bg-condor-beach text-condor-espresso transition-all" data-i18n="filter_all">All Fleet</button>
-              <button type="button" onclick="selectFleetCategory('LONG')" data-cat="LONG" class="fleet-cat-btn px-4 py-2 rounded-full bg-white dark:bg-condor-darkCard text-condor-taupe dark:text-stone-300 hover:text-condor-espresso transition-all" data-i18n="filter_long">Long Haul</button>
-              <button type="button" onclick="selectFleetCategory('SHORT')" data-cat="SHORT" class="fleet-cat-btn px-4 py-2 rounded-full bg-white dark:bg-condor-darkCard text-condor-taupe dark:text-stone-300 hover:text-condor-espresso transition-all" data-i18n="filter_short">Short Haul</button>
+            <!-- Main Fleet Category Tabs -->
+            <div class="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white dark:bg-condor-darkCard p-1.5 shadow-warm self-start">
+              <button type="button" onclick="setMainFleetCategory('ALL')" id="fleet-cat-ALL" class="px-4 py-1.5 rounded-full text-xs font-display font-bold bg-condor-beach text-condor-espresso transition-all">
+                <span data-i18n="fleet_all">All Fleet</span> <span id="count-all" class="opacity-75"></span>
+              </button>
+              <button type="button" onclick="setMainFleetCategory('LONG')" id="fleet-cat-LONG" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white transition-all">
+                <span data-i18n="fleet_long">Long Haul</span> <span id="count-long" class="opacity-75"></span>
+              </button>
+              <button type="button" onclick="setMainFleetCategory('SHORT')" id="fleet-cat-SHORT" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white transition-all">
+                <span data-i18n="fleet_short">Short Haul</span> <span id="count-short" class="opacity-75"></span>
+              </button>
             </div>
           </div>
 
-          <!-- Nested Aircraft Type Sub-Tabs -->
-          <div id="fleet-subtabs-wrapper" class="flex flex-wrap items-center gap-2 pt-1 font-display text-xs font-semibold">
-            <!-- Populated dynamically based on All Fleet, Long Haul, or Short Haul selection -->
-          </div>
+          <!-- Nested Aircraft Type Sub-Tabs (Visible for All Fleet, Long Haul, and Short Haul) -->
+          <div id="fleet-subtabs-wrapper" class="flex flex-wrap items-center gap-2 pt-1"></div>
 
-          <!-- Dedicated German Airways Operator Notice Banner (Shown when E190 or Short Haul is active) -->
-          <div id="german-airways-banner" class="hidden rounded-2xl bg-condor-beachSoft dark:bg-stone-800/90 px-5 py-3.5 flex items-center gap-3 text-xs sm:text-sm text-condor-espresso dark:text-stone-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-condor-sea shrink-0"></span>
-            <span data-i18n="e190_operator_notice">
-              <strong>Embraer E190 Note:</strong> All Embraer ERJ-190LR aircraft in the Condor schedule are <strong>operated by German Airways</strong> (Wet-lease partner).
+          <!-- Contextual Partner Notice Banner (Shown when viewing E190) -->
+          <div id="e190-partner-banner" class="hidden rounded-2xl bg-condor-beachSoft dark:bg-stone-800/80 border border-condor-beach/40 px-5 py-3.5 flex items-center gap-3 text-xs sm:text-sm text-condor-espresso dark:text-stone-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-condor-beach shrink-0"></span>
+            <span id="e190-partner-text" class="font-medium">
+              Embraer E190 regional services are operated by <strong>German Airways</strong> on behalf of Condor.
             </span>
           </div>
 
-          <div id="fleet-list" class="rounded-3xl bg-white dark:bg-condor-darkCard shadow-warm divide-y divide-stone-100 dark:divide-stone-800/80 overflow-hidden">
-            <!-- Populated cleanly with active fleet & live vAOMS status -->
-          </div>
+          <!-- Fleet Cards -->
+          <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
       </div>
     </section>
 
-    <!-- Live Staff & Management Section (Powered by vAOMS GET /staff) -->
-    <section id="staff" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-2">
+    <!-- Staff & Management Section (Live vAOMS GET /staff) -->
+    <section id="staff" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div class="space-y-1.5 max-w-2xl">
             <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="staff_kicker">
-              Leadership &amp; Operations
+              Leadership &amp; Operations Team
             </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="staff_title">
-              Staff &amp; Management
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="staff_title">
+              Meet Our Staff
             </h2>
-            <p class="text-sm sm:text-base text-condor-taupe dark:text-stone-400" data-i18n="staff_subtitle">
-              Voluntary team keeping Condor Virtual running smoothly • Live synced via vAOMS.
+            <p class="text-sm sm:text-base text-condor-taupe dark:text-stone-300" data-i18n="staff_desc">
+              Dedicated volunteers managing schedules, fleet operations, pilot support, and EFB development.
             </p>
           </div>
 
-          <!-- Dynamic Department Filter Pills (Populated automatically when multiple departments exist) -->
-          <div id="staff-dept-filters" class="flex flex-wrap items-center gap-2 font-display text-xs font-semibold"></div>
+          <!-- Dynamic Department Filter Pills (Populated automatically if multiple departments exist) -->
+          <div id="staff-dept-filters" class="hidden flex-wrap items-center gap-1.5 rounded-full bg-white dark:bg-condor-darkCard p-1.5 shadow-warm self-start"></div>
         </div>
 
         <!-- Staff Cards Container -->
-        <div id="staff-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Initial clean loading skeleton -->
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm animate-pulse flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 shrink-0"></div>
-            <div class="space-y-2 flex-1">
-              <div class="h-4 w-24 rounded-full bg-condor-beachSoft dark:bg-stone-800"></div>
-              <div class="h-3 w-36 rounded-full bg-condor-beachSoft/70 dark:bg-stone-800/70"></div>
-            </div>
-          </div>
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm animate-pulse flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 shrink-0"></div>
-            <div class="space-y-2 flex-1">
-              <div class="h-4 w-28 rounded-full bg-condor-beachSoft dark:bg-stone-800"></div>
-              <div class="h-3 w-32 rounded-full bg-condor-beachSoft/70 dark:bg-stone-800/70"></div>
-            </div>
-          </div>
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm animate-pulse flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 shrink-0"></div>
-            <div class="space-y-2 flex-1">
-              <div class="h-4 w-20 rounded-full bg-condor-beachSoft dark:bg-stone-800"></div>
-              <div class="h-3 w-40 rounded-full bg-condor-beachSoft/70 dark:bg-stone-800/70"></div>
-            </div>
+        <div id="staff-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="col-span-full rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+            Loading vAOMS staff directory...
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Warm Community & "My Next Airline" Voting Section -->
-    <section id="community" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- Community & Voting Section -->
+    <section id="community" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         
-        <!-- Discord Community Card -->
-        <div class="rounded-[32px] bg-white dark:bg-condor-darkCard p-8 sm:p-10 shadow-warm flex flex-col justify-between space-y-8">
-          <div class="space-y-4">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-xs font-display font-semibold text-condor-taupe dark:text-stone-300">
-              <span class="w-2 h-2 rounded-full bg-condor-island"></span>
-              Crew Discord
+        <!-- Discord Card -->
+        <div class="rounded-[32px] bg-white dark:bg-condor-darkCard p-8 sm:p-10 shadow-warm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display text-xs font-bold">
+              Pilot Crew Room
             </span>
-            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white" data-i18n="discord_title">
-              Join our Crew Room on Discord
+            <h3 class="font-display text-2xl font-extrabold text-condor-espresso dark:text-white" data-i18n="comm_discord_title">
+              Join the Condor Virtual Discord
             </h3>
-            <p class="text-sm sm:text-base text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="discord_desc">
-              Connect with fellow pilots in English and German, join weekly group flights, and get fast assistance with vAOMS and the Flight Deck EFB.
+            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="comm_discord_desc">
+              Connect with fellow virtual pilots, get support for the Flight Deck EFB and vAOMS setup, share screenshots, and join weekly group flights.
             </p>
           </div>
 
           <div>
             <a href="https://discord.gg/TPK8KuSmFV" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-condor-espresso dark:bg-white text-white dark:text-condor-espresso hover:opacity-90 font-display font-bold text-sm transition-all">
-              <span data-i18n="discord_btn">Open Discord Invite</span>
+              <span data-i18n="comm_discord_btn">Open Discord Invite</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
           </div>
         </div>
 
-        <!-- "My Next Airline" Sleek Vote Embed Card -->
-        <div class="rounded-[32px] bg-condor-beachSoft dark:bg-condor-darkCard p-8 sm:p-10 shadow-warm flex flex-col justify-between space-y-8">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-condor-beach/35 text-xs font-display font-bold text-condor-espresso dark:text-condor-beach">
+        <!-- My Next Airline Vote Card -->
+        <div class="rounded-[32px] bg-condor-beachSoft/80 dark:bg-condor-darkCard p-8 sm:p-10 shadow-warm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-white dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display text-xs font-bold">
                 My Next Airline
               </span>
-              <span class="text-xs font-medium text-condor-taupe dark:text-stone-400">vCFG</span>
+              <span class="text-xs font-medium text-condor-taupe dark:text-stone-400">Community Directory</span>
             </div>
-
-            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white" data-i18n="vote_title">
+            <h3 class="font-display text-2xl font-extrabold text-condor-espresso dark:text-white" data-i18n="comm_vote_title">
               Vote for Condor Virtual
             </h3>
-
-            <p class="text-sm sm:text-base text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="vote_desc">
-              Enjoying your flights with us? Support Condor Virtual on My Next Airline so more flight sim pilots can discover our community.
+            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="comm_vote_desc">
+              Enjoying flying with vCFG? Cast your vote on My Next Airline to help more flight simulation enthusiasts discover our community.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
             <a href="https://mynextairline.com/airlines/condor-virtual" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-condor-beach hover:bg-condor-beachHover text-condor-espresso font-display font-bold text-sm transition-all shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
-              <span data-i18n="vote_btn">Vote Now</span>
+              <span data-i18n="comm_vote_btn">Vote Now</span>
             </a>
 
-            <button type="button" onclick="copyVoteLink()"
-                    class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/80 dark:bg-stone-800 hover:bg-white dark:hover:bg-stone-700 text-xs font-display font-semibold text-condor-espresso dark:text-stone-200 transition-colors">
-              <span id="copy-vote-text" data-i18n="vote_copy">Copy Link</span>
+            <button type="button" onclick="copyVoteLink()" id="copy-vote-btn"
+                    class="inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-white dark:bg-stone-800 text-condor-espresso dark:text-stone-200 hover:opacity-85 text-xs font-display font-semibold transition-all">
+              <span data-i18n="comm_copy_btn">Copy Link</span>
             </button>
           </div>
         </div>
@@ -664,23 +717,27 @@
     </section>
   </main>
 
-  <!-- Clean, Transparent Footer -->
-  <footer class="pt-12 pb-16 px-4 sm:px-6 lg:px-8 text-condor-taupe dark:text-stone-400">
-    <div class="max-w-5xl mx-auto space-y-8">
+  <!-- Clean, Warm Footer with Regulatory & Voluntary Disclosures -->
+  <footer class="mt-12 bg-white dark:bg-condor-darkCard border-t border-stone-200/70 dark:border-stone-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10">
       
-      <!-- Top Row -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <svg class="h-8 w-auto text-condor-espresso dark:text-condor-beach" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="2" y="54" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-0.04em">condor</text>
-          <text x="118" y="82" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.02em">virtual</text>
-          <g transform="translate(226, 8)">
-            <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="4.5" />
-            <path d="M13 31H32L30 36.5H23L65 61V69L13 31Z" fill="currentColor" />
-            <path d="M40 31H69L50 49L45.5 44.5L56.5 36.5H40C37.5 36.5 36 38 36 40.5L31.5 37.5C32.5 33.2 35.8 31 40 31Z" fill="currentColor" />
-          </g>
-        </svg>
+        <div class="space-y-2">
+          <svg class="h-8 w-auto text-condor-espresso dark:text-condor-beach" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Condor Virtual">
+            <text x="2" y="54" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-0.04em">condor</text>
+            <text x="118" y="82" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.02em">virtual</text>
+            <g transform="translate(226, 8)">
+              <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="4.5" />
+              <path d="M13 31H32L30 36.5H23L65 61V69L13 31Z" fill="currentColor" />
+              <path d="M40 31H69L50 49L45.5 44.5L56.5 36.5H40C37.5 36.5 36 38 36 40.5L31.5 37.5C32.5 33.2 35.8 31 40 31Z" fill="currentColor" />
+            </g>
+          </svg>
+          <p class="text-xs text-condor-taupe dark:text-stone-400">
+            Part of <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="font-semibold text-condor-espresso dark:text-condor-beach underline decoration-condor-beach underline-offset-4 hover:opacity-80">JR Sim Solutions</a>
+          </p>
+        </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-sm font-medium">
+        <div class="flex flex-wrap items-center gap-6 text-xs font-display font-semibold text-condor-taupe dark:text-stone-300">
           <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">Join vCFG</a>
           <a href="https://discord.gg/TPK8KuSmFV" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">Discord</a>
           <a href="https://mynextairline.com/airlines/condor-virtual" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">My Next Airline</a>
@@ -688,600 +745,571 @@
         </div>
       </div>
 
-      <!-- Mandatory Non-Affiliation & Non-Commercial Notice -->
-      <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 sm:p-8 shadow-warm space-y-2.5 text-xs sm:text-sm leading-relaxed">
-        <p class="text-condor-espresso dark:text-stone-200 font-medium" data-i18n="legal_body_1">
-          Condor Virtual (vCFG) is an independent, non-commercial virtual airline community created strictly for recreational flight simulation. We are not affiliated with, endorsed by, or connected in any way to Condor Flugdienst GmbH.
+      <div class="rounded-3xl bg-condor-cream dark:bg-condor-darkBg p-6 sm:p-8 space-y-3 text-xs text-condor-taupe dark:text-stone-400 leading-relaxed">
+        <p class="font-display font-bold text-condor-espresso dark:text-stone-200" data-i18n="legal_heading">
+          Non-Affiliation &amp; Non-Commercial Statement
         </p>
-        <p data-i18n="legal_body_2">
-          All operations and staff positions are completely voluntary and non-commercial. Any donations received are reinvested 100% into Condor Virtual or partner virtual airlines.
+        <p data-i18n="legal_non_affiliation">
+          Condor Virtual (vCFG) is an independent, hobbyist virtual airline community created strictly for recreational flight simulation. Condor Virtual is NOT affiliated with, endorsed by, or associated with Condor Flugdienst GmbH or any of its subsidiaries. All trademarks, airline names, and aircraft liveries remain the property of their respective owners.
+        </p>
+        <p data-i18n="legal_voluntary">
+          All operations, staff roles, and software tools are provided 100% voluntarily and on a strictly non-commercial basis. Any voluntary donations received are reinvested directly into the infrastructure of Condor Virtual or partner virtual airlines within the community.
         </p>
       </div>
 
-      <!-- JR Sim Solutions Attribution -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-        <div>
-          <span data-i18n="jr_attribution">Condor Virtual is part of</span>
-          <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-condor-espresso dark:text-condor-beach hover:underline ml-1">
-            JR Sim Solutions
-          </a>.
-        </div>
-        <div>© 2026 Condor Virtual (vCFG)</div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-condor-taupe/80 dark:text-stone-500">
+        <span>© <span id="current-year">2025</span> Condor Virtual (vCFG) • <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="hover:underline">JR Sim Solutions</a></span>
+        <span class="tabular" id="utc-clock">UTC --:--</span>
       </div>
+    </div>
 
+    <div class="w-full h-1.5 flex" aria-hidden="true">
+      <div class="flex-1 bg-condor-island"></div>
+      <div class="flex-1 bg-condor-sunshine"></div>
+      <div class="flex-1 bg-condor-sea"></div>
+      <div class="flex-1 bg-condor-passion"></div>
+      <div class="flex-1 bg-condor-beach"></div>
     </div>
   </footer>
 
-  <!-- Bottom Condor 5-Stripe Signature Accent -->
-  <div class="w-full h-1.5 flex" aria-hidden="true">
-    <div class="flex-1 bg-condor-island"></div>
-    <div class="flex-1 bg-condor-sunshine"></div>
-    <div class="flex-1 bg-condor-sea"></div>
-    <div class="flex-1 bg-condor-passion"></div>
-    <div class="flex-1 bg-condor-beach"></div>
-  </div>
-
-  <!-- Application Script -->
+  <!-- Application Logic & vAOMS Public API Integration -->
   <script>
-    const translations = {
+    // Your dedicated Cloudflare Worker proxy for vAOMS API (resolves 403/CORS issues)
+    const VAOMS_WORKER_PROXY = 'https://vcfg-api.jrsolutionsgroup-ops.workers.dev';
+    const VAOMS_API_BASE = 'https://api.vaoms.io/v1';
+    const VAOMS_API_KEY = 'd1ea8756-70b9-4d34-860d-89bbd30484f0';
+
+    const I18N = {
       en: {
-        nav_ops: "Operations",
-        nav_efb: "Flight Deck EFB",
-        nav_live: "Fleet & Flights",
-        nav_staff: "Staff",
-        nav_comm: "Community",
-        nav_join: "Join vCFG",
-
-        hero_title: "Fly real-world Condor routes with a welcoming community.",
-        hero_subtitle: "Experience authentic Condor Flugdienst schedules and fleet rotations on the vAOMS platform—complete with our custom Flight Deck EFB for seamless flight simulation.",
-        hero_cta_primary: "Join vCFG Today",
-        hero_cta_discord: "Join Crew Discord",
-        stats_live_label: "Live vAOMS Airline Statistics",
-        hero_disclaimer: "Non-commercial & voluntary • Not affiliated with Condor Flugdienst GmbH",
-        stat_pilots: "Active Pilots",
-        stat_aircraft: "Fleet Aircraft",
-        stat_flights: "Flights Completed",
-        stat_hours: "Hours Flown",
-
-        ops_kicker: "How We Fly",
-        ops_title: "Real schedules, authentic fleet, zero unnecessary hurdles.",
-        ops_desc: "Whether you enjoy a quick hop from Frankfurt to Palma de Mallorca or an overnight A330-900neo crossing to Seattle or Punta Cana, our vAOMS operations mirror real-world Condor timetables.",
-        ops_card1_title: "vAOMS Dispatch & SimBrief",
-        ops_card1_body: "Select real-world flights in vAOMS, dispatch directly via SimBrief, and track your flight effortlessly with automated PIREP reporting.",
-        ops_card2_title: "Authentic Condor Fleet",
-        ops_card2_body: "Fly real active registrations across the Airbus A330-900neo, A320ceo, A321ceo, A320neo, A321neo, and Embraer E190 operated by German Airways.",
-        ops_card3_title: "Fly at Your Own Pace",
-        ops_card3_body: "No strict activity quotas or locked aircraft types. Enjoy VATSIM, IVAO, or offline flying whenever your schedule allows.",
-
-        efb_title: "Your whole flight. One EFB.",
-        efb_desc: "Built for Condor Virtual pilots by JR Sim Solutions. Access your SimBrief OFP, interactive checklists, live weather, Navigraph/Lido charts, and Hoppie ACARS right in your browser on PC, tablet, or phone.",
-        efb_tab_overview: "Suite Overview",
-        efb_tab_desktop: "Flight Deck",
-        efb_tab_mobile: "Mobile View",
-        efb_banner_copy: "OFP, checklists, live weather, ACARS and your logbook, built for Condor Virtual pilots. On your PC, tablet or phone.",
-        pill_checklists: "Interactive Checklists",
-        pill_logbook: "Logbook & Stats",
-        efb_cta: "Available for vCFG Pilots",
-
-        live_kicker: "Live Radar",
-        live_flights_title: "Currently in the Air",
-        fleet_title: "Active Condor Fleet",
-        fleet_subtitle: "Current active airframes only (excluding aircraft on order) • Synced with vAOMS.",
-        filter_all: "All Fleet",
-        filter_long: "Long Haul",
-        filter_short: "Short Haul",
-        e190_operator_notice: "Embraer E190 Notice: All Embraer ERJ-190LR aircraft in Condor operations are operated by German Airways.",
-        e190_badge: "Operated by German Airways",
-        staff_kicker: "Leadership & Operations",
-        staff_title: "Staff & Management",
-        staff_subtitle: "Voluntary team keeping Condor Virtual running smoothly • Live synced via vAOMS.",
-        staff_all_depts: "All Departments",
-        discord_title: "Join our Crew Room on Discord",
-        discord_desc: "Connect with fellow pilots in English and German, join weekly group flights, and get fast assistance with vAOMS and the Flight Deck EFB.",
-        discord_btn: "Open Discord Invite",
-
-        vote_title: "Vote for Condor Virtual",
-        vote_desc: "Enjoying your flights with us? Support Condor Virtual on My Next Airline so more flight sim pilots can discover our community.",
-        vote_btn: "Vote Now",
-        vote_copy: "Copy Link",
-
-        legal_body_1: "Condor Virtual (vCFG) is an independent, non-commercial virtual airline community created strictly for recreational flight simulation. We are not affiliated with, endorsed by, or connected in any way to Condor Flugdienst GmbH.",
-        legal_body_2: "All operations and staff positions are completely voluntary and non-commercial. Any donations received are reinvested 100% into Condor Virtual or partner virtual airlines.",
-        jr_attribution: "Condor Virtual is part of"
+        nav_ops: 'Operations',
+        nav_live: 'Fleet & Flights',
+        nav_staff: 'Staff',
+        nav_efb: 'Flight Deck EFB',
+        nav_comm: 'Community',
+        nav_join: 'Join vCFG',
+        top_notice_html: 'Condor Virtual simulates Condor Flugdienst for flight simulation — not affiliated with the real airline. For the real airline, <a href="https://www.condor.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/80 hover:decoration-white">click here</a>.',
+        hero_title: 'Fly real-world Condor routes with a welcoming community.',
+        hero_subtitle: 'Experience authentic Condor Flugdienst schedules and fleet rotations on the vAOMS platform—complete with our custom Flight Deck EFB for seamless flight simulation.',
+        hero_cta_primary: 'Join vCFG Today',
+        hero_cta_discord: 'Join Crew Discord',
+        hero_disclaimer: 'Non-commercial & voluntary • Not affiliated with Condor Flugdienst GmbH',
+        stats_live_label: 'Live vAOMS Airline Statistics',
+        stat_pilots: 'Active Pilots',
+        stat_aircraft: 'Fleet Aircraft',
+        stat_flights: 'Flights Completed',
+        stat_hours: 'Hours Flown',
+        ops_kicker: 'How We Fly',
+        ops_title: 'Real schedules, authentic fleet, zero unnecessary hurdles.',
+        ops_desc: 'Whether you enjoy a quick hop from Frankfurt to Palma de Mallorca or an overnight A330-900neo crossing to Seattle or Punta Cana, our vAOMS operations mirror real-world Condor timetables.',
+        ops_card1_title: 'vAOMS Dispatch & SimBrief',
+        ops_card1_body: 'Select real-world flights in vAOMS, dispatch directly via SimBrief, and track your flight effortlessly with automated PIREP reporting.',
+        ops_card2_title: 'Authentic Condor Fleet',
+        ops_card2_body: 'Fly real active registrations across the Airbus A330-900neo, A320ceo, A321ceo, A320neo, A321neo, and Embraer E190 operated by German Airways.',
+        ops_card3_title: 'Fly at Your Own Pace',
+        ops_card3_body: 'No strict activity quotas or locked aircraft types. Enjoy VATSIM, IVAO, or offline flying whenever your schedule allows.',
+        efb_title: 'Your whole flight. One EFB.',
+        efb_desc: 'Built for Condor Virtual pilots by JR Sim Solutions. Access SimBrief OFPs, interactive checklists, live METAR/ATIS/NOTAMs, Hoppie ACARS & CPDLC, and your personal logbook on PC, tablet, or phone.',
+        efb_tab1: 'Multi-Device Suite',
+        efb_tab2: 'Flight Deck App',
+        efb_tab3: 'Mobile Companion',
+        efb_banner_copy: 'OFP, checklists, live weather, ACARS and your logbook, built for Condor Virtual pilots. Works directly in your browser on PC, tablet, or phone—no install file needed.',
+        efb_mobile_title: 'Use your iPad or smartphone as a dedicated cockpit EFB.',
+        efb_mobile_desc: 'Keep your simulator monitor uncluttered. Open the Condor Virtual Flight Deck EFB on any tablet or phone on your network to monitor fuel burn, run checklists, read METARs, and handle Hoppie CPDLC messages touch-first.',
+        live_kicker: 'Live Radar Feed',
+        live_flights_title: 'Active Flights in the Air',
+        btn_refresh: 'Refresh Feed',
+        fleet_kicker: 'Current Active Fleet',
+        fleet_title: 'Condor Virtual Fleet',
+        fleet_all: 'All Fleet',
+        fleet_long: 'Long Haul',
+        fleet_short: 'Short Haul',
+        fleet_sub_all: 'All Types',
+        e190_banner_html: 'Embraer E190 regional services are operated by <strong>German Airways</strong> on behalf of Condor.',
+        e190_badge: 'Operated by German Airways',
+        staff_kicker: 'Leadership & Operations Team',
+        staff_title: 'Meet Our Staff',
+        staff_desc: 'Dedicated volunteers managing schedules, fleet operations, pilot support, and EFB development.',
+        staff_all_depts: 'All Departments',
+        staff_empty: 'No public staff members are currently listed in vAOMS.',
+        comm_discord_title: 'Join the Condor Virtual Discord',
+        comm_discord_desc: 'Connect with fellow virtual pilots, get support for the Flight Deck EFB and vAOMS setup, share screenshots, and join weekly group flights.',
+        comm_discord_btn: 'Open Discord Invite',
+        comm_vote_title: 'Vote for Condor Virtual',
+        comm_vote_desc: 'Enjoying flying with vCFG? Cast your vote on My Next Airline to help more flight simulation enthusiasts discover our community.',
+        comm_vote_btn: 'Vote Now',
+        comm_copy_btn: 'Copy Link',
+        comm_copied_btn: 'Link Copied!',
+        legal_heading: 'Non-Affiliation & Non-Commercial Statement',
+        legal_non_affiliation: 'Condor Virtual (vCFG) is an independent, hobbyist virtual airline community created strictly for recreational flight simulation. Condor Virtual is NOT affiliated with, endorsed by, or associated with Condor Flugdienst GmbH or any of its subsidiaries. All trademarks, airline names, and aircraft liveries remain the property of their respective owners.',
+        legal_voluntary: 'All operations, staff roles, and software tools are provided 100% voluntarily and on a strictly non-commercial basis. Any voluntary donations received are reinvested directly into the infrastructure of Condor Virtual or partner virtual airlines within the community.',
+        no_flights: 'No vCFG flights are active in the air right now.',
+        seats_label: 'Seats'
       },
       de: {
-        nav_ops: "Flugbetrieb",
-        nav_efb: "Flight Deck EFB",
-        nav_live: "Flotte & Flüge",
-        nav_staff: "Team",
-        nav_comm: "Community",
-        nav_join: "Join vCFG",
-
-        hero_title: "Reale Condor-Strecken fliegen – in einer offenen Community.",
-        hero_subtitle: "Erleben Sie authentische Flugpläne und Umläufe der Condor Flugdienst auf der vAOMS-Plattform – inklusive unserem eigenen Flight Deck EFB.",
-        hero_cta_primary: "Jetzt bei vCFG bewerben",
-        hero_cta_discord: "Crew Discord beitreten",
-        stats_live_label: "Live vAOMS Airline-Statistiken",
-        hero_disclaimer: "Nicht-kommerziell & ehrenamtlich • Keine Verbindung zur Condor Flugdienst GmbH",
-        stat_pilots: "Aktive Piloten",
-        stat_aircraft: "Flugzeuge",
-        stat_flights: "Absolvierte Flüge",
-        stat_hours: "Flugstunden",
-
-        ops_kicker: "Unser Flugbetrieb",
-        ops_title: "Reale Strecken, echte Flotte, keine unnötigen Hürden.",
-        ops_desc: "Ob ein kurzer Ferienflug von Frankfurt nach Palma de Mallorca oder ein Nachtflug mit dem A330-900neo nach Seattle oder Punta Cana – unser vAOMS-Flugbetrieb bildet reale Condor-Umläufe ab.",
-        ops_card1_title: "vAOMS Dispatch & SimBrief",
-        ops_card1_body: "Buchen Sie reale Flüge direkt in vAOMS, planen Sie mit SimBrief und zeichnen Sie Ihren Flug automatisch auf.",
-        ops_card2_title: "Authentische Condor-Flotte",
-        ops_card2_body: "Fliegen Sie echte aktive Kennungen auf Airbus A330-900neo, A320ceo, A321ceo, A320neo, A321neo sowie Embraer E190 (operated by German Airways).",
-        ops_card3_title: "Im eigenen Tempo fliegen",
-        ops_card3_body: "Keine strengen Mindestflugstunden oder gesperrten Flugzeugtypen. Fliegen Sie auf VATSIM, IVAO oder offline, wann immer Sie Zeit haben.",
-
-        efb_title: "Dein gesamter Flug. Ein EFB.",
-        efb_desc: "Entwickelt für Piloten von Condor Virtual von JR Sim Solutions. Greifen Sie direkt im Browser auf PC, Tablet oder Smartphone auf SimBrief-OFP, Checklisten, Live-Wetter, Charts und Hoppie ACARS zu.",
-        efb_tab_overview: "Übersicht",
-        efb_tab_desktop: "Flight Deck",
-        efb_tab_mobile: "Mobile-Ansicht",
-        efb_banner_copy: "OFP, Checklisten, Live-Wetter, ACARS und Logbuch – entwickelt für Condor Virtual Piloten. Auf PC, Tablet oder Smartphone.",
-        pill_checklists: "Interaktive Checklisten",
-        pill_logbook: "Logbuch & Statistiken",
-        efb_cta: "Verfügbar für vCFG-Piloten",
-
-        live_kicker: "Live-Radar",
-        live_flights_title: "Aktuell in der Luft",
-        fleet_title: "Aktive Condor-Flotte",
-        fleet_subtitle: "Nur aktive Flugzeuge (ohne bestellte Maschinen / On Order) • Synchronisiert mit vAOMS.",
-        filter_all: "Gesamte Flotte",
-        filter_long: "Long Haul",
-        filter_short: "Short Haul",
-        e190_operator_notice: "Hinweis zur Embraer E190: Alle Embraer ERJ-190LR im Condor-Streckennetz werden durch German Airways betrieben (Operated by German Airways).",
-        e190_badge: "Operated by German Airways",
-        staff_kicker: "Leitung & Flugbetrieb",
-        staff_title: "Staff & Management",
-        staff_subtitle: "Unser ehrenamtliches Team hinter Condor Virtual • Live synchronisiert über vAOMS.",
-        staff_all_depts: "Alle Abteilungen",
-        discord_title: "Tritt unserem Crew Room auf Discord bei",
-        discord_desc: "Tausche dich auf Englisch und Deutsch mit anderen Piloten aus, fliege bei Gruppenflügen mit und erhalte schnelle Hilfe zu vAOMS und dem EFB.",
-        discord_btn: "Discord-Einladung öffnen",
-
-        vote_title: "Für Condor Virtual abstimmen",
-        vote_desc: "Ihnen gefällt es bei uns? Unterstützen Sie Condor Virtual mit Ihrer Stimme auf My Next Airline, damit noch mehr Piloten uns entdecken.",
-        vote_btn: "Jetzt abstimmen",
-        vote_copy: "Link kopieren",
-
-        legal_body_1: "Condor Virtual (vCFG) ist eine unabhängige, nicht-kommerzielle Virtual-Airline-Community für die private Flugsimulation. Es besteht keinerlei Verbindung oder Partnerschaft zur Condor Flugdienst GmbH.",
-        legal_body_2: "Alle Tätigkeiten und der gesamte Betrieb erfolgen ehrenamtlich und nicht-kommerziell. Eventuelle Spenden werden zu 100 % in Condor Virtual oder Partner-Virtual-Airlines reinvestiert.",
-        jr_attribution: "Condor Virtual ist ein Projekt von"
+        nav_ops: 'Flugbetrieb',
+        nav_live: 'Flotte & Flüge',
+        nav_staff: 'Team',
+        nav_efb: 'Flight Deck EFB',
+        nav_comm: 'Community',
+        nav_join: 'vCFG Beitreten',
+        top_notice_html: 'Condor Virtual simuliert Condor Flugdienst für Flugsimulatoren — keine Verbindung zur echten Airline. Zur echten Airline <a href="https://www.condor.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/80 hover:decoration-white">hier klicken</a>.',
+        hero_title: 'Fliege echte Condor-Strecken in einer einladenden Community.',
+        hero_subtitle: 'Erlebe authentische Flugpläne und Flottenumläufe der Condor auf der vAOMS-Plattform – inklusive unserem eigenen Flight Deck EFB für die Flugsimulation.',
+        hero_cta_primary: 'Jetzt vCFG Beitreten',
+        hero_cta_discord: 'Crew Discord Beitreten',
+        hero_disclaimer: 'Nicht-kommerziell & ehrenamtlich • Keine Verbindung zur Condor Flugdienst GmbH',
+        stats_live_label: 'Live vAOMS Airline-Statistiken',
+        stat_pilots: 'Aktive Piloten',
+        stat_aircraft: 'Flottenflugzeuge',
+        stat_flights: 'Abgeschlossene Flüge',
+        stat_hours: 'Geflogene Stunden',
+        ops_kicker: 'Unser Flugbetrieb',
+        ops_title: 'Echte Flugpläne, authentische Flotte, keine unnötigen Hürden.',
+        ops_desc: 'Ob ein kurzer Ferienflug von Frankfurt nach Palma de Mallorca oder ein Langstreckenflug mit dem A330-900neo nach Seattle oder Punta Cana – unser vAOMS-Betrieb spiegelt die realen Condor-Flugpläne wider.',
+        ops_card1_title: 'vAOMS Dispatch & SimBrief',
+        ops_card1_body: 'Wähle reale Flüge in vAOMS aus, plane direkt über SimBrief und verfolge deinen Flug mit automatischer PIREP-Übermittlung.',
+        ops_card2_title: 'Authentische Condor-Flotte',
+        ops_card2_body: 'Fliege reale aktive Registrierungen auf Airbus A330-900neo, A320ceo, A321ceo, A320neo, A321neo sowie Embraer E190 (operated by German Airways).',
+        ops_card3_title: 'Fliegen im eigenen Tempo',
+        ops_card3_body: 'Keine strengen Mindestflugstunden oder gesperrte Flugzeugtypen. Fliege auf VATSIM, IVAO oder offline, wann immer es dein Zeitplan erlaubt.',
+        efb_title: 'Dein gesamter Flug. Ein EFB.',
+        efb_desc: 'Entwickelt für Condor Virtual Piloten von JR Sim Solutions. Greife auf SimBrief OFPs, interaktive Checklisten, Live-METAR/ATIS/NOTAMs, Hoppie ACARS & CPDLC sowie dein Logbuch auf PC, Tablet oder Smartphone zu.',
+        efb_tab1: 'Multi-Device Suite',
+        efb_tab2: 'Flight Deck App',
+        efb_tab3: 'Mobile Companion',
+        efb_banner_copy: 'OFP, Checklisten, Live-Wetter, ACARS und dein Logbuch – entwickelt für Condor Virtual Piloten. Läuft direkt im Browser auf PC, Tablet oder Smartphone ohne Installation.',
+        efb_mobile_title: 'Nutze dein iPad oder Smartphone als eigenes Cockpit-EFB.',
+        efb_mobile_desc: 'Halte deinen Simulator-Bildschirm frei. Öffne das Condor Virtual Flight Deck EFB auf einem beliebigen Tablet oder Smartphone im Netzwerk für Checklisten, Wetterdaten und Hoppie CPDLC.',
+        live_kicker: 'Live-Radar-Feed',
+        live_flights_title: 'Aktive Flüge in der Luft',
+        btn_refresh: 'Aktualisieren',
+        fleet_kicker: 'Aktuelle Aktive Flotte',
+        fleet_title: 'Condor Virtual Flotte',
+        fleet_all: 'Gesamte Flotte',
+        fleet_long: 'Langstrecke',
+        fleet_short: 'Kurz- & Mittelstrecke',
+        fleet_sub_all: 'Alle Typen',
+        e190_banner_html: 'Embraer E190 Regionalflüge werden im Auftrag von Condor durch <strong>German Airways</strong> durchgeführt (operated by German Airways).',
+        e190_badge: 'Operated by German Airways',
+        staff_kicker: 'Führungs- & Betriebsteam',
+        staff_title: 'Unser Staff-Team',
+        staff_desc: 'Engagierte Freiwillige für Flugpläne, Flottenbetrieb, Pilotensupport und EFB-Entwicklung.',
+        staff_all_depts: 'Alle Abteilungen',
+        staff_empty: 'Derzeit sind keine öffentlichen Teammitglieder in vAOMS hinterlegt.',
+        comm_discord_title: 'Tritt dem Condor Virtual Discord bei',
+        comm_discord_desc: 'Tausche dich mit anderen virtuellen Piloten aus, erhalte Support für das Flight Deck EFB und vAOMS, teile Screenshots und nimm an Gruppenflügen teil.',
+        comm_discord_btn: 'Discord Einladung Öffnen',
+        comm_vote_title: 'Stimme für Condor Virtual',
+        comm_vote_desc: 'Dir gefällt das Fliegen bei vCFG? Gib deine Stimme auf My Next Airline ab, damit noch mehr Flugsimulations-Fans unsere Community entdecken.',
+        comm_vote_btn: 'Jetzt Abstimmen',
+        comm_copy_btn: 'Link Kopieren',
+        comm_copied_btn: 'Link Kopiert!',
+        legal_heading: 'Hinweis zur Unabhängigkeit & Nicht-Kommerzialität',
+        legal_non_affiliation: 'Condor Virtual (vCFG) ist eine unabhängige, nicht-kommerzielle Virtual-Airline-Community ausschließlich für die private Flugsimulation. Condor Virtual steht in KEINER Verbindung zur Condor Flugdienst GmbH oder deren Tochtergesellschaften. Alle Marken, Namen und Flugzeuglackierungen sind Eigentum der jeweiligen Rechteinhaber.',
+        legal_voluntary: 'Der gesamte Betrieb, alle Team-Aufgaben und Software-Tools werden zu 100 % ehrenamtlich und streng nicht-kommerziell bereitgestellt. Freiwillige Spenden werden vollständig in die Infrastruktur von Condor Virtual oder Partner-Virtual-Airlines reinvestiert.',
+        no_flights: 'Derzeit sind keine vCFG-Flüge aktiv in der Luft.',
+        seats_label: 'Sitze'
       }
     };
 
-    let currentLang = 'en';
+    // Active Condor Fleet (Planespotters.net active fleet only — excluding On order aircraft)
+    const ACTIVE_CONDOR_FLEET = [
+      // Long Haul — Airbus A330-900neo (18 active)
+      { registration: 'D-ANRA', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANRB', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Sea Blue', location: 'EDDF' },
+      { registration: 'D-ANRC', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-ANRD', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Passion Red', location: 'EDDF' },
+      { registration: 'D-ANRE', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Sunshine Yellow', location: 'EDDF' },
+      { registration: 'D-ANRF', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANRG', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Sea Blue', location: 'EDDF' },
+      { registration: 'D-ANRH', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-ANRI', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANRJ', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Passion Red', location: 'EDDF' },
+      { registration: 'D-ANRK', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-ANRL', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Sea Blue', location: 'EDDF' },
+      { registration: 'D-ANRM', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANRN', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-ANRO', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Sunshine Yellow', location: 'EDDF' },
+      { registration: 'D-ANRP', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Sea Blue', location: 'EDDF' },
+      { registration: 'D-ANRQ', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANRR', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Passion Red', location: 'EDDF' },
+
+      // Short Haul — Airbus A320ceo (13 active)
+      { registration: 'D-AICA', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Retro Hans', location: 'EDDF' },
+      { registration: 'D-AICD', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sunshine Yellow', location: 'EDDF' },
+      { registration: 'D-AICE', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Island Green', location: 'EDDL' },
+      { registration: 'D-AICF', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sea Blue', location: 'EDDH' },
+      { registration: 'D-AICG', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-AICH', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Passion Red', location: 'EDDM' },
+      { registration: 'D-AICI', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sunshine Yellow', location: 'EDDF' },
+      { registration: 'D-AICJ', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sea Blue', location: 'EDDL' },
+      { registration: 'D-AICK', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Island Green', location: 'EDDH' },
+      { registration: 'D-AICL', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-AICN', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Passion Red', location: 'EDDM' },
+      { registration: 'D-AICO', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sunshine Yellow', location: 'EDDF' },
+      { registration: 'D-AICP', type: 'Airbus A320-212', subtype: 'A320ceo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sea Blue', location: 'EDDL' },
+
+      // Short Haul — Airbus A321ceo (13 active)
+      { registration: 'D-AIAA', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-AIAB', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Sunshine Yellow', location: 'EDDF' },
+      { registration: 'D-AIAC', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Passion Red', location: 'EDDL' },
+      { registration: 'D-AIAD', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Sea Blue', location: 'EDDH' },
+      { registration: 'D-AIAE', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-AIAF', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-AIAG', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Sunshine Yellow', location: 'EDDM' },
+      { registration: 'D-AIAH', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Passion Red', location: 'EDDF' },
+      { registration: 'D-AIAI', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Sea Blue', location: 'EDDL' },
+      { registration: 'D-AIAJ', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Beach Beige', location: 'EDDH' },
+      { registration: 'D-AIAK', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-AIAL', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Sunshine Yellow', location: 'EDDM' },
+      { registration: 'D-AIAM', type: 'Airbus A321-211', subtype: 'A321ceo', category: 'SHORT', seats: '220 (Y220)', livery: 'Passion Red', location: 'EDDF' },
+
+      // Short Haul — Airbus A320neo (3 active)
+      { registration: 'D-ANCZ', type: 'Airbus A320-271N', subtype: 'A320neo', category: 'SHORT', seats: '180 (Y180)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANCY', type: 'Airbus A320-271N', subtype: 'A320neo', category: 'SHORT', seats: '180 (Y180)', livery: 'Sea Blue', location: 'EDDL' },
+      { registration: 'D-ANCX', type: 'Airbus A320-271N', subtype: 'A320neo', category: 'SHORT', seats: '180 (Y180)', livery: 'Beach Beige', location: 'EDDH' },
+
+      // Short Haul — Airbus A321neo (6 active)
+      { registration: 'D-ANLA', type: 'Airbus A321-271NX', subtype: 'A321neo', category: 'SHORT', seats: '233 (Y233)', livery: 'Island Green', location: 'EDDF' },
+      { registration: 'D-ANLB', type: 'Airbus A321-271NX', subtype: 'A321neo', category: 'SHORT', seats: '233 (Y233)', livery: 'Sea Blue', location: 'EDDF' },
+      { registration: 'D-ANLC', type: 'Airbus A321-271NX', subtype: 'A321neo', category: 'SHORT', seats: '233 (Y233)', livery: 'Sunshine Yellow', location: 'EDDL' },
+      { registration: 'D-ANLD', type: 'Airbus A321-271NX', subtype: 'A321neo', category: 'SHORT', seats: '233 (Y233)', livery: 'Passion Red', location: 'EDDH' },
+      { registration: 'D-ANLE', type: 'Airbus A321-271NX', subtype: 'A321neo', category: 'SHORT', seats: '233 (Y233)', livery: 'Beach Beige', location: 'EDDF' },
+      { registration: 'D-ANLF', type: 'Airbus A321-271NX', subtype: 'A321neo', category: 'SHORT', seats: '233 (Y233)', livery: 'Island Green', location: 'EDDM' },
+
+      // Short Haul — Embraer E190 (Operated by German Airways)
+      { registration: 'D-ACJJ', type: 'Embraer E190LR', subtype: 'E190', category: 'SHORT', seats: '100 (Y100)', livery: 'German Airways', location: 'EDDF', operatedBy: 'German Airways' },
+      { registration: 'D-ACJK', type: 'Embraer E190LR', subtype: 'E190', category: 'SHORT', seats: '100 (Y100)', livery: 'German Airways', location: 'EDDF', operatedBy: 'German Airways' },
+      { registration: 'D-ACJL', type: 'Embraer E190LR', subtype: 'E190', category: 'SHORT', seats: '100 (Y100)', livery: 'German Airways', location: 'EDDL', operatedBy: 'German Airways' },
+      { registration: 'D-ACJM', type: 'Embraer E190LR', subtype: 'E190', category: 'SHORT', seats: '100 (Y100)', livery: 'German Airways', location: 'EDDH', operatedBy: 'German Airways' },
+      { registration: 'D-ACJN', type: 'Embraer E190LR', subtype: 'E190', category: 'SHORT', seats: '100 (Y100)', livery: 'German Airways', location: 'EDDM', operatedBy: 'German Airways' }
+    ];
+
+    let currentLang = localStorage.getItem('vcfg_lang') || 'en';
+    let currentMainFleetCategory = 'ALL';
+    let currentSubFleetType = 'ALL';
+    let fleetData = [...ACTIVE_CONDOR_FLEET];
+    let liveFlightsData = [];
+    let staffData = [];
+    let currentStaffDept = 'ALL';
 
     function setLanguage(lang) {
       currentLang = lang;
+      localStorage.setItem('vcfg_lang', lang);
       document.documentElement.lang = lang;
 
       const btnEn = document.getElementById('lang-en');
       const btnDe = document.getElementById('lang-de');
-      if (lang === 'en') {
-        btnEn.className = "px-2.5 py-1 rounded-full transition-all bg-white dark:bg-condor-darkCard text-condor-espresso dark:text-condor-beach shadow-sm";
-        btnDe.className = "px-2.5 py-1 rounded-full transition-all text-condor-taupe dark:text-stone-400 hover:text-condor-espresso dark:hover:text-white";
-      } else {
-        btnDe.className = "px-2.5 py-1 rounded-full transition-all bg-white dark:bg-condor-darkCard text-condor-espresso dark:text-condor-beach shadow-sm";
-        btnEn.className = "px-2.5 py-1 rounded-full transition-all text-condor-taupe dark:text-stone-400 hover:text-condor-espresso dark:hover:text-white";
-      }
+      const activeClasses = ['bg-white', 'dark:bg-condor-darkCard', 'text-condor-espresso', 'dark:text-condor-beach', 'shadow-sm'];
+      const inactiveClasses = ['text-condor-taupe', 'dark:text-stone-400'];
 
-      const dict = translations[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-
-      const topNotice = document.getElementById('top-notice-bar');
-      if (topNotice) {
-        topNotice.innerHTML = lang === 'de'
-          ? 'Condor Virtual simuliert Condor Flugdienst für die Flugsimulation — keine Verbindung zur echten Airline. Zur echten Airline <a href="https://www.condor.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/80 hover:decoration-white">hier klicken</a>.'
-          : 'Condor Virtual simulates Condor Flugdienst for flight simulation — not affiliated with the real airline. For the real airline, <a href="https://www.condor.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/80 hover:decoration-white">click here</a>.';
-      }
-
-      renderLiveFlights(cachedFlights);
-      renderFleetSubTabs();
-      renderFleetList();
-      renderStaffFilters();
-      renderStaffGrid();
-    }
-
-    // =========================================================================
-    // vAOMS PUBLIC API INTEGRATION (HONEST LIVE DATA — ZERO FAKE FALLBACKS)
-    // =========================================================================
-    const VAOMS_API_BASE = "https://api.vaoms.io/v1";
-    const VAOMS_API_KEY = "d1ea8756-70b9-4d34-860d-89bbd30484f0";
-    // Optional: Paste your free Cloudflare Worker URL here (e.g. "https://vcfg-api.yourname.workers.dev")
-    const VAOMS_WORKER_PROXY = "";
-
-    // Active Condor Fleet Reference (Planespotters.net active fleet — strictly excluding 'On order')
-    const ACTIVE_CONDOR_FLEET = [
-      // Long Haul: Airbus A330-900neo (18 active)
-      { registration: "D-ANRA", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRB", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRC", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRD", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRE", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRF", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRG", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRH", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRI", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRJ", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRK", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRL", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRN", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRO", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRP", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRQ", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRR", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-      { registration: "D-ANRT", category: "LONG", subType: "A330-900neo", icao: "A339", model: "Airbus A330-941neo", seats: "310 (C30 W64 Y216)" },
-
-      // Short Haul: A320ceo (Airbus A320-200)
-      { registration: "D-AICA", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICD", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICF", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICG", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICH", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICK", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICL", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-212", seats: "180 (Y180)" },
-      { registration: "D-AICN", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-      { registration: "D-AICO", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-      { registration: "D-AICP", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-      { registration: "D-AICR", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-      { registration: "D-AICS", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-      { registration: "D-AICT", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-      { registration: "D-AICU", category: "SHORT", subType: "A320ceo", icao: "A320", model: "Airbus A320-214", seats: "180 (Y180)" },
-
-      // Short Haul: A321ceo (Airbus A321-200)
-      { registration: "D-AIAA", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAB", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAC", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAD", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAE", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAF", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAG", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-AIAH", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-ATCA", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-ATCB", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-ATCC", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-      { registration: "D-ATCD", category: "SHORT", subType: "A321ceo", icao: "A321", model: "Airbus A321-211", seats: "220 (Y220)" },
-
-      // Short Haul: A320neo (Airbus A320-271N)
-      { registration: "D-ANCA", category: "SHORT", subType: "A320neo", icao: "A20N", model: "Airbus A320-271N", seats: "180 (Y180)" },
-      { registration: "D-ANCB", category: "SHORT", subType: "A320neo", icao: "A20N", model: "Airbus A320-271N", seats: "180 (Y180)" },
-      { registration: "D-ANCC", category: "SHORT", subType: "A320neo", icao: "A20N", model: "Airbus A320-271N", seats: "180 (Y180)" },
-      { registration: "D-ANCD", category: "SHORT", subType: "A320neo", icao: "A20N", model: "Airbus A320-271N", seats: "180 (Y180)" },
-      { registration: "D-ANCE", category: "SHORT", subType: "A320neo", icao: "A20N", model: "Airbus A320-271N", seats: "180 (Y180)" },
-
-      // Short Haul: A321neo (Airbus A321-271NX)
-      { registration: "D-ANLA", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLB", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLC", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLD", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLE", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLF", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLG", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLH", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-      { registration: "D-ANLI", category: "SHORT", subType: "A321neo", icao: "A21N", model: "Airbus A321-271NX", seats: "233 (Y233)" },
-
-      // Short Haul: E190 (Operated by German Airways)
-      { registration: "D-ACJJ", category: "SHORT", subType: "E190", icao: "E190", model: "Embraer ERJ-190LR", seats: "100 (Y100)", operatedBy: "German Airways" },
-      { registration: "D-AJHW", category: "SHORT", subType: "E190", icao: "E190", model: "Embraer ERJ-190LR", seats: "100 (Y100)", operatedBy: "German Airways" },
-      { registration: "D-AWBA", category: "SHORT", subType: "E190", icao: "E190", model: "Embraer ERJ-190LR", seats: "100 (Y100)", operatedBy: "German Airways" }
-    ];
-
-    let cachedFlights = [];
-    let cachedStaff = [];
-    let activeStaffDept = 'ALL';
-    let liveVaomsFleetMap = new Map();
-    let apiReachable = false;
-    let lastApiError = "";
-    let activeFleetCategory = 'ALL'; // 'ALL' | 'LONG' | 'SHORT'
-    let activeFleetSubType = 'ALL';  // 'ALL' | 'A330-900neo' | 'A320ceo' | 'A321ceo' | 'A320neo' | 'A321neo' | 'E190'
-
-    async function vaomsGet(endpoint) {
-      const targetUrl = `${VAOMS_API_BASE}${endpoint}`;
-      const options = {
-        method: "GET",
-        headers: {
-          "X-VAOMS-Key": VAOMS_API_KEY,
-          "Accept": "application/json"
-        }
-      };
-
-      // Attempt 1: Custom Cloudflare Worker if configured
-      if (VAOMS_WORKER_PROXY) {
-        const workerUrl = `${VAOMS_WORKER_PROXY.replace(/\/$/, "")}${endpoint}`;
-        const workerRes = await fetch(workerUrl, { headers: { "Accept": "application/json" } });
-        if (workerRes.ok) {
-          return await workerRes.json();
-        }
-        throw new Error(`Worker HTTP ${workerRes.status}`);
-      }
-
-      // Attempt 2: Direct request to api.vaoms.io
-      try {
-        const directRes = await fetch(targetUrl, options);
-        if (directRes.ok) {
-          return await directRes.json();
-        }
-        lastApiError = `HTTP ${directRes.status}`;
-      } catch (directErr) {
-        lastApiError = "CORS / Network";
-      }
-
-      // Attempt 3: Header-forwarding CORS relay fallback
-      const relayUrl = `https://thingproxy.freeboard.io/fetch/${targetUrl}`;
-      const relayRes = await fetch(relayUrl, options);
-      if (!relayRes.ok) {
-        lastApiError = `HTTP ${relayRes.status}`;
-        throw new Error(lastApiError);
-      }
-      return await relayRes.json();
-    }
-
-    async function fetchVaomsData() {
-      const statusDot = document.getElementById("api-status-dot");
-      const statusText = document.getElementById("api-status-text");
-
-      try {
-        const [statsRes, flightsRes, fleetRes, staffRes] = await Promise.all([
-          vaomsGet("/stats"),
-          vaomsGet("/flights"),
-          vaomsGet("/fleet"),
-          vaomsGet("/staff").catch(() => [])
-        ]);
-
-        apiReachable = true;
-        if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-condor-island animate-pulse";
-        if (statusText) statusText.textContent = currentLang === 'de' ? "Live vAOMS Airline-Statistiken" : "Live vAOMS Airline Statistics";
-
-        // Parse /stats cleanly (no fake fallback values)
-        const statsData = statsRes?.data || statsRes || {};
-        const elPilots = document.getElementById("stat-pilots");
-        const elAircraft = document.getElementById("stat-aircraft");
-        const elFlights = document.getElementById("stat-flights");
-        const elHours = document.getElementById("stat-hours");
-
-        if (elPilots) elPilots.textContent = statsData.pilots !== undefined ? Number(statsData.pilots).toLocaleString() : "0";
-        if (elAircraft) elAircraft.textContent = statsData.aircraft !== undefined ? Number(statsData.aircraft).toLocaleString() : String(ACTIVE_CONDOR_FLEET.length);
-        if (elFlights) elFlights.textContent = statsData.flights !== undefined ? Number(statsData.flights).toLocaleString() : "0";
-        if (elHours) elHours.textContent = statsData.hours !== undefined ? `${Math.round(Number(statsData.hours)).toLocaleString()} h` : "0 h";
-
-        // Parse /flights cleanly
-        const flightsArr = Array.isArray(flightsRes) ? flightsRes : (flightsRes?.data || flightsRes?.flights || []);
-        cachedFlights = flightsArr;
-        renderLiveFlights(cachedFlights);
-
-        // Parse /fleet to enrich active airframes with live vAOMS location/status if available
-        const fleetArr = Array.isArray(fleetRes) ? fleetRes : (fleetRes?.data || fleetRes?.fleet || []);
-        liveVaomsFleetMap.clear();
-        fleetArr.forEach(item => {
-          if (item && item.registration) {
-            liveVaomsFleetMap.set(String(item.registration).toUpperCase(), item);
-          }
-        });
-        renderFleetList();
-
-        // Parse /staff cleanly (first name, title, department, photo)
-        const staffArr = Array.isArray(staffRes) ? staffRes : (staffRes?.data || staffRes?.staff || []);
-        cachedStaff = staffArr;
-        renderStaffFilters();
-        renderStaffGrid();
-
-      } catch (err) {
-        apiReachable = false;
-        const errDetail = lastApiError || err?.message || "Blocked";
-        if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-condor-sunshine";
-        if (statusText) {
-          statusText.textContent = currentLang === 'de'
-            ? `vAOMS Live-Feed nicht erreichbar (${errDetail})`
-            : `vAOMS Live Feed Unavailable (${errDetail})`;
-        }
-
-        // Honest dashes — never show fake statistics or fake active flights
-        const elPilots = document.getElementById("stat-pilots");
-        const elAircraft = document.getElementById("stat-aircraft");
-        const elFlights = document.getElementById("stat-flights");
-        const elHours = document.getElementById("stat-hours");
-
-        if (elPilots) elPilots.textContent = "—";
-        if (elAircraft) elAircraft.textContent = String(ACTIVE_CONDOR_FLEET.length);
-        if (elFlights) elFlights.textContent = "—";
-        if (elHours) elHours.textContent = "—";
-
-        cachedFlights = [];
-        cachedStaff = [];
-        renderLiveFlights([]);
-        renderFleetList();
-        renderStaffFilters();
-        renderStaffGrid();
-      }
-    }
-
-    function selectStaffDept(dept) {
-      activeStaffDept = dept;
-      renderStaffFilters();
-      renderStaffGrid();
-    }
-
-    function renderStaffFilters() {
-      const container = document.getElementById("staff-dept-filters");
-      if (!container) return;
-
-      const departments = Array.from(
-        new Set(
-          cachedStaff
-            .map(s => (s.department || s.dept || "").trim())
-            .filter(Boolean)
-        )
-      );
-
-      if (departments.length <= 1) {
-        container.innerHTML = "";
-        return;
-      }
-
-      const allLabel = translations[currentLang].staff_all_depts;
-      const pills = [{ id: 'ALL', label: allLabel }, ...departments.map(d => ({ id: d, label: d }))];
-
-      container.innerHTML = pills.map(pill => {
-        const isActive = activeStaffDept === pill.id;
-        const btnClass = isActive
-          ? "px-4 py-2 rounded-full bg-condor-beach text-condor-espresso shadow-sm transition-all"
-          : "px-4 py-2 rounded-full bg-white dark:bg-condor-darkCard text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white transition-all";
-        return `<button type="button" onclick="selectStaffDept('${escapeHtml(pill.id)}')" class="${btnClass}">${escapeHtml(pill.label)}</button>`;
-      }).join('');
-    }
-
-    function renderStaffGrid() {
-      const grid = document.getElementById("staff-grid");
-      if (!grid) return;
-
-      const filteredStaff = cachedStaff.filter(member => {
-        if (activeStaffDept === 'ALL') return true;
-        const dept = (member.department || member.dept || "").trim();
-        return dept === activeStaffDept;
-      });
-
-      if (!filteredStaff || filteredStaff.length === 0) {
-        let emptyMsg = "";
-        if (!apiReachable) {
-          emptyMsg = currentLang === 'de'
-            ? "Die Team-Daten konnten derzeit nicht von api.vaoms.io geladen werden. Bitte versuchen Sie es später erneut oder besuchen Sie vAOMS."
-            : "Staff roster could not be loaded from api.vaoms.io right now. Please try again shortly or view the team in vAOMS.";
+      if (btnEn && btnDe) {
+        if (lang === 'en') {
+          btnEn.classList.add(...activeClasses);
+          btnEn.classList.remove(...inactiveClasses);
+          btnDe.classList.remove(...activeClasses);
+          btnDe.classList.add(...inactiveClasses);
         } else {
-          emptyMsg = currentLang === 'de'
-            ? "Derzeit sind keine öffentlichen Team-Mitglieder im vAOMS-System gelistet."
-            : "No public staff members are currently listed in vAOMS.";
+          btnDe.classList.add(...activeClasses);
+          btnDe.classList.remove(...inactiveClasses);
+          btnEn.classList.remove(...activeClasses);
+          btnEn.classList.add(...inactiveClasses);
         }
-
-        grid.innerHTML = `
-          <div class="col-span-full rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
-            ${emptyMsg}
-          </div>
-        `;
-        return;
       }
 
-      grid.innerHTML = filteredStaff.map(member => {
-        const firstName = member.first_name || member.firstName || member.name || "Crew";
-        const title = member.title || member.role || member.position || "Staff Member";
-        const department = member.department || member.dept || "";
-        const photoUrl = member.photo || member.avatar || member.image || member.photo_url || "";
-        const initial = firstName.charAt(0).toUpperCase() || "C";
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
 
-        const avatarHtml = photoUrl
-          ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(firstName)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-14 h-14 rounded-2xl object-cover bg-condor-beachSoft dark:bg-stone-800 shrink-0" />
-             <div style="display:none;" class="w-14 h-14 rounded-2xl bg-condor-beach/30 text-condor-espresso dark:text-condor-beach font-display font-extrabold text-lg items-center justify-center shrink-0">${escapeHtml(initial)}</div>`
-          : `<div class="w-14 h-14 rounded-2xl bg-condor-beach/30 text-condor-espresso dark:text-condor-beach font-display font-extrabold text-lg flex items-center justify-center shrink-0">${escapeHtml(initial)}</div>`;
+      const noticeBar = document.getElementById('top-notice-bar');
+      if (noticeBar) {
+        noticeBar.innerHTML = I18N[lang].top_notice_html;
+      }
 
-        const deptBadge = department
-          ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-semibold text-condor-taupe dark:text-condor-beach mt-1.5">${escapeHtml(department)}</span>`
-          : "";
+      const e190BannerText = document.getElementById('e190-partner-text');
+      if (e190BannerText) {
+        e190BannerText.innerHTML = I18N[lang].e190_banner_html;
+      }
 
-        return `
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm flex items-center gap-4 hover:shadow-warmLg transition-shadow">
-            ${avatarHtml}
-            <div class="min-w-0">
-              <h3 class="font-display font-bold text-base text-condor-espresso dark:text-white truncate">${escapeHtml(firstName)}</h3>
-              <p class="text-xs sm:text-sm text-condor-taupe dark:text-stone-300 truncate">${escapeHtml(title)}</p>
-              ${deptBadge}
-            </div>
-          </div>
-        `;
-      }).join('');
+      renderSubTabs();
+      renderLiveFlights(liveFlightsData);
+      renderFleet();
+      renderStaff();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('vcfg_theme', isDark ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('vcfg_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    function switchEfbView(view) {
+      ['suite', 'desktop', 'mobile'].forEach((v) => {
+        const panel = document.getElementById(`efb-view-${v}`);
+        const tab = document.getElementById(`efb-tab-${v}`);
+        if (panel && tab) {
+          if (v === view) {
+            panel.classList.remove('hidden');
+            tab.classList.add('bg-condor-beach', 'text-condor-espresso');
+            tab.classList.remove('text-stone-300');
+          } else {
+            panel.classList.add('hidden');
+            tab.classList.remove('bg-condor-beach', 'text-condor-espresso');
+            tab.classList.add('text-stone-300');
+          }
+        }
+      });
+    }
+
+    async function copyVoteLink() {
+      const url = 'https://mynextairline.com/airlines/condor-virtual';
+      const btn = document.getElementById('copy-vote-btn');
+      try {
+        await navigator.clipboard.writeText(url);
+        if (btn) btn.querySelector('span').textContent = I18N[currentLang].comm_copied_btn;
+        setTimeout(() => {
+          if (btn) btn.querySelector('span').textContent = I18N[currentLang].comm_copy_btn;
+        }, 2500);
+      } catch (e) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function updateUtcClock() {
+      const now = new Date();
+      const hh = String(now.getUTCHours()).padStart(2, '0');
+      const mm = String(now.getUTCMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('utc-clock');
+      if (clockEl) clockEl.textContent = `UTC ${hh}:${mm}`;
+    }
+
+    // Fetch via your Cloudflare Worker first, then direct vAOMS API fallback
+    async function vaomsFetch(endpoint) {
+      if (VAOMS_WORKER_PROXY) {
+        const workerUrl = `${VAOMS_WORKER_PROXY.replace(/\/$/, '')}${endpoint}`;
+        const res = await fetch(workerUrl, { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`Worker HTTP ${res.status}`);
+        return await res.json();
+      }
+
+      const directUrl = `${VAOMS_API_BASE}${endpoint}`;
+      const res = await fetch(directUrl, {
+        headers: {
+          'X-VAOMS-Key': VAOMS_API_KEY,
+          'Accept': 'application/json'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function unwrapApiPayload(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.data)) return raw.data;
+        if (Array.isArray(raw.flights)) return raw.flights;
+        if (Array.isArray(raw.fleet)) return raw.fleet;
+        if (Array.isArray(raw.staff)) return raw.staff;
+        if (raw.data && typeof raw.data === 'object') return raw.data;
+      }
+      return raw;
+    }
+
+    async function fetchVaomsData(manual = false) {
+      const refreshIcon = document.getElementById('refresh-icon');
+      const statusDot = document.getElementById('api-status-dot');
+      const statusText = document.getElementById('api-status-text');
+
+      if (manual && refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      let connected = false;
+      let lastErrorMsg = '';
+
+      // 1. GET /stats
+      try {
+        const rawStats = await vaomsFetch('/stats');
+        const stats = unwrapApiPayload(rawStats) || {};
+        connected = true;
+
+        const pilotsEl = document.getElementById('stat-pilots');
+        const aircraftEl = document.getElementById('stat-aircraft');
+        const flightsEl = document.getElementById('stat-flights');
+        const hoursEl = document.getElementById('stat-hours');
+
+        const pilotsVal = stats.pilots ?? stats.total_pilots ?? stats.active_pilots ?? stats.roster_count;
+        const aircraftVal = stats.aircraft ?? stats.total_aircraft ?? stats.fleet_count;
+        const flightsVal = stats.flights ?? stats.total_flights ?? stats.pireps;
+        const hoursVal = stats.hours ?? stats.total_hours ?? stats.flight_hours;
+
+        if (pilotsEl && pilotsVal !== undefined) pilotsEl.textContent = Number(pilotsVal).toLocaleString();
+        if (aircraftEl) aircraftEl.textContent = aircraftVal !== undefined ? Number(aircraftVal).toLocaleString() : String(ACTIVE_CONDOR_FLEET.length);
+        if (flightsEl && flightsVal !== undefined) flightsEl.textContent = Number(flightsVal).toLocaleString();
+        if (hoursEl && hoursVal !== undefined) hoursEl.textContent = Math.round(Number(hoursVal)).toLocaleString();
+      } catch (err) {
+        lastErrorMsg = err.message || 'API error';
+        const aircraftEl = document.getElementById('stat-aircraft');
+        if (aircraftEl && aircraftEl.textContent === '--') {
+          aircraftEl.textContent = String(ACTIVE_CONDOR_FLEET.length);
+        }
+      }
+
+      // 2. GET /flights
+      try {
+        const rawFlights = await vaomsFetch('/flights');
+        const flights = unwrapApiPayload(rawFlights);
+        connected = true;
+        liveFlightsData = Array.isArray(flights) ? flights : [];
+        renderLiveFlights(liveFlightsData);
+      } catch (err) {
+        if (!lastErrorMsg) lastErrorMsg = err.message || 'API error';
+        liveFlightsData = [];
+        renderLiveFlights([]);
+      }
+
+      // 3. GET /fleet (Enrich real active fleet locations if available in vAOMS)
+      try {
+        const rawFleet = await vaomsFetch('/fleet');
+        const apiFleet = unwrapApiPayload(rawFleet);
+        connected = true;
+        if (Array.isArray(apiFleet) && apiFleet.length > 0) {
+          const locationByReg = {};
+          apiFleet.forEach((item) => {
+            if (item && item.registration) {
+              locationByReg[item.registration.toUpperCase()] = item.location || item.hub || item.airport;
+            }
+          });
+          fleetData = ACTIVE_CONDOR_FLEET.map((ac) => ({
+            ...ac,
+            location: locationByReg[ac.registration] || ac.location
+          }));
+          renderFleet();
+        }
+      } catch (_) {}
+
+      // 4. GET /staff (Staff members not marked hidden: first_name, title, department, photo)
+      try {
+        const rawStaff = await vaomsFetch('/staff');
+        const staffList = unwrapApiPayload(rawStaff);
+        connected = true;
+        staffData = Array.isArray(staffList) ? staffList : [];
+        renderStaff();
+      } catch (_) {
+        staffData = [];
+        renderStaff();
+      }
+
+      if (statusDot && statusText) {
+        if (connected) {
+          statusDot.classList.remove('bg-condor-sunshine', 'bg-condor-passion');
+          statusDot.classList.add('bg-condor-island');
+          statusText.textContent = I18N[currentLang].stats_live_label;
+        } else {
+          statusDot.classList.remove('bg-condor-island');
+          statusDot.classList.add('bg-condor-sunshine');
+          statusText.textContent = `vAOMS Live API (${lastErrorMsg})`;
+        }
+      }
+
+      if (manual && refreshIcon) {
+        setTimeout(() => refreshIcon.classList.remove('animate-spin'), 400);
+      }
     }
 
     function renderLiveFlights(flights) {
-      const list = document.getElementById("live-flights-list");
-      const countBadge = document.getElementById("live-flights-count");
-      if (!list) return;
-
-      if (countBadge) {
-        countBadge.textContent = `${flights.length} ${currentLang === 'de' ? 'aktive Flüge' : 'active flights'}`;
-      }
+      const container = document.getElementById('live-flights-list');
+      if (!container) return;
 
       if (!flights || flights.length === 0) {
-        let emptyMsg = "";
-        if (!apiReachable) {
-          emptyMsg = currentLang === 'de'
-            ? "Live-Flugdaten konnten derzeit nicht von api.vaoms.io geladen werden. Öffnen Sie vAOMS für das Live-Radar."
-            : "Live flight telemetry could not be fetched from api.vaoms.io right now. Open vAOMS to view the live radar.";
-        } else {
-          emptyMsg = currentLang === 'de'
-            ? "Derzeit sind keine vCFG-Flüge aktiv in der Luft. Starten Sie Ihren nächsten Flug über vAOMS."
-            : "No vCFG flights are active in the air right now. Dispatch your next flight via vAOMS.";
-        }
-        list.innerHTML = `<div class="p-8 text-center text-sm text-condor-taupe dark:text-stone-400">${emptyMsg}</div>`;
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+            ${I18N[currentLang].no_flights}
+          </div>`;
         return;
       }
 
-      list.innerHTML = flights.map(f => {
-        const callsign = f.callsign || f.flight_number || f.flight || "CFG";
-        const pilot = f.pilot?.first_name || f.pilot_name || f.pilot || "vCFG Crew";
-        const dep = f.departure_icao || f.departure || f.origin || "—";
-        const arr = f.arrival_icao || f.arrival || f.destination || "—";
-        const acType = f.aircraft_type || f.aircraft?.type || f.aircraft || "—";
-        const phase = f.phase || f.status || "Enroute";
+      container.innerHTML = flights.map((f) => {
+        const callsign = f.callsign || f.flight_number || f.flight || 'CFG';
+        const dep = f.departure || f.dep || f.origin || '----';
+        const arr = f.arrival || f.arr || f.destination || '----';
+        const ac = f.aircraft || f.aircraft_type || f.type || '';
+        const reg = f.registration || '';
+        const pilotName = f.pilot?.first_name || f.pilot_name || f.first_name || '';
+        const pilotId = f.pilot?.pilot_id || f.pilot_id || '';
+        const pilotLabel = [pilotName, pilotId].filter(Boolean).join(' • ') || 'vCFG Crew';
+        const alt = f.altitude != null ? `FL${Math.round(Number(f.altitude) / 100)}` : '';
+        const gs = f.groundspeed != null ? `${Math.round(Number(f.groundspeed))} kt` : '';
+        const telemetry = [alt, gs].filter(Boolean).join(' • ');
+        const phase = f.phase || f.status || 'Enroute';
 
         return `
-          <div class="px-6 py-4 sm:px-8 flex flex-wrap items-center justify-between gap-4 hover:bg-condor-beachSoft/40 dark:hover:bg-stone-800/40 transition-colors tabular">
+          <div class="rounded-3xl bg-white dark:bg-condor-darkCard px-6 py-4 shadow-warm flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <span class="font-display font-bold text-condor-espresso dark:text-condor-beach">${escapeHtml(callsign)}</span>
-              <span class="text-sm font-semibold text-condor-espresso dark:text-white">${escapeHtml(dep)} → ${escapeHtml(arr)}</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-condor-beachSoft dark:bg-stone-800 font-display font-bold text-xs text-condor-espresso dark:text-condor-beach tabular">
+                ${callsign}
+              </span>
+              <div>
+                <div class="font-display font-bold text-base text-condor-espresso dark:text-white tracking-wide">
+                  ${dep} <span class="text-condor-beachHover mx-1">→</span> ${arr}
+                </div>
+                <div class="text-xs text-condor-taupe dark:text-stone-400">
+                  ${pilotLabel} ${ac ? `• ${ac}` : ''} ${reg ? `(${reg})` : ''}
+                </div>
+              </div>
             </div>
-            <div class="flex items-center gap-4 text-xs text-condor-taupe dark:text-stone-300">
-              <span>${escapeHtml(pilot)}</span>
-              <span class="px-2.5 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 font-semibold">${escapeHtml(acType)}</span>
-              <span class="px-2.5 py-1 rounded-full bg-condor-island/15 text-condor-island font-semibold">${escapeHtml(phase)}</span>
+
+            <div class="flex items-center gap-4 tabular text-xs">
+              ${telemetry ? `<span class="text-condor-taupe dark:text-stone-400 font-medium">${telemetry}</span>` : ''}
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-condor-island/15 text-condor-island font-display font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-condor-island"></span>
+                ${phase}
+              </span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function selectFleetCategory(category) {
-      activeFleetCategory = category;
-      activeFleetSubType = 'ALL';
+    function setMainFleetCategory(category) {
+      currentMainFleetCategory = category;
+      currentSubFleetType = 'ALL';
 
-      document.querySelectorAll('.fleet-cat-btn').forEach(btn => {
-        if (btn.getAttribute('data-cat') === category) {
-          btn.className = "fleet-cat-btn px-4 py-2 rounded-full bg-condor-beach text-condor-espresso transition-all";
+      ['ALL', 'LONG', 'SHORT'].forEach((cat) => {
+        const btn = document.getElementById(`fleet-cat-${cat}`);
+        if (!btn) return;
+        if (cat === category) {
+          btn.classList.add('bg-condor-beach', 'text-condor-espresso', 'font-bold');
+          btn.classList.remove('text-condor-taupe', 'dark:text-stone-300', 'font-semibold');
         } else {
-          btn.className = "fleet-cat-btn px-4 py-2 rounded-full bg-white dark:bg-condor-darkCard text-condor-taupe dark:text-stone-300 hover:text-condor-espresso transition-all";
+          btn.classList.remove('bg-condor-beach', 'text-condor-espresso', 'font-bold');
+          btn.classList.add('text-condor-taupe', 'dark:text-stone-300', 'font-semibold');
         }
       });
 
-      renderFleetSubTabs();
-      renderFleetList();
+      renderSubTabs();
+      renderFleet();
     }
 
-    function selectFleetSubType(subType) {
-      activeFleetSubType = subType;
-      renderFleetSubTabs();
-      renderFleetList();
+    function setSubFleetType(subtype) {
+      currentSubFleetType = subtype;
+      renderSubTabs();
+      renderFleet();
     }
 
-    function renderFleetSubTabs() {
-      const wrapper = document.getElementById("fleet-subtabs-wrapper");
-      const gaBanner = document.getElementById("german-airways-banner");
+    function renderSubTabs() {
+      const wrapper = document.getElementById('fleet-subtabs-wrapper');
       if (!wrapper) return;
 
-      wrapper.classList.remove('hidden');
+      let subOptions = [];
 
-      let subTabs = [];
-      if (activeFleetCategory === 'ALL') {
-        subTabs = [
-          { id: 'ALL', label: currentLang === 'de' ? 'Alle Typen' : 'All Types' },
+      if (currentMainFleetCategory === 'ALL') {
+        subOptions = [
+          { id: 'ALL', label: I18N[currentLang].fleet_sub_all },
           { id: 'A330-900neo', label: 'A330-900neo' },
           { id: 'A320ceo', label: 'A320ceo' },
           { id: 'A321ceo', label: 'A321ceo' },
@@ -1289,14 +1317,14 @@
           { id: 'A321neo', label: 'A321neo' },
           { id: 'E190', label: 'E190 (German Airways)' }
         ];
-      } else if (activeFleetCategory === 'LONG') {
-        subTabs = [
-          { id: 'ALL', label: currentLang === 'de' ? 'Alle Long Haul' : 'All Long Haul' },
+      } else if (currentMainFleetCategory === 'LONG') {
+        subOptions = [
+          { id: 'ALL', label: I18N[currentLang].fleet_sub_all },
           { id: 'A330-900neo', label: 'A330-900neo' }
         ];
-      } else {
-        subTabs = [
-          { id: 'ALL', label: currentLang === 'de' ? 'Alle Short Haul' : 'All Short Haul' },
+      } else if (currentMainFleetCategory === 'SHORT') {
+        subOptions = [
+          { id: 'ALL', label: I18N[currentLang].fleet_sub_all },
           { id: 'A320ceo', label: 'A320ceo' },
           { id: 'A321ceo', label: 'A321ceo' },
           { id: 'A320neo', label: 'A320neo' },
@@ -1305,129 +1333,181 @@
         ];
       }
 
-      wrapper.innerHTML = subTabs.map(tab => {
-        const isActive = activeFleetSubType === tab.id;
-        const btnClass = isActive
-          ? "px-3.5 py-1.5 rounded-full bg-condor-espresso dark:bg-white text-white dark:text-condor-espresso shadow-sm transition-all"
-          : "px-3.5 py-1.5 rounded-full bg-condor-beachSoft/80 dark:bg-stone-800/80 text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white transition-all";
-        return `<button type="button" onclick="selectFleetSubType('${tab.id}')" class="${btnClass}">${escapeHtml(tab.label)}</button>`;
-      }).join('');
+      wrapper.classList.remove('hidden');
+      wrapper.innerHTML = subOptions.map((opt) => {
+        const isActive = currentSubFleetType === opt.id;
+        const count = opt.id === 'ALL'
+          ? (currentMainFleetCategory === 'ALL'
+              ? fleetData.length
+              : fleetData.filter((a) => a.category === currentMainFleetCategory).length)
+          : fleetData.filter((a) => a.subtype === opt.id).length;
 
-      if (gaBanner) {
-        if (activeFleetSubType === 'E190') {
-          gaBanner.classList.remove('hidden');
-        } else {
-          gaBanner.classList.add('hidden');
-        }
-      }
+        const cls = isActive
+          ? 'bg-condor-espresso dark:bg-condor-beach text-white dark:text-condor-espresso font-bold shadow-sm'
+          : 'bg-white dark:bg-condor-darkCard text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white font-semibold shadow-warm';
+
+        return `
+          <button type="button" onclick="setSubFleetType('${opt.id}')"
+                  class="px-4 py-1.5 rounded-full text-xs font-display transition-all ${cls}">
+            ${opt.label} <span class="opacity-70">(${count})</span>
+          </button>
+        `;
+      }).join('');
     }
 
-    function renderFleetList() {
-      const list = document.getElementById("fleet-list");
-      if (!list) return;
+    function renderFleet() {
+      const grid = document.getElementById('fleet-grid');
+      const e190Banner = document.getElementById('e190-partner-banner');
+      if (!grid) return;
 
-      const filtered = ACTIVE_CONDOR_FLEET.filter(ac => {
-        if (activeFleetCategory !== 'ALL' && ac.category !== activeFleetCategory) {
-          return false;
-        }
-        if (activeFleetSubType !== 'ALL' && ac.subType !== activeFleetSubType) {
-          return false;
-        }
-        return true;
+      const countAll = document.getElementById('count-all');
+      const countLong = document.getElementById('count-long');
+      const countShort = document.getElementById('count-short');
+      if (countAll) countAll.textContent = `(${fleetData.length})`;
+      if (countLong) countLong.textContent = `(${fleetData.filter((a) => a.category === 'LONG').length})`;
+      if (countShort) countShort.textContent = `(${fleetData.filter((a) => a.category === 'SHORT').length})`;
+
+      const filtered = fleetData.filter((ac) => {
+        const catMatch = currentMainFleetCategory === 'ALL' || ac.category === currentMainFleetCategory;
+        const subMatch = currentSubFleetType === 'ALL' || ac.subtype === currentSubFleetType;
+        return catMatch && subMatch;
       });
 
-      list.innerHTML = filtered.map(ac => {
-        const liveMatch = liveVaomsFleetMap.get(ac.registration.toUpperCase());
-        const liveLocation = liveMatch?.location || liveMatch?.current_airport || null;
-        const operatorBadge = ac.operatedBy
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-condor-sea/15 text-condor-sea dark:text-sky-300 font-semibold text-[11px]">${escapeHtml(translations[currentLang].e190_badge)}</span>`
-          : '';
-        const locationBadge = liveLocation
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-condor-island/15 text-condor-island font-semibold text-[11px]">@${escapeHtml(liveLocation)}</span>`
+      if (e190Banner) {
+        if (currentSubFleetType === 'E190') {
+          e190Banner.classList.remove('hidden');
+        } else {
+          e190Banner.classList.add('hidden');
+        }
+      }
+
+      const stripeColorMap = {
+        'Island Green': 'bg-condor-island',
+        'Sea Blue': 'bg-condor-sea',
+        'Beach Beige': 'bg-condor-beach',
+        'Passion Red': 'bg-condor-passion',
+        'Sunshine Yellow': 'bg-condor-sunshine',
+        'Retro Hans': 'bg-condor-beachHover',
+        'German Airways': 'bg-condor-taupe'
+      };
+
+      grid.innerHTML = filtered.map((ac) => {
+        const dotColor = stripeColorMap[ac.livery] || 'bg-condor-beach';
+        const operatedBadge = ac.operatedBy
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-bold text-condor-espresso dark:text-condor-beach">
+               ${I18N[currentLang].e190_badge}
+             </div>`
           : '';
 
         return `
-          <div class="px-6 py-4 sm:px-8 flex flex-wrap items-center justify-between gap-4 hover:bg-condor-beachSoft/40 dark:hover:bg-stone-800/40 transition-colors tabular">
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-              <span class="font-display font-bold text-sm text-condor-espresso dark:text-white">${escapeHtml(ac.registration)}</span>
-              <span class="text-sm text-condor-taupe dark:text-stone-300">${escapeHtml(ac.model)}</span>
-              ${operatorBadge}
-              ${locationBadge}
+          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-display font-extrabold text-lg text-condor-espresso dark:text-white tracking-tight tabular">${ac.registration}</span>
+                <div class="text-xs font-medium text-condor-taupe dark:text-stone-400 mt-0.5">${ac.type}</div>
+                ${operatedBadge}
+              </div>
+              <span class="px-3 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-bold text-condor-espresso dark:text-condor-beach tabular shrink-0">
+                ${ac.location}
+              </span>
             </div>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="text-condor-taupe dark:text-stone-400 hidden sm:inline">${escapeHtml(ac.seats)}</span>
-              <span class="px-3 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 font-display font-bold text-condor-espresso dark:text-condor-beach">${escapeHtml(ac.subType)}</span>
+
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100 dark:border-stone-800/80 text-xs text-condor-taupe dark:text-stone-400">
+              <span class="inline-flex items-center gap-2 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+                ${ac.livery}
+              </span>
+              <span class="tabular font-medium">${ac.seats} ${I18N[currentLang].seats_label}</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    function setStaffDepartment(dept) {
+      currentStaffDept = dept;
+      renderStaff();
     }
 
-    function toggleTheme() {
-      document.documentElement.classList.toggle("dark");
-    }
+    function renderStaff() {
+      const grid = document.getElementById('staff-grid');
+      const filtersEl = document.getElementById('staff-dept-filters');
+      if (!grid) return;
 
-    function switchEfbSnapshot(view) {
-      const views = ["banner", "desktop", "mobile"];
-      views.forEach(v => {
-        const panel = document.getElementById(`efb-view-${v}`);
-        const tab = document.getElementById(`efb-tab-${v}`);
-        if (panel) panel.classList.toggle("hidden", v !== view);
-        if (tab) {
-          tab.className = v === view
-            ? "px-4 py-2 rounded-full bg-condor-beach text-condor-espresso transition-all"
-            : "px-4 py-2 rounded-full text-stone-400 hover:text-white transition-all";
-        }
-      });
-    }
-
-    function copyVoteLink() {
-      const url = "https://mynextairline.com/airlines/condor-virtual";
-      const tempInput = document.createElement("input");
-      tempInput.value = url;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand("copy");
-        const label = document.getElementById("copy-vote-text");
-        if (label) {
-          label.textContent = currentLang === "de" ? "Kopiert!" : "Copied!";
-          setTimeout(() => {
-            label.textContent = translations[currentLang].vote_copy;
-          }, 2000);
-        }
-      } catch (e) {
-        // Ignore clipboard failure silently
+      if (!staffData || staffData.length === 0) {
+        if (filtersEl) filtersEl.classList.add('hidden');
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+            ${I18N[currentLang].staff_empty}
+          </div>`;
+        return;
       }
-      document.body.removeChild(tempInput);
+
+      const departments = [...new Set(staffData.map((m) => m.department).filter(Boolean))];
+      if (filtersEl) {
+        if (departments.length > 1) {
+          filtersEl.classList.remove('hidden');
+          filtersEl.classList.add('inline-flex');
+          const deptButtons = [
+            { id: 'ALL', label: I18N[currentLang].staff_all_depts },
+            ...departments.map((d) => ({ id: d, label: d }))
+          ];
+          filtersEl.innerHTML = deptButtons.map((btn) => {
+            const active = currentStaffDept === btn.id;
+            const cls = active
+              ? 'bg-condor-beach text-condor-espresso font-bold'
+              : 'text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white font-semibold';
+            return `
+              <button type="button" onclick="setStaffDepartment('${btn.id.replace(/'/g, "\\'")}')"
+                      class="px-3.5 py-1.5 rounded-full text-xs font-display transition-all ${cls}">
+                ${btn.label}
+              </button>`;
+          }).join('');
+        } else {
+          filtersEl.classList.add('hidden');
+        }
+      }
+
+      const visibleStaff = currentStaffDept === 'ALL'
+        ? staffData
+        : staffData.filter((m) => m.department === currentStaffDept);
+
+      grid.innerHTML = visibleStaff.map((member) => {
+        const name = member.first_name || member.name || 'Staff Member';
+        const title = member.title || member.role || '';
+        const dept = member.department || '';
+        const photo = member.photo || member.avatar || '';
+        const initial = name.charAt(0).toUpperCase();
+
+        const avatarHtml = photo
+          ? `<img src="${photo}" alt="${name}" class="w-14 h-14 rounded-2xl object-cover bg-condor-beachSoft dark:bg-stone-800 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             <div style="display:none;" class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display font-extrabold text-lg items-center justify-center shrink-0">${initial}</div>`
+          : `<div class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display font-extrabold text-lg flex items-center justify-center shrink-0">${initial}</div>`;
+
+        return `
+          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm flex items-center gap-4">
+            ${avatarHtml}
+            <div class="min-w-0 flex-1">
+              <div class="font-display font-bold text-base text-condor-espresso dark:text-white truncate">${name}</div>
+              ${title ? `<div class="text-xs font-medium text-condor-taupe dark:text-stone-300 truncate mt-0.5">${title}</div>` : ''}
+              ${dept ? `<span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-semibold text-condor-espresso dark:text-condor-beach">${dept}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    function updateUtcClock() {
-      const clockEl = document.getElementById("efb-utc-clock");
-      if (!clockEl) return;
-      const now = new Date();
-      const hh = String(now.getUTCHours()).padStart(2, "0");
-      const mm = String(now.getUTCMinutes()).padStart(2, "0");
-      clockEl.textContent = `${hh}:${mm} UTC`;
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      renderFleetSubTabs();
-      renderFleetList();
-      updateUtcClock();
-      setInterval(updateUtcClock, 30000);
-      fetchVaomsData();
-      setInterval(fetchVaomsData, 30000);
-    });
+    // Initialize Page
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    setLanguage(currentLang);
+    updateUtcClock();
+    setInterval(updateUtcClock, 15000);
+    renderSubTabs();
+    renderFleet();
+    fetchVaomsData(false);
+    // Refresh live flights every 30 seconds in line with vAOMS API limits
+    setInterval(() => fetchVaomsData(false), 30000);
   </script>
 </body>
 </html>
+```
