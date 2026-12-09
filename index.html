@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Condor Virtual (vCFG) | Flight Simulation Virtual Airline</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & DM Sans for a warm, rounded geometric feel -->
+  <!-- Inline SVG Eagle Favicon matching Condor Virtual Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M12 28C22 44 35 55 48 60L18 46C28 57 41 64 52 67L24 58C35 66 47 70 57 71L34 69C43 74 52 76 60 76L44 82C51 84 58 84 64 81L54 88C61 88 67 86 72 82L84 74C92 68 97 65 102 66C105 67 107 69 107 71C109 67 108 62 103 60C98 58 93 59 88 61C96 54 105 46 112 36C101 44 90 50 78 53C90 45 101 35 109 23C95 34 81 43 66 49C51 44 33 36 12 28Z' fill='%23FF7F00'/%3E%3Cpath d='M12 28C26 39 42 48 60 54L68 50C50 43 31 35 12 28ZM18 46C31 53 45 59 58 62L62 58C48 54 33 50 18 46ZM70 51C84 44 97 34 109 23C96 32 82 41 67 48L70 51Z' fill='%2300A8D6'/%3E%3Cpath d='M12 28C24 36 39 44 55 49L59 46C42 40 26 33 12 28ZM94 36C100 32 105 27 109 23C103 27 97 31 91 34L94 36ZM101 61C105 62 108 65 107 71C109 67 108 62 103 60C101 59 99 59 97 60L101 61Z' fill='%230076A8'/%3E%3Cpath d='M84 61C89 58 96 58 102 61C97 63 92 64 87 67L84 61Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Montserrat & Plus Jakarta Sans for clean geometric uppercase brand typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,27 +22,29 @@
         extend: {
           fontFamily: {
             sans: ['DM Sans', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Montserrat', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
           },
           colors: {
-            condor: {
-              beach: '#C2B28F',
-              beachHover: '#B3A17B',
-              beachSoft: '#F3EFE6',
-              cream: '#FAF8F4',
-              espresso: '#1E1C19',
-              taupe: '#6B6357',
-              darkBg: '#161513',
-              darkCard: '#1F1D1A',
-              island: '#009B4D',
-              sunshine: '#F59E0B',
-              sea: '#006CB7',
+            brand: {
+              cyan: '#00A8D6',
+              cyanHover: '#0091BA',
+              blue: '#0076A8',
+              navy: '#0B1E33',
+              skySoft: '#E8F7FC',
+              ice: '#F4FAFD',
+              orange: '#FF7F00',
+              orangeHover: '#E67200',
+              orangeSoft: '#FFF3E6',
+              darkBg: '#09131F',
+              darkCard: '#101F30',
+              slateText: '#475E75',
+              island: '#00A86B',
               passion: '#E31C24',
             }
           },
           boxShadow: {
-            warm: '0 14px 40px -12px rgba(42, 36, 28, 0.08)',
-            warmLg: '0 24px 60px -15px rgba(42, 36, 28, 0.12)',
+            sky: '0 14px 40px -12px rgba(0, 118, 168, 0.12)',
+            skyLg: '0 24px 60px -15px rgba(0, 118, 168, 0.18)',
           }
         }
       }
@@ -59,65 +64,101 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(194, 178, 143, 0.5);
+      background: rgba(0, 168, 214, 0.45);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(194, 178, 143, 0.8);
+      background: rgba(0, 168, 214, 0.75);
     }
   </style>
 </head>
-<body class="bg-condor-cream text-condor-espresso dark:bg-condor-darkBg dark:text-stone-100 font-sans antialiased selection:bg-condor-beach/40 selection:text-condor-espresso transition-colors duration-300">
+<body class="bg-brand-ice text-brand-navy dark:bg-brand-darkBg dark:text-slate-100 font-sans antialiased selection:bg-brand-cyan/25 selection:text-brand-navy transition-colors duration-300">
 
-  <!-- Top Condor 5-Stripe Signature Accent -->
-  <div class="w-full h-1 flex" aria-hidden="true">
-    <div class="flex-1 bg-condor-island"></div>
-    <div class="flex-1 bg-condor-sunshine"></div>
-    <div class="flex-1 bg-condor-sea"></div>
-    <div class="flex-1 bg-condor-passion"></div>
-    <div class="flex-1 bg-condor-beach"></div>
+  <!-- Top Condor Virtual Signature Brand Bar (Cyan • Mid-Blue • Orange) -->
+  <div class="w-full h-1.5 flex" aria-hidden="true">
+    <div class="flex-1 bg-brand-blue"></div>
+    <div class="flex-1 bg-brand-cyan"></div>
+    <div class="flex-1 bg-brand-orange"></div>
   </div>
 
   <!-- Floating Pill Navigation Header -->
   <header class="sticky top-4 z-40 px-4 sm:px-6 lg:px-8 pt-4">
-    <div class="max-w-6xl mx-auto rounded-full bg-white/90 dark:bg-condor-darkCard/90 backdrop-blur-xl shadow-warm border border-stone-200/70 dark:border-stone-800/80 px-5 sm:px-7 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto rounded-full bg-white/95 dark:bg-brand-darkCard/95 backdrop-blur-xl shadow-sky border border-sky-100 dark:border-slate-800/80 px-5 sm:px-7 h-16 sm:h-[74px] flex items-center justify-between gap-4">
       
-      <!-- Brand Identity -->
-      <a href="#" class="flex items-center shrink-0 focus:outline-none">
-        <svg class="h-9 sm:h-10 w-auto text-condor-espresso dark:text-condor-beach transition-colors" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Condor Virtual Logo">
-          <text x="2" y="54" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-0.04em">condor</text>
-          <text x="118" y="82" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.02em">virtual</text>
-          <g transform="translate(226, 8)">
-            <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="4.5" />
-            <path d="M13 31H32L30 36.5H23L65 61V69L13 31Z" fill="currentColor" />
-            <path d="M40 31H69L50 49L45.5 44.5L56.5 36.5H40C37.5 36.5 36 38 36 40.5L31.5 37.5C32.5 33.2 35.8 31 40 31Z" fill="currentColor" />
+      <!-- Condor Virtual Full Brand Logo (Flying Eagle + CONDOR VIRTUAL) -->
+      <a href="#" class="flex items-center shrink-0 focus:outline-none group">
+        <svg class="h-10 sm:h-11 w-auto transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 390 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Condor Virtual Logo">
+          <defs>
+            <linearGradient id="eagle-orange-grad" x1="25" y1="25" x2="125" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9900"/>
+              <stop offset="100%" stop-color="#FF7300"/>
+            </linearGradient>
+            <linearGradient id="eagle-blue-grad" x1="15" y1="15" x2="145" y2="65" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0076A8"/>
+              <stop offset="100%" stop-color="#00A8D6"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Flying Eagle Emblem -->
+          <g transform="translate(4, 4)">
+            <!-- Primary Deep & Mid Blue Upper Wing Feathers -->
+            <path d="M12 12C29 29 50 43 72 52L65 56C44 48 25 36 10 21L12 12Z" fill="#0076A8"/>
+            <path d="M9 26C26 40 46 51 67 57L60 62C41 56 22 46 8 34L9 26Z" fill="#0089BC"/>
+            <path d="M12 40C28 50 45 58 63 63L56 68C40 63 25 56 13 47L12 40Z" fill="#00A8D6"/>
+
+            <!-- Right Wing Blue Leading Edge -->
+            <path d="M84 53C104 45 123 34 140 20C136 29 127 38 115 45C104 51 93 55 83 57L84 53Z" fill="url(#eagle-blue-grad)"/>
+
+            <!-- Lower Tail Blue Feathers -->
+            <path d="M35 74L52 69L48 80L33 81L35 74Z" fill="#0076A8"/>
+            <path d="M53 73L66 69L61 81L49 82L53 73Z" fill="#0089BC"/>
+
+            <!-- Vibrant Orange Body, Lower Wings & Tail -->
+            <path d="M29 24C44 37 61 47 78 53C96 48 114 40 132 30C127 37 119 43 109 47C115 47 121 46 126 44C118 51 107 55 95 57C87 62 79 68 71 72C66 74 60 75 55 75L42 83L39 76L26 78L31 70L18 68L36 62C27 58 20 53 15 47C26 51 37 53 48 53C38 48 29 41 22 33C31 37 40 40 50 41C41 36 34 30 29 24Z" fill="url(#eagle-orange-grad)"/>
+
+            <!-- Cyan Shoulder Highlight -->
+            <path d="M58 46C68 49 77 51 86 50C98 46 110 40 122 33C110 42 97 49 83 54L74 61L65 56L58 46Z" fill="#00A8D6"/>
+
+            <!-- White Eagle Head & Neck Plumage -->
+            <path d="M77 52C84 49 92 49 98 53C95 55 91 56 88 57L91 60L84 62L86 65L78 66L80 61L74 61L77 56L73 55L77 52Z" fill="#FFFFFF"/>
+            <!-- Subtle Cool Grey Neck Shadow -->
+            <path d="M78 61L86 60L84 62L86 65L78 66L80 61Z" fill="#DCE5EC"/>
+            <!-- Sharp Eye & Hooked Mid-Blue Beak -->
+            <path d="M89 53.5L94 53L92.5 55.2L89 54.8Z" fill="#0B1E33"/>
+            <path d="M96 53.2C101 53.8 104 56.5 103.5 60.5C102 58.2 99.5 57.2 96 57.2L96 53.2Z" fill="#0076A8"/>
           </g>
+
+          <!-- CONDOR Wordmark in Cyan -->
+          <text x="115" y="84" fill="#00A8D6" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="56" letter-spacing="0.02em">CONDOR</text>
+
+          <!-- VIRTUAL Sub-Wordmark in Orange -->
+          <text x="242" y="109" fill="#FF7F00" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="22" letter-spacing="0.16em">VIRTUAL</text>
         </svg>
       </a>
 
       <!-- Clean Minimal Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-condor-taupe dark:text-stone-300">
-        <a href="#operations" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors" data-i18n="nav_ops">Operations</a>
-        <a href="#fleet" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors" data-i18n="nav_live">Fleet &amp; Flights</a>
-        <a href="#staff" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors" data-i18n="nav_staff">Staff</a>
-        <a href="#efb" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors" data-i18n="nav_efb">Flight Deck EFB</a>
-        <a href="#community" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors" data-i18n="nav_comm">Community</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-brand-slateText dark:text-slate-300">
+        <a href="#operations" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition-colors" data-i18n="nav_ops">Operations</a>
+        <a href="#fleet" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition-colors" data-i18n="nav_live">Fleet &amp; Flights</a>
+        <a href="#staff" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition-colors" data-i18n="nav_staff">Staff</a>
+        <a href="#efb" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition-colors" data-i18n="nav_efb">Flight Deck EFB</a>
+        <a href="#community" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition-colors" data-i18n="nav_comm">Community</a>
       </nav>
 
       <!-- Utility Pill Controls & Join vCFG Button -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <!-- Bilingual Pill Toggle (EN / DE) -->
-        <div class="inline-flex items-center rounded-full bg-condor-beachSoft dark:bg-stone-800/90 p-1 text-xs font-display font-semibold" role="group" aria-label="Language Switcher">
-          <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full transition-all bg-white dark:bg-condor-darkCard text-condor-espresso dark:text-condor-beach shadow-sm">
+        <div class="inline-flex items-center rounded-full bg-brand-skySoft dark:bg-slate-800/90 p-1 text-xs font-display font-bold" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full transition-all bg-white dark:bg-brand-darkCard text-brand-blue dark:text-brand-cyan shadow-sm">
             EN
           </button>
-          <button type="button" id="lang-de" onclick="setLanguage('de')" class="px-2.5 py-1 rounded-full transition-all text-condor-taupe dark:text-stone-400 hover:text-condor-espresso dark:hover:text-white">
+          <button type="button" id="lang-de" onclick="setLanguage('de')" class="px-2.5 py-1 rounded-full transition-all text-brand-slateText dark:text-slate-400 hover:text-brand-navy dark:hover:text-white">
             DE
           </button>
         </div>
 
         <!-- Theme Switcher -->
-        <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-condor-beachSoft dark:bg-stone-800/90 flex items-center justify-center text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-condor-beach transition-colors" aria-label="Toggle color theme">
+        <button type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-brand-skySoft dark:bg-slate-800/90 flex items-center justify-center text-brand-blue dark:text-brand-cyan hover:bg-sky-100 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle color theme">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -127,11 +168,11 @@
           </svg>
         </button>
 
-        <!-- Primary CTA Pill: Join vCFG -->
+        <!-- Primary CTA Pill: Join vCFG in Brand Orange -->
         <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-condor-beach hover:bg-condor-beachHover text-condor-espresso font-display font-bold text-xs sm:text-sm transition-all shadow-sm hover:shadow">
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-display font-bold text-xs sm:text-sm transition-all shadow-sm hover:shadow">
           <span data-i18n="nav_join">Join vCFG</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
           </svg>
         </a>
@@ -139,9 +180,9 @@
     </div>
   </header>
 
-  <!-- Condor Passion Red Disclaimer Bar (Comfortably Spaced Below Navigation) -->
+  <!-- Disclaimer Bar (Comfortably Spaced Below Navigation) -->
   <div class="px-4 sm:px-6 lg:px-8 pt-6 sm:pt-7">
-    <div class="max-w-6xl mx-auto rounded-full bg-condor-passion text-white px-5 py-2.5 text-center shadow-sm">
+    <div class="max-w-6xl mx-auto rounded-full bg-brand-passion text-white px-5 py-2.5 text-center shadow-sm">
       <p id="top-notice-bar" class="font-display font-bold text-[11px] sm:text-xs tracking-tight truncate">
         Condor Virtual simulates Condor Flugdienst for flight simulation — not affiliated with the real airline. For the real airline, <a href="https://www.condor.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/80 hover:decoration-white">click here</a>.
       </p>
@@ -149,68 +190,86 @@
   </div>
 
   <main>
-    <!-- Warm, Airy Editorial Hero Section -->
-    <section class="pt-10 pb-20 sm:pt-14 sm:pb-28 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto text-center space-y-8">
+    <!-- Airy Sky-Blue & Orange Editorial Hero Section -->
+    <section class="pt-10 pb-20 sm:pt-14 sm:pb-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <!-- Subtle Sky Radial Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-gradient-to-r from-brand-cyan/15 via-brand-blue/10 to-brand-orange/10 blur-3xl" aria-hidden="true"></div>
+
+      <div class="max-w-5xl mx-auto text-center space-y-8 relative">
         
-        <!-- Rounded, Inviting Main Headline -->
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-condor-espresso dark:text-white leading-[1.12] max-w-4xl mx-auto" data-i18n="hero_title">
+        <!-- Brand Badge with Condor Virtual Eagle Icon -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-brand-darkCard border border-sky-100 dark:border-slate-800 shadow-sky">
+          <svg class="w-6 h-5 shrink-0" viewBox="0 0 145 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 12C29 29 50 43 72 52L65 56C44 48 25 36 10 21L12 12Z" fill="#0076A8"/>
+            <path d="M9 26C26 40 46 51 67 57L60 62C41 56 22 46 8 34L9 26Z" fill="#00A8D6"/>
+            <path d="M84 53C104 45 123 34 140 20C136 29 127 38 115 45C104 51 93 55 83 57L84 53Z" fill="#0076A8"/>
+            <path d="M29 24C44 37 61 47 78 53C96 48 114 40 132 30C127 37 119 43 109 47C115 47 121 46 126 44C118 51 107 55 95 57C87 62 79 68 71 72C66 74 60 75 55 75L42 83L39 76L26 78L31 70L18 68L36 62C27 58 20 53 15 47C26 51 37 53 48 53C38 48 29 41 22 33C31 37 40 40 50 41C41 36 34 30 29 24Z" fill="#FF7F00"/>
+            <path d="M77 52C84 49 92 49 98 53C95 55 91 56 88 57L91 60L84 62L86 65L78 66L80 61L74 61L77 56L73 55L77 52Z" fill="#FFFFFF"/>
+            <path d="M96 53.2C101 53.8 104 56.5 103.5 60.5C102 58.2 99.5 57.2 96 57.2L96 53.2Z" fill="#0076A8"/>
+          </svg>
+          <span class="font-display font-bold text-xs tracking-wider uppercase text-brand-blue dark:text-brand-cyan">
+            Condor Virtual • ICAO: CFG
+          </span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy dark:text-white leading-[1.12] max-w-4xl mx-auto" data-i18n="hero_title">
           Fly real-world Condor routes with a welcoming community.
         </h1>
 
-        <!-- Warm Subtitle -->
-        <p class="text-base sm:text-xl text-condor-taupe dark:text-stone-300 max-w-2xl mx-auto leading-relaxed" data-i18n="hero_subtitle">
+        <!-- Subtitle -->
+        <p class="text-base sm:text-xl text-brand-slateText dark:text-slate-300 max-w-2xl mx-auto leading-relaxed" data-i18n="hero_subtitle">
           Experience authentic Condor Flugdienst schedules and fleet rotations on the vAOMS platform—complete with our custom Flight Deck EFB for seamless flight simulation.
         </p>
 
         <!-- Primary & Secondary Pill Actions -->
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-condor-beach hover:bg-condor-beachHover text-condor-espresso font-display font-bold text-sm sm:text-base transition-all shadow-warm">
+             class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-brand-cyan hover:bg-brand-cyanHover text-white font-display font-bold text-sm sm:text-base transition-all shadow-sky">
             <span data-i18n="hero_cta_primary">Join vCFG Today</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </a>
 
           <a href="https://discord.gg/TPK8KuSmFV" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-white dark:bg-condor-darkCard hover:bg-condor-beachSoft/70 dark:hover:bg-stone-800 text-condor-espresso dark:text-white font-display font-semibold text-sm sm:text-base transition-all shadow-warm">
-            <svg class="w-4 h-4 text-condor-taupe dark:text-condor-beach" fill="currentColor" viewBox="0 0 24 24">
+             class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-white dark:bg-brand-darkCard hover:bg-brand-skySoft/80 dark:hover:bg-slate-800 text-brand-navy dark:text-white border border-sky-100 dark:border-slate-800 font-display font-bold text-sm sm:text-base transition-all shadow-sky">
+            <svg class="w-4 h-4 text-brand-blue dark:text-brand-cyan" fill="currentColor" viewBox="0 0 24 24">
               <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
             </svg>
             <span data-i18n="hero_cta_discord">Join Crew Discord</span>
           </a>
         </div>
 
-        <!-- Clean Live vAOMS Telemetry Strip -->
+        <!-- Live vAOMS Telemetry Strip -->
         <div class="pt-8">
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard shadow-warm px-6 py-7 sm:px-10 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/80 dark:border-slate-800 shadow-sky px-6 py-7 sm:px-10 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-8">
             <div class="text-left space-y-1">
-              <div class="inline-flex items-center gap-2 text-xs font-display font-semibold text-condor-taupe dark:text-stone-400">
-                <span id="api-status-dot" class="w-2 h-2 rounded-full bg-condor-island animate-pulse"></span>
+              <div class="inline-flex items-center gap-2 text-xs font-display font-bold text-brand-blue dark:text-brand-cyan">
+                <span id="api-status-dot" class="w-2 h-2 rounded-full bg-brand-island animate-pulse"></span>
                 <span id="api-status-text" data-i18n="stats_live_label">Live vAOMS Airline Statistics</span>
               </div>
-              <p class="text-xs text-condor-taupe/80 dark:text-stone-500" data-i18n="hero_disclaimer">
+              <p class="text-xs text-brand-slateText/80 dark:text-slate-400" data-i18n="hero_disclaimer">
                 Non-commercial &amp; voluntary • Not affiliated with Condor Flugdienst GmbH
               </p>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 tabular">
               <div class="text-center sm:text-left">
-                <span id="stat-pilots" class="block font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white">--</span>
-                <span class="text-xs font-medium text-condor-taupe dark:text-stone-400" data-i18n="stat_pilots">Active Pilots</span>
+                <span id="stat-pilots" class="block font-display text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-white">--</span>
+                <span class="text-xs font-medium text-brand-slateText dark:text-slate-400" data-i18n="stat_pilots">Active Pilots</span>
               </div>
               <div class="text-center sm:text-left">
-                <span id="stat-aircraft" class="block font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white">--</span>
-                <span class="text-xs font-medium text-condor-taupe dark:text-stone-400" data-i18n="stat_aircraft">Fleet Aircraft</span>
+                <span id="stat-aircraft" class="block font-display text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-white">--</span>
+                <span class="text-xs font-medium text-brand-slateText dark:text-slate-400" data-i18n="stat_aircraft">Fleet Aircraft</span>
               </div>
               <div class="text-center sm:text-left">
-                <span id="stat-flights" class="block font-display text-2xl sm:text-3xl font-extrabold text-condor-espresso dark:text-white">--</span>
-                <span class="text-xs font-medium text-condor-taupe dark:text-stone-400" data-i18n="stat_flights">Flights Completed</span>
+                <span id="stat-flights" class="block font-display text-2xl sm:text-3xl font-extrabold text-brand-cyan">--</span>
+                <span class="text-xs font-medium text-brand-slateText dark:text-slate-400" data-i18n="stat_flights">Flights Completed</span>
               </div>
               <div class="text-center sm:text-left">
-                <span id="stat-hours" class="block font-display text-2xl sm:text-3xl font-extrabold text-condor-beachHover dark:text-condor-beach">--</span>
-                <span class="text-xs font-medium text-condor-taupe dark:text-stone-400" data-i18n="stat_hours">Hours Flown</span>
+                <span id="stat-hours" class="block font-display text-2xl sm:text-3xl font-extrabold text-brand-orange">--</span>
+                <span class="text-xs font-medium text-brand-slateText dark:text-slate-400" data-i18n="stat_hours">Hours Flown</span>
               </div>
             </div>
           </div>
@@ -223,56 +282,56 @@
     <section id="operations" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-5xl mx-auto space-y-14">
         <div class="max-w-2xl space-y-4">
-          <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="ops_kicker">
+          <span class="text-xs font-display font-extrabold uppercase tracking-wider text-brand-cyan" data-i18n="ops_kicker">
             How We Fly
           </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="ops_title">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-navy dark:text-white" data-i18n="ops_title">
             Real schedules, authentic fleet, zero unnecessary hurdles.
           </h2>
-          <p class="text-base sm:text-lg text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="ops_desc">
+          <p class="text-base sm:text-lg text-brand-slateText dark:text-slate-300 leading-relaxed" data-i18n="ops_desc">
             Whether you enjoy a quick hop from Frankfurt to Palma de Mallorca or an overnight A330-900neo crossing to Seattle or Punta Cana, our vAOMS operations mirror real-world Condor timetables.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 shadow-warm space-y-4">
-            <div class="w-11 h-11 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 flex items-center justify-center text-condor-espresso dark:text-condor-beach">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 shadow-sky space-y-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-skySoft dark:bg-slate-800 flex items-center justify-center text-brand-cyan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
               </svg>
             </div>
-            <h3 class="font-display text-lg font-bold text-condor-espresso dark:text-white" data-i18n="ops_card1_title">
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white" data-i18n="ops_card1_title">
               vAOMS Dispatch &amp; SimBrief
             </h3>
-            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="ops_card1_body">
+            <p class="text-sm text-brand-slateText dark:text-slate-300 leading-relaxed" data-i18n="ops_card1_body">
               Select real-world flights in vAOMS, dispatch directly via SimBrief, and track your flight effortlessly with automated PIREP reporting.
             </p>
           </div>
 
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 shadow-warm space-y-4">
-            <div class="w-11 h-11 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 flex items-center justify-center text-condor-espresso dark:text-condor-beach">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 shadow-sky space-y-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-orangeSoft dark:bg-slate-800 flex items-center justify-center text-brand-orange">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
               </svg>
             </div>
-            <h3 class="font-display text-lg font-bold text-condor-espresso dark:text-white" data-i18n="ops_card2_title">
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white" data-i18n="ops_card2_title">
               Authentic Condor Fleet
             </h3>
-            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="ops_card2_body">
+            <p class="text-sm text-brand-slateText dark:text-slate-300 leading-relaxed" data-i18n="ops_card2_body">
               Fly real active registrations across the Airbus A330-900neo, A320ceo, A321ceo, A320neo, A321neo, and Embraer E190 operated by German Airways.
             </p>
           </div>
 
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 shadow-warm space-y-4">
-            <div class="w-11 h-11 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 flex items-center justify-center text-condor-espresso dark:text-condor-beach">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 shadow-sky space-y-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-skySoft dark:bg-slate-800 flex items-center justify-center text-brand-blue dark:text-brand-cyan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
-            <h3 class="font-display text-lg font-bold text-condor-espresso dark:text-white" data-i18n="ops_card3_title">
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white" data-i18n="ops_card3_title">
               Fly at Your Own Pace
             </h3>
-            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="ops_card3_body">
+            <p class="text-sm text-brand-slateText dark:text-slate-300 leading-relaxed" data-i18n="ops_card3_body">
               No strict activity quotas or locked aircraft types. Enjoy VATSIM, IVAO, or offline flying whenever your schedule allows.
             </p>
           </div>
@@ -282,267 +341,358 @@
 
     <!-- Flight Deck EFB Showcase -->
     <section id="efb" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto rounded-[32px] bg-[#1A1816] text-stone-100 p-7 sm:p-12 lg:p-14 shadow-warmLg overflow-hidden relative">
+      <div class="max-w-6xl mx-auto rounded-[32px] bg-[#12161B] text-slate-100 shadow-skyLg overflow-hidden relative border border-white/10">
         
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div class="max-w-2xl space-y-3">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-condor-beach/15 text-condor-beach font-display text-xs font-semibold">
-              Flight Deck EFB • Free for Pilots
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="efb_title">
-              Your whole flight. One EFB.
-            </h2>
-            <p class="text-stone-400 text-sm sm:text-base leading-relaxed" data-i18n="efb_desc">
-              Built for Condor Virtual pilots by JR Sim Solutions. Access SimBrief OFPs, interactive checklists, live METAR/ATIS/NOTAMs, Hoppie ACARS &amp; CPDLC, and your personal logbook on PC, tablet, or phone.
-            </p>
+        <!-- Subtle Giant Eagle Wing Watermark on Top Right (matching official 1920x610 EFB banner) -->
+        <svg class="pointer-events-none hidden lg:block absolute -top-10 -right-12 w-[540px] h-[360px] opacity-[0.07]" viewBox="0 0 145 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 12C29 29 50 43 72 52L65 56C44 48 25 36 10 21L12 12Z" fill="#0076A8"/>
+          <path d="M9 26C26 40 46 51 67 57L60 62C41 56 22 46 8 34L9 26Z" fill="#00A8D6"/>
+          <path d="M84 53C104 45 123 34 140 20C136 29 127 38 115 45C104 51 93 55 83 57L84 53Z" fill="#00A8D6"/>
+          <path d="M29 24C44 37 61 47 78 53C96 48 114 40 132 30C127 37 119 43 109 47C115 47 121 46 126 44C118 51 107 55 95 57C87 62 79 68 71 72C66 74 60 75 55 75L42 83L39 76L26 78L31 70L18 68L36 62C27 58 20 53 15 47C26 51 37 53 48 53C38 48 29 41 22 33C31 37 40 40 50 41C41 36 34 30 29 24Z" fill="#FF7F00"/>
+        </svg>
+
+        <!-- Top Mode Switcher Bar -->
+        <div class="px-7 pt-7 sm:px-12 sm:pt-10 flex flex-wrap items-center justify-between gap-4 relative z-10">
+          <div class="inline-flex items-center gap-2 text-xs font-display font-bold tracking-[0.2em] uppercase text-brand-cyan">
+            <span>Flight Deck EFB</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-slate-400 font-semibold tracking-normal normal-case">JR Sim Solutions</span>
           </div>
 
-          <div class="inline-flex flex-wrap items-center gap-1.5 bg-white/5 p-1.5 rounded-full self-start lg:self-end" role="tablist">
-            <button type="button" onclick="switchEfbView('suite')" id="efb-tab-suite" class="px-4 py-2 rounded-full text-xs font-display font-semibold bg-condor-beach text-condor-espresso transition-all" data-i18n="efb_tab1">
+          <div class="inline-flex flex-wrap items-center gap-1.5 bg-white/[0.05] border border-white/10 p-1 rounded-full" role="tablist">
+            <button type="button" onclick="switchEfbView('suite')" id="efb-tab-suite" class="px-4 py-1.5 rounded-full text-xs font-display font-bold bg-brand-cyan text-white transition-all" data-i18n="efb_tab1">
               Multi-Device Suite
             </button>
-            <button type="button" onclick="switchEfbView('desktop')" id="efb-tab-desktop" class="px-4 py-2 rounded-full text-xs font-display font-semibold text-stone-300 hover:text-white transition-all" data-i18n="efb_tab2">
+            <button type="button" onclick="switchEfbView('desktop')" id="efb-tab-desktop" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-slate-300 hover:text-white transition-all" data-i18n="efb_tab2">
               Flight Deck App
             </button>
-            <button type="button" onclick="switchEfbView('mobile')" id="efb-tab-mobile" class="px-4 py-2 rounded-full text-xs font-display font-semibold text-stone-300 hover:text-white transition-all" data-i18n="efb_tab3">
+            <button type="button" onclick="switchEfbView('mobile')" id="efb-tab-mobile" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-slate-300 hover:text-white transition-all" data-i18n="efb_tab3">
               Mobile Companion
             </button>
           </div>
         </div>
 
-        <!-- EFB Snapshot Display Container -->
-        <div class="rounded-3xl bg-[#121110] border border-white/10 overflow-hidden shadow-2xl">
+        <!-- EFB Banner & Interactive Preview Area -->
+        <div class="relative z-10">
           
-          <!-- VIEW 1: Multi-Device Suite -->
-          <div id="efb-view-suite" class="p-6 sm:p-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- VIEW 1: Official 1920x610 Banner Layout (Laptop + Smartphone Overlay) -->
+          <div id="efb-view-suite" class="px-7 py-8 sm:px-12 sm:py-11">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              
+              <!-- Left Column: Exact Banner Branding, Copy & Action Pills -->
               <div class="lg:col-span-5 space-y-5">
-                <div class="flex items-center gap-2.5 text-condor-beach">
-                  <span class="font-display font-extrabold text-2xl tracking-tight">condor</span>
-                  <span class="font-display font-bold text-sm">virtual</span>
+                <!-- Condor Virtual Eagle + Wordmark -->
+                <div>
+                  <svg class="h-12 sm:h-14 w-auto" viewBox="0 0 390 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Condor Virtual Logo">
+                    <g transform="translate(4, 4)">
+                      <path d="M12 12C29 29 50 43 72 52L65 56C44 48 25 36 10 21L12 12Z" fill="#0076A8"/>
+                      <path d="M9 26C26 40 46 51 67 57L60 62C41 56 22 46 8 34L9 26Z" fill="#0089BC"/>
+                      <path d="M12 40C28 50 45 58 63 63L56 68C40 63 25 56 13 47L12 40Z" fill="#00A8D6"/>
+                      <path d="M84 53C104 45 123 34 140 20C136 29 127 38 115 45C104 51 93 55 83 57L84 53Z" fill="#0076A8"/>
+                      <path d="M35 74L52 69L48 80L33 81L35 74Z" fill="#0076A8"/>
+                      <path d="M53 73L66 69L61 81L49 82L53 73Z" fill="#0089BC"/>
+                      <path d="M29 24C44 37 61 47 78 53C96 48 114 40 132 30C127 37 119 43 109 47C115 47 121 46 126 44C118 51 107 55 95 57C87 62 79 68 71 72C66 74 60 75 55 75L42 83L39 76L26 78L31 70L18 68L36 62C27 58 20 53 15 47C26 51 37 53 48 53C38 48 29 41 22 33C31 37 40 40 50 41C41 36 34 30 29 24Z" fill="#FF7F00"/>
+                      <path d="M58 46C68 49 77 51 86 50C98 46 110 40 122 33C110 42 97 49 83 54L74 61L65 56L58 46Z" fill="#00A8D6"/>
+                      <path d="M77 52C84 49 92 49 98 53C95 55 91 56 88 57L91 60L84 62L86 65L78 66L80 61L74 61L77 56L73 55L77 52Z" fill="#FFFFFF"/>
+                      <path d="M89 53.5L94 53L92.5 55.2L89 54.8Z" fill="#0B1E33"/>
+                      <path d="M96 53.2C101 53.8 104 56.5 103.5 60.5C102 58.2 99.5 57.2 96 57.2L96 53.2Z" fill="#0076A8"/>
+                    </g>
+                    <text x="115" y="84" fill="#00A8D6" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="56" letter-spacing="0.02em">CONDOR</text>
+                    <text x="242" y="109" fill="#FF7F00" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="22" letter-spacing="0.16em">VIRTUAL</text>
+                  </svg>
                 </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                  Your whole flight.<br/><span class="text-condor-beach">One EFB.</span>
-                </h3>
-                <p class="text-xs sm:text-sm text-stone-400 leading-relaxed" data-i18n="efb_banner_copy">
-                  OFP, checklists, live weather, ACARS and your logbook, built for Condor Virtual pilots. Works directly in your browser on PC, tablet, or phone—no install file needed.
+
+                <div class="space-y-2">
+                  <div class="font-display text-xs font-bold tracking-[0.22em] uppercase text-brand-cyan">
+                    FLIGHT DECK EFB
+                  </div>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.12]">
+                    Your whole flight. <span class="text-brand-cyan">One EFB.</span>
+                  </h2>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="efb_banner_copy">
+                  OFP, checklists, live weather, ACARS, reports and your logbook, built for Condor Virtual pilots. On your PC, tablet or phone.
                 </p>
-                <div class="flex flex-wrap gap-2 pt-1">
-                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">SimBrief OFP</span>
-                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">Interactive Checklists</span>
-                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">METAR • ATIS • NOTAMs</span>
-                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">Hoppie ACARS &amp; CPDLC</span>
-                  <span class="px-3.5 py-1.5 rounded-full bg-white/5 text-xs text-stone-200 font-medium">Logbook &amp; Stats</span>
+
+                <!-- Primary Orange CTA + 3 Feature Pills matching Banner -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <a href="https://flight-deck-condor-virtual-efb.jrsolutionsgroup-ops.workers.dev" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-display font-bold text-xs sm:text-sm shadow-md transition-all">
+                    Install now • free
+                  </a>
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#192028] border border-white/10 text-xs text-slate-200 font-medium">
+                    <span class="text-brand-cyan">✈</span> SimBrief OFP
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#192028] border border-white/10 text-xs text-slate-200 font-medium">
+                    <span class="text-brand-cyan">☑</span> Checklists
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#192028] border border-white/10 text-xs text-slate-200 font-medium">
+                    <span class="text-brand-cyan">🛠</span> Maintenance log
+                  </span>
                 </div>
               </div>
 
-              <div class="lg:col-span-7 relative">
-                <div class="rounded-2xl bg-[#19191B] border border-white/10 p-4 sm:p-5 shadow-xl">
-                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10 text-[11px] text-stone-400">
-                    <div class="flex items-center gap-3">
-                      <span class="text-condor-beach font-display font-bold">condor virtual</span>
-                      <span class="text-white font-medium">Home</span>
-                      <span class="hidden sm:inline">Checklists</span>
-                      <span class="hidden sm:inline">OFP</span>
-                      <span class="hidden sm:inline">Weather</span>
-                      <span class="hidden sm:inline">Charts</span>
-                      <span class="hidden sm:inline">ACARS</span>
+              <!-- Right Column: Laptop + Overlapping Mobile Device Mockup -->
+              <div class="lg:col-span-7 relative pt-4 sm:pt-0">
+                
+                <!-- Laptop Frame -->
+                <div class="sm:ml-14 rounded-2xl bg-[#181D24] border-2 border-slate-700/70 p-3.5 sm:p-4 shadow-2xl">
+                  <!-- Top EFB Nav Bar -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10 text-[10px]">
+                    <div class="flex items-center gap-2.5">
+                      <span class="font-display font-extrabold text-brand-cyan">CONDOR <span class="text-brand-orange">VIRTUAL</span></span>
+                      <span class="text-white font-semibold bg-white/10 px-2 py-0.5 rounded">Home</span>
+                      <span class="hidden sm:inline text-slate-400">Checklists</span>
+                      <span class="hidden sm:inline text-slate-400">OFP</span>
+                      <span class="hidden sm:inline text-slate-400">Weather</span>
+                      <span class="hidden sm:inline text-slate-400">Charts</span>
+                      <span class="hidden sm:inline text-slate-400">ACARS</span>
                     </div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-condor-island text-white font-semibold text-[10px]">Refresh OFP</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-bold text-[9px]">Refresh OFP</span>
+                      <span class="hidden md:inline-block px-2 py-0.5 rounded border border-red-500/50 text-red-400 font-semibold text-[8px]">FOR FLIGHT SIMULATION ONLY</span>
+                    </div>
                   </div>
 
-                  <div class="flex items-center justify-between mb-4">
+                  <!-- Welcome Header + Clocks -->
+                  <div class="flex items-center justify-between mb-3">
                     <div>
-                      <div class="font-display text-sm sm:text-base font-bold text-condor-beach">Welcome aboard</div>
-                      <div class="text-[11px] text-stone-500">Condor Virtual • Flight Deck EFB</div>
+                      <div class="font-display text-sm sm:text-base font-bold text-brand-cyan">Welcome aboard</div>
+                      <div class="text-[10px] text-slate-400">Condor Virtual • Flight Deck EFB</div>
                     </div>
-                    <div class="flex items-center gap-2 tabular text-xs">
-                      <div class="px-3 py-1 rounded-xl bg-white/5 text-stone-200 font-semibold">13:19 <span class="text-[9px] text-stone-500">UTC</span></div>
-                      <div class="px-3 py-1 rounded-xl bg-white/5 text-stone-200 font-semibold">14:19 <span class="text-[9px] text-stone-500">LOC</span></div>
+                    <div class="flex items-center gap-1.5 tabular">
+                      <div class="px-2.5 py-1 rounded-lg bg-[#1F2630] border border-white/10 text-center">
+                        <span class="block text-[8px] text-slate-400">UTC</span>
+                        <span class="text-xs font-bold text-brand-cyan">17:47</span>
+                      </div>
+                      <div class="px-2.5 py-1 rounded-lg bg-[#1F2630] border border-white/10 text-center">
+                        <span class="block text-[8px] text-slate-400">Local</span>
+                        <span class="text-xs font-bold text-brand-cyan">18:47</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                    <div class="sm:col-span-2 rounded-2xl bg-white/[0.03] p-3.5 space-y-2.5">
+                  <!-- Current Flight & Airports Row -->
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
+                    <div class="sm:col-span-2 rounded-xl bg-[#1C222B] border border-white/10 p-3 space-y-2">
                       <div class="flex items-center justify-between">
-                        <span class="text-[11px] text-stone-400">Current flight</span>
-                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/10 text-stone-300">Open OFP</span>
+                        <span class="text-[10px] text-slate-400 font-medium">Current flight</span>
+                        <span class="text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Open OFP</span>
                       </div>
-                      <div class="font-display text-lg font-bold text-white tracking-wide">EDDF → GCLP</div>
-                      <div class="grid grid-cols-3 gap-2 pt-1 text-[11px] tabular">
-                        <div class="bg-black/30 px-2.5 py-1.5 rounded-xl">
-                          <span class="block text-[9px] text-stone-500">Flight</span>
-                          <span class="text-stone-200 font-semibold">CFG1253</span>
+                      <div class="font-display text-base sm:text-lg font-extrabold text-white tracking-wide">
+                        EDDF <span class="text-brand-cyan">→</span> GCLP
+                      </div>
+                      <div class="grid grid-cols-3 gap-1.5 text-[10px] tabular">
+                        <div class="bg-[#14181F] px-2 py-1.5 rounded-lg border border-white/5">
+                          <span class="block text-[8px] text-slate-500">Aircraft</span>
+                          <span class="text-slate-200 font-semibold">A21N (D-ANLE)</span>
                         </div>
-                        <div class="bg-black/30 px-2.5 py-1.5 rounded-xl">
-                          <span class="block text-[9px] text-stone-500">Aircraft</span>
-                          <span class="text-stone-200 font-semibold">A21N (D-AIAF)</span>
+                        <div class="bg-[#14181F] px-2 py-1.5 rounded-lg border border-white/5">
+                          <span class="block text-[8px] text-slate-500">Block Fuel</span>
+                          <span class="text-slate-200 font-semibold">17,850 KG</span>
                         </div>
-                        <div class="bg-black/30 px-2.5 py-1.5 rounded-xl">
-                          <span class="block text-[9px] text-stone-500">Block Fuel</span>
-                          <span class="text-stone-200 font-semibold">17,850 KG</span>
+                        <div class="bg-[#14181F] px-2 py-1.5 rounded-lg border border-white/5">
+                          <span class="block text-[8px] text-slate-500">PAX</span>
+                          <span class="text-slate-200 font-semibold">212</span>
                         </div>
                       </div>
                     </div>
 
-                    <div class="rounded-2xl bg-white/[0.03] p-3.5 flex flex-col justify-between">
-                      <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] text-stone-400">Airports</span>
-                        <span class="text-[10px] text-condor-beach">Weather</span>
+                    <div class="rounded-xl bg-[#1C222B] border border-white/10 p-3 flex flex-col justify-between">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] text-slate-400 font-medium">Airports</span>
+                        <span class="text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Open Weather</span>
                       </div>
-                      <div class="space-y-1.5 text-[11px] font-semibold">
-                        <div class="px-2.5 py-1 rounded-lg bg-condor-island/15 text-emerald-300 flex justify-between">
-                          <span>EDDF</span><span class="text-[9px] opacity-80">DEP</span>
-                        </div>
-                        <div class="px-2.5 py-1 rounded-lg bg-condor-island/15 text-emerald-300 flex justify-between">
-                          <span>GCLP</span><span class="text-[9px] opacity-80">ARR</span>
-                        </div>
-                        <div class="px-2.5 py-1 rounded-lg bg-condor-sunshine/15 text-amber-300 flex justify-between">
-                          <span>GCXO</span><span class="text-[9px] opacity-80">ALT</span>
-                        </div>
+                      <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                        <span class="px-2 py-1 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-300">EDDF <span class="text-[8px] opacity-75">DEP</span></span>
+                        <span class="px-2 py-1 rounded border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan">GCLP <span class="text-[8px] opacity-75">ARR</span></span>
+                        <span class="px-2 py-1 rounded border border-brand-orange/40 bg-brand-orange/10 text-brand-orange">GCXO <span class="text-[8px] opacity-75">ALT</span></span>
                       </div>
                     </div>
                   </div>
 
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-                    <div class="rounded-xl bg-white/[0.03] p-2.5">
-                      <span class="block font-semibold text-stone-200">Checklists</span>
-                      <span class="text-[10px] text-stone-500">Normal &amp; abnormal</span>
+                  <!-- Bottom Module Tiles matching Banner -->
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
+                    <div class="rounded-lg bg-[#1C222B] border border-white/10 p-2">
+                      <span class="block font-semibold text-slate-200">Documentation</span>
+                      <span class="text-[9px] text-slate-500">FCOM, SOP, QRH</span>
                     </div>
-                    <div class="rounded-xl bg-white/[0.03] p-2.5">
-                      <span class="block font-semibold text-stone-200">Documentation</span>
-                      <span class="text-[10px] text-stone-500">FCOM, SOP &amp; QRH</span>
+                    <div class="rounded-lg bg-[#1C222B] border border-white/10 p-2">
+                      <span class="block font-semibold text-slate-200">Reports (SMS)</span>
+                      <span class="text-[9px] text-slate-500">Safety &amp; damage</span>
                     </div>
-                    <div class="rounded-xl bg-white/[0.03] p-2.5">
-                      <span class="block font-semibold text-stone-200">ACARS</span>
-                      <span class="text-[10px] text-stone-500">Hoppie telex &amp; CPDLC</span>
+                    <div class="rounded-lg bg-[#1C222B] border border-white/10 p-2">
+                      <span class="block font-semibold text-slate-200">Maintenance log</span>
+                      <span class="text-[9px] text-slate-500">Defects &amp; history</span>
                     </div>
-                    <div class="rounded-xl bg-white/[0.03] p-2.5">
-                      <span class="block font-semibold text-stone-200">Charts</span>
-                      <span class="text-[10px] text-stone-500">ChartFox &amp; Navigraph</span>
+                    <div class="rounded-lg bg-[#1C222B] border border-white/10 p-2">
+                      <span class="block font-semibold text-slate-200">ACARS &amp; Weather</span>
+                      <span class="text-[9px] text-slate-500">Hoppie &amp; METAR</span>
                     </div>
                   </div>
                 </div>
+
+                <!-- Overlapping Mobile Companion Card (Bottom Left of Laptop, matching Banner) -->
+                <div class="hidden sm:block w-52 rounded-[26px] bg-[#161B22] border-2 border-slate-700 p-3 shadow-2xl absolute -bottom-3 left-0">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-1.5 mb-2">
+                    <span class="font-display text-[9px] font-extrabold text-brand-cyan">CONDOR <span class="text-brand-orange">VIRTUAL</span></span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-bold text-[8px]">Refresh OFP</span>
+                  </div>
+                  <div class="font-display text-xs font-bold text-brand-cyan">Welcome aboard</div>
+                  <div class="text-[8px] text-slate-400 mb-2">Condor Virtual • Flight Deck EFB</div>
+                  <div class="grid grid-cols-2 gap-1.5 tabular text-center mb-2">
+                    <div class="bg-[#1F2630] rounded py-1 border border-white/5">
+                      <span class="block text-[7px] text-slate-400">UTC</span>
+                      <span class="text-[10px] font-bold text-brand-cyan">17:47</span>
+                    </div>
+                    <div class="bg-[#1F2630] rounded py-1 border border-white/5">
+                      <span class="block text-[7px] text-slate-400">Local</span>
+                      <span class="text-[10px] font-bold text-brand-cyan">18:47</span>
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-[#1C222B] border border-white/10 p-2 space-y-1.5">
+                    <div class="font-display text-xs font-extrabold text-white">EDDF <span class="text-brand-cyan">→</span> GCLP</div>
+                    <div class="grid grid-cols-3 gap-1 text-[8px] tabular">
+                      <div class="bg-[#14181F] p-1 rounded">
+                        <span class="block text-slate-500 text-[7px]">Flight</span>
+                        <span class="text-slate-200 font-semibold">CFG1352</span>
+                      </div>
+                      <div class="bg-[#14181F] p-1 rounded">
+                        <span class="block text-slate-500 text-[7px]">Aircraft</span>
+                        <span class="text-slate-200 font-semibold">A21N</span>
+                      </div>
+                      <div class="bg-[#14181F] p-1 rounded">
+                        <span class="block text-slate-500 text-[7px]">Time</span>
+                        <span class="text-slate-200 font-semibold">4:31</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
+            </div>
+
+            <div class="mt-6 text-right text-[10px] text-slate-500">
+              For flight simulation use only
             </div>
           </div>
 
           <!-- VIEW 2: Flight Deck Desktop Modules -->
-          <div id="efb-view-desktop" class="hidden p-6 sm:p-10 space-y-6">
+          <div id="efb-view-desktop" class="hidden p-7 sm:p-12 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 class="font-display text-xl font-bold text-white">Condor Virtual — Flight Deck EFB Modules</h3>
-                <p class="text-xs text-stone-400">Integrated browser workspace with live SimBrief sync, GSX ground service controls, and scratchpad.</p>
+                <p class="text-xs text-slate-400">Integrated browser workspace with live SimBrief sync, SMS safety reports, maintenance log, and scratchpad.</p>
               </div>
-              <span class="px-3.5 py-1 rounded-full bg-condor-passion/20 text-red-300 text-xs font-semibold">For Flight Simulation Only</span>
+              <span class="px-3.5 py-1 rounded-full bg-brand-orange/20 text-orange-300 text-xs font-semibold">For Flight Simulation Only</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">Checklists</div>
-                <p class="text-xs text-stone-400">Interactive Airbus &amp; Boeing normal and abnormal procedures synced to flight phase.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-cyan font-display font-bold text-sm">Checklists</div>
+                <p class="text-xs text-slate-400">Normal and special procedures synced cleanly to every phase of flight.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">Documentation</div>
-                <p class="text-xs text-stone-400">Quick-access FCOM, SOPs, QRH references, and Condor Virtual operational manuals.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-cyan font-display font-bold text-sm">Documentation</div>
+                <p class="text-xs text-slate-400">FCOM, SOP, QRH references, and Condor Virtual operational manuals.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">SimBrief OFP</div>
-                <p class="text-xs text-stone-400">One-click Refresh OFP loading route, winds aloft, fuel weights, and alternate airports.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-orange font-display font-bold text-sm">SimBrief OFP</div>
+                <p class="text-xs text-slate-400">One-click Refresh OFP loading route, winds aloft, fuel weights, and alternates.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">Live Weather</div>
-                <p class="text-xs text-stone-400">Real-time METAR, ATIS, TAF, and NOTAM feeds for departure, arrival, and alternates.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-cyan font-display font-bold text-sm">Live Weather</div>
+                <p class="text-xs text-slate-400">Real-time METAR, ATIS, TAF, and NOTAM feeds for departure, arrival, and alternates.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">Charts Integration</div>
-                <p class="text-xs text-stone-400">Seamless access to ChartFox, Navigraph, and Lido terminal charts right inside the EFB.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-cyan font-display font-bold text-sm">Charts Integration</div>
+                <p class="text-xs text-slate-400">Seamless access to ChartFox, Navigraph, and Lido terminal charts inside the EFB.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">Notifications</div>
-                <p class="text-xs text-stone-400">vPilot incoming messages, SELCAL alerts, and ATC contact-me prompts.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-orange font-display font-bold text-sm">Reports (SMS)</div>
+                <p class="text-xs text-slate-400">Safety Management System: submit safety, damage, and maintenance reports.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">ACARS &amp; GSX</div>
-                <p class="text-xs text-stone-400">Hoppie telex, CPDLC clearances, and remote GSX ground services handling.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-cyan font-display font-bold text-sm">Maintenance Log</div>
+                <p class="text-xs text-slate-400">Track open defects and technical maintenance history per aircraft registration.</p>
               </div>
-              <div class="rounded-2xl bg-white/[0.04] p-5 space-y-1.5">
-                <div class="text-condor-beach font-display font-bold text-sm">Scratchpad &amp; Utilities</div>
-                <p class="text-xs text-stone-400">Pen/keyboard ATC clearance notes and instant aviation unit conversions.</p>
+              <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-5 space-y-1.5">
+                <div class="text-brand-cyan font-display font-bold text-sm">ACARS &amp; Scratchpad</div>
+                <p class="text-xs text-slate-400">Hoppie telex, CPDLC clearances, pen/keyboard notes, and aviation calculator.</p>
               </div>
             </div>
           </div>
 
           <!-- VIEW 3: Mobile Companion -->
-          <div id="efb-view-mobile" class="hidden p-6 sm:p-10">
+          <div id="efb-view-mobile" class="hidden p-7 sm:p-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div class="md:col-span-5 flex justify-center">
-                <div class="w-72 rounded-[32px] bg-[#19191B] border-2 border-white/15 p-4 shadow-2xl space-y-3.5">
+                <div class="w-72 rounded-[32px] bg-[#161B22] border-2 border-slate-700 p-4 shadow-2xl space-y-3.5">
                   <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span class="font-display text-xs font-extrabold text-condor-beach">condor <span class="font-normal text-stone-300">virtual</span></span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-condor-island text-[10px] font-semibold text-white">Refresh OFP</span>
+                    <span class="font-display text-xs font-extrabold text-brand-cyan">CONDOR <span class="font-bold text-brand-orange">VIRTUAL</span></span>
+                    <span class="px-2.5 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold">Refresh OFP</span>
                   </div>
                   <div>
-                    <div class="font-display text-sm font-bold text-condor-beach">Welcome aboard</div>
-                    <div class="text-[10px] text-stone-500">Condor Virtual • Mobile EFB</div>
+                    <div class="font-display text-sm font-bold text-brand-cyan">Welcome aboard</div>
+                    <div class="text-[10px] text-slate-400">Condor Virtual • Flight Deck EFB</div>
                   </div>
                   <div class="grid grid-cols-2 gap-2 tabular text-center">
-                    <div class="bg-white/5 rounded-xl py-1.5">
-                      <span class="block text-[9px] text-stone-500">UTC</span>
-                      <span class="text-xs font-bold text-white">13:19</span>
+                    <div class="bg-[#1F2630] border border-white/5 rounded-xl py-1.5">
+                      <span class="block text-[9px] text-slate-400">UTC</span>
+                      <span class="text-xs font-bold text-brand-cyan">17:47</span>
                     </div>
-                    <div class="bg-white/5 rounded-xl py-1.5">
-                      <span class="block text-[9px] text-stone-500">LOCAL</span>
-                      <span class="text-xs font-bold text-white">14:19</span>
+                    <div class="bg-[#1F2630] border border-white/5 rounded-xl py-1.5">
+                      <span class="block text-[9px] text-slate-400">Local</span>
+                      <span class="text-xs font-bold text-brand-cyan">18:47</span>
                     </div>
                   </div>
-                  <div class="rounded-2xl bg-white/[0.04] p-3 space-y-2">
-                    <div class="flex justify-between text-[10px] text-stone-400">
+                  <div class="rounded-2xl bg-[#1C222B] border border-white/10 p-3 space-y-2">
+                    <div class="flex justify-between text-[10px] text-slate-400">
                       <span>Current flight</span>
-                      <span class="text-condor-beach">Open OFP</span>
+                      <span class="text-brand-cyan">Open OFP</span>
                     </div>
-                    <div class="font-display text-base font-bold text-white">EDDF → GCLP</div>
+                    <div class="font-display text-base font-bold text-white">EDDF <span class="text-brand-cyan">→</span> GCLP</div>
                     <div class="grid grid-cols-3 gap-1.5 text-[10px] tabular">
-                      <div class="bg-black/40 p-1.5 rounded-lg">
-                        <span class="block text-stone-500 text-[8px]">Flight</span>
-                        <span class="text-stone-200 font-semibold">CFG1253</span>
+                      <div class="bg-[#14181F] p-1.5 rounded-lg">
+                        <span class="block text-slate-500 text-[8px]">Flight</span>
+                        <span class="text-slate-200 font-semibold">CFG1352</span>
                       </div>
-                      <div class="bg-black/40 p-1.5 rounded-lg">
-                        <span class="block text-stone-500 text-[8px]">Aircraft</span>
-                        <span class="text-stone-200 font-semibold">A21N</span>
+                      <div class="bg-[#14181F] p-1.5 rounded-lg">
+                        <span class="block text-slate-500 text-[8px]">Aircraft</span>
+                        <span class="text-slate-200 font-semibold">A21N</span>
                       </div>
-                      <div class="bg-black/40 p-1.5 rounded-lg">
-                        <span class="block text-stone-500 text-[8px]">Time</span>
-                        <span class="text-stone-200 font-semibold">4:31</span>
+                      <div class="bg-[#14181F] p-1.5 rounded-lg">
+                        <span class="block text-slate-500 text-[8px]">Time</span>
+                        <span class="text-slate-200 font-semibold">4:31</span>
                       </div>
                     </div>
                   </div>
                   <div class="flex gap-1.5 text-[10px] font-semibold">
-                    <span class="flex-1 text-center py-1.5 rounded-lg bg-condor-island/20 text-emerald-300">EDDF DEP</span>
-                    <span class="flex-1 text-center py-1.5 rounded-lg bg-condor-island/20 text-emerald-300">GCLP ARR</span>
-                    <span class="flex-1 text-center py-1.5 rounded-lg bg-condor-sunshine/20 text-amber-300">GCXO ALT</span>
+                    <span class="flex-1 text-center py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-300">EDDF DEP</span>
+                    <span class="flex-1 text-center py-1.5 rounded-lg border border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan">GCLP ARR</span>
+                    <span class="flex-1 text-center py-1.5 rounded-lg border border-brand-orange/40 bg-brand-orange/10 text-brand-orange">GCXO ALT</span>
                   </div>
                 </div>
               </div>
 
               <div class="md:col-span-7 space-y-4">
-                <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beach">Second-Screen Companion</span>
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-brand-orange">Second-Screen Companion</span>
                 <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white" data-i18n="efb_mobile_title">
                   Use your iPad or smartphone as a dedicated cockpit EFB.
                 </h3>
-                <p class="text-sm text-stone-400 leading-relaxed" data-i18n="efb_mobile_desc">
+                <p class="text-sm text-slate-300 leading-relaxed" data-i18n="efb_mobile_desc">
                   Keep your simulator monitor uncluttered. Open the Condor Virtual Flight Deck EFB on any tablet or phone on your network to monitor fuel burn, run checklists, read METARs, and handle Hoppie CPDLC messages touch-first.
                 </p>
               </div>
             </div>
           </div>
 
-          <div class="h-1.5 w-full flex" aria-hidden="true">
-            <div class="flex-1 bg-condor-island"></div>
-            <div class="flex-1 bg-condor-sunshine"></div>
-            <div class="flex-1 bg-condor-sea"></div>
-            <div class="flex-1 bg-condor-passion"></div>
-            <div class="flex-1 bg-condor-beach"></div>
+          <!-- Bottom Brand Stripe (Mid-Blue • Cyan • Orange) matching 1920x610 Banner -->
+          <div class="h-2 w-full flex" aria-hidden="true">
+            <div class="flex-1 bg-brand-blue"></div>
+            <div class="flex-1 bg-brand-cyan"></div>
+            <div class="flex-1 bg-brand-orange"></div>
           </div>
         </div>
       </div>
@@ -556,15 +706,15 @@
         <div class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-1">
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="live_kicker">
+              <span class="text-xs font-display font-extrabold uppercase tracking-wider text-brand-cyan" data-i18n="live_kicker">
                 Live Radar Feed
               </span>
-              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="live_flights_title">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy dark:text-white" data-i18n="live_flights_title">
                 Active Flights in the Air
               </h2>
             </div>
-            <button type="button" onclick="fetchVaomsData(true)" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-condor-darkCard shadow-warm text-xs font-display font-semibold text-condor-espresso dark:text-stone-200 hover:bg-condor-beachSoft/60 transition-colors">
-              <svg id="refresh-icon" class="w-3.5 h-3.5 text-condor-beachHover" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <button type="button" onclick="fetchVaomsData(true)" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-brand-darkCard border border-sky-100 dark:border-slate-800 shadow-sky text-xs font-display font-bold text-brand-navy dark:text-slate-200 hover:bg-brand-skySoft/70 transition-colors">
+              <svg id="refresh-icon" class="w-3.5 h-3.5 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span data-i18n="btn_refresh">Refresh Feed</span>
@@ -572,7 +722,7 @@
           </div>
 
           <div id="live-flights-list" class="space-y-3">
-            <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+            <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 text-center text-sm text-brand-slateText dark:text-slate-400 shadow-sky">
               Connecting to vAOMS live radar...
             </div>
           </div>
@@ -582,34 +732,34 @@
         <div class="space-y-6">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div class="space-y-1">
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="fleet_kicker">
+              <span class="text-xs font-display font-extrabold uppercase tracking-wider text-brand-cyan" data-i18n="fleet_kicker">
                 Current Active Fleet
               </span>
-              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="fleet_title">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy dark:text-white" data-i18n="fleet_title">
                 Condor Virtual Fleet
               </h2>
             </div>
 
             <!-- Main Fleet Category Tabs -->
-            <div class="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white dark:bg-condor-darkCard p-1.5 shadow-warm self-start">
-              <button type="button" onclick="setMainFleetCategory('ALL')" id="fleet-cat-ALL" class="px-4 py-1.5 rounded-full text-xs font-display font-bold bg-condor-beach text-condor-espresso transition-all">
-                <span data-i18n="fleet_all">All Fleet</span> <span id="count-all" class="opacity-75"></span>
+            <div class="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white dark:bg-brand-darkCard border border-sky-100 dark:border-slate-800 p-1.5 shadow-sky self-start">
+              <button type="button" onclick="setMainFleetCategory('ALL')" id="fleet-cat-ALL" class="px-4 py-1.5 rounded-full text-xs font-display font-bold bg-brand-cyan text-white transition-all">
+                <span data-i18n="fleet_all">All Fleet</span> <span id="count-all" class="opacity-85"></span>
               </button>
-              <button type="button" onclick="setMainFleetCategory('LONG')" id="fleet-cat-LONG" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white transition-all">
+              <button type="button" onclick="setMainFleetCategory('LONG')" id="fleet-cat-LONG" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-brand-slateText dark:text-slate-300 hover:text-brand-navy dark:hover:text-white transition-all">
                 <span data-i18n="fleet_long">Long Haul</span> <span id="count-long" class="opacity-75"></span>
               </button>
-              <button type="button" onclick="setMainFleetCategory('SHORT')" id="fleet-cat-SHORT" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white transition-all">
+              <button type="button" onclick="setMainFleetCategory('SHORT')" id="fleet-cat-SHORT" class="px-4 py-1.5 rounded-full text-xs font-display font-semibold text-brand-slateText dark:text-slate-300 hover:text-brand-navy dark:hover:text-white transition-all">
                 <span data-i18n="fleet_short">Short Haul</span> <span id="count-short" class="opacity-75"></span>
               </button>
             </div>
           </div>
 
-          <!-- Nested Aircraft Type Sub-Tabs (Visible for All Fleet, Long Haul, and Short Haul) -->
+          <!-- Nested Aircraft Type Sub-Tabs -->
           <div id="fleet-subtabs-wrapper" class="flex flex-wrap items-center gap-2 pt-1"></div>
 
           <!-- Contextual Partner Notice Banner (Shown when viewing E190) -->
-          <div id="e190-partner-banner" class="hidden rounded-2xl bg-condor-beachSoft dark:bg-stone-800/80 border border-condor-beach/40 px-5 py-3.5 flex items-center gap-3 text-xs sm:text-sm text-condor-espresso dark:text-stone-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-condor-beach shrink-0"></span>
+          <div id="e190-partner-banner" class="hidden rounded-2xl bg-brand-orangeSoft dark:bg-slate-800/80 border border-brand-orange/30 px-5 py-3.5 flex items-center gap-3 text-xs sm:text-sm text-brand-navy dark:text-slate-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
             <span id="e190-partner-text" class="font-medium">
               Embraer E190 regional services are operated by <strong>German Airways</strong> on behalf of Condor.
             </span>
@@ -627,24 +777,24 @@
       <div class="max-w-6xl mx-auto space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div class="space-y-1.5 max-w-2xl">
-            <span class="text-xs font-display font-bold uppercase tracking-wider text-condor-beachHover dark:text-condor-beach" data-i18n="staff_kicker">
+            <span class="text-xs font-display font-extrabold uppercase tracking-wider text-brand-cyan" data-i18n="staff_kicker">
               Leadership &amp; Operations Team
             </span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-condor-espresso dark:text-white" data-i18n="staff_title">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy dark:text-white" data-i18n="staff_title">
               Meet Our Staff
             </h2>
-            <p class="text-sm sm:text-base text-condor-taupe dark:text-stone-300" data-i18n="staff_desc">
+            <p class="text-sm sm:text-base text-brand-slateText dark:text-slate-300" data-i18n="staff_desc">
               Dedicated volunteers managing schedules, fleet operations, pilot support, and EFB development.
             </p>
           </div>
 
-          <!-- Dynamic Department Filter Pills (Populated automatically if multiple departments exist) -->
-          <div id="staff-dept-filters" class="hidden flex-wrap items-center gap-1.5 rounded-full bg-white dark:bg-condor-darkCard p-1.5 shadow-warm self-start"></div>
+          <!-- Dynamic Department Filter Pills -->
+          <div id="staff-dept-filters" class="hidden flex-wrap items-center gap-1.5 rounded-full bg-white dark:bg-brand-darkCard border border-sky-100 dark:border-slate-800 p-1.5 shadow-sky self-start"></div>
         </div>
 
         <!-- Staff Cards Container -->
         <div id="staff-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="col-span-full rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+          <div class="col-span-full rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 text-center text-sm text-brand-slateText dark:text-slate-400 shadow-sky">
             Loading vAOMS staff directory...
           </div>
         </div>
@@ -656,22 +806,22 @@
       <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         
         <!-- Discord Card -->
-        <div class="rounded-[32px] bg-white dark:bg-condor-darkCard p-8 sm:p-10 shadow-warm flex flex-col justify-between space-y-6">
+        <div class="rounded-[32px] bg-white dark:bg-brand-darkCard border border-sky-100/80 dark:border-slate-800 p-8 sm:p-10 shadow-sky flex flex-col justify-between space-y-6">
           <div class="space-y-3">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display text-xs font-bold">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-skySoft dark:bg-slate-800 text-brand-blue dark:text-brand-cyan font-display text-xs font-bold">
               Pilot Crew Room
             </span>
-            <h3 class="font-display text-2xl font-extrabold text-condor-espresso dark:text-white" data-i18n="comm_discord_title">
+            <h3 class="font-display text-2xl font-extrabold text-brand-navy dark:text-white" data-i18n="comm_discord_title">
               Join the Condor Virtual Discord
             </h3>
-            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="comm_discord_desc">
+            <p class="text-sm text-brand-slateText dark:text-slate-300 leading-relaxed" data-i18n="comm_discord_desc">
               Connect with fellow virtual pilots, get support for the Flight Deck EFB and vAOMS setup, share screenshots, and join weekly group flights.
             </p>
           </div>
 
           <div>
             <a href="https://discord.gg/TPK8KuSmFV" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-condor-espresso dark:bg-white text-white dark:text-condor-espresso hover:opacity-90 font-display font-bold text-sm transition-all">
+               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-blue hover:bg-brand-navy text-white font-display font-bold text-sm transition-all shadow-sm">
               <span data-i18n="comm_discord_btn">Open Discord Invite</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -681,25 +831,25 @@
         </div>
 
         <!-- My Next Airline Vote Card -->
-        <div class="rounded-[32px] bg-condor-beachSoft/80 dark:bg-condor-darkCard p-8 sm:p-10 shadow-warm flex flex-col justify-between space-y-6">
+        <div class="rounded-[32px] bg-gradient-to-br from-brand-skySoft via-white to-brand-orangeSoft/60 dark:from-brand-darkCard dark:to-slate-900 border border-sky-100 dark:border-slate-800 p-8 sm:p-10 shadow-sky flex flex-col justify-between space-y-6">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="inline-block px-3.5 py-1 rounded-full bg-white dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display text-xs font-bold">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-brand-orangeSoft dark:bg-slate-800 text-brand-orange font-display text-xs font-bold">
                 My Next Airline
               </span>
-              <span class="text-xs font-medium text-condor-taupe dark:text-stone-400">Community Directory</span>
+              <span class="text-xs font-medium text-brand-slateText dark:text-slate-400">Community Directory</span>
             </div>
-            <h3 class="font-display text-2xl font-extrabold text-condor-espresso dark:text-white" data-i18n="comm_vote_title">
+            <h3 class="font-display text-2xl font-extrabold text-brand-navy dark:text-white" data-i18n="comm_vote_title">
               Vote for Condor Virtual
             </h3>
-            <p class="text-sm text-condor-taupe dark:text-stone-300 leading-relaxed" data-i18n="comm_vote_desc">
+            <p class="text-sm text-brand-slateText dark:text-slate-300 leading-relaxed" data-i18n="comm_vote_desc">
               Enjoying flying with vCFG? Cast your vote on My Next Airline to help more flight simulation enthusiasts discover our community.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
             <a href="https://mynextairline.com/airlines/condor-virtual" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-condor-beach hover:bg-condor-beachHover text-condor-espresso font-display font-bold text-sm transition-all shadow-sm">
+               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white font-display font-bold text-sm transition-all shadow-sm">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
@@ -707,7 +857,7 @@
             </a>
 
             <button type="button" onclick="copyVoteLink()" id="copy-vote-btn"
-                    class="inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-white dark:bg-stone-800 text-condor-espresso dark:text-stone-200 hover:opacity-85 text-xs font-display font-semibold transition-all">
+                    class="inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-white dark:bg-slate-800 border border-sky-100 dark:border-slate-700 text-brand-navy dark:text-slate-200 hover:bg-brand-skySoft/70 text-xs font-display font-bold transition-all">
               <span data-i18n="comm_copy_btn">Copy Link</span>
             </button>
           </div>
@@ -717,36 +867,45 @@
     </section>
   </main>
 
-  <!-- Clean, Warm Footer with Regulatory & Voluntary Disclosures -->
-  <footer class="mt-12 bg-white dark:bg-condor-darkCard border-t border-stone-200/70 dark:border-stone-800/80">
+  <!-- Footer with Brand Logo & Regulatory Disclosures -->
+  <footer class="mt-12 bg-white dark:bg-brand-darkCard border-t border-sky-100 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10">
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div class="space-y-2">
-          <svg class="h-8 w-auto text-condor-espresso dark:text-condor-beach" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Condor Virtual">
-            <text x="2" y="54" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="54" letter-spacing="-0.04em">condor</text>
-            <text x="118" y="82" fill="currentColor" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.02em">virtual</text>
-            <g transform="translate(226, 8)">
-              <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="4.5" />
-              <path d="M13 31H32L30 36.5H23L65 61V69L13 31Z" fill="currentColor" />
-              <path d="M40 31H69L50 49L45.5 44.5L56.5 36.5H40C37.5 36.5 36 38 36 40.5L31.5 37.5C32.5 33.2 35.8 31 40 31Z" fill="currentColor" />
+          <!-- Condor Virtual Full Brand Logo -->
+          <svg class="h-10 w-auto" viewBox="0 0 390 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Condor Virtual">
+            <g transform="translate(4, 4)">
+              <path d="M12 12C29 29 50 43 72 52L65 56C44 48 25 36 10 21L12 12Z" fill="#0076A8"/>
+              <path d="M9 26C26 40 46 51 67 57L60 62C41 56 22 46 8 34L9 26Z" fill="#0089BC"/>
+              <path d="M12 40C28 50 45 58 63 63L56 68C40 63 25 56 13 47L12 40Z" fill="#00A8D6"/>
+              <path d="M84 53C104 45 123 34 140 20C136 29 127 38 115 45C104 51 93 55 83 57L84 53Z" fill="#0076A8"/>
+              <path d="M35 74L52 69L48 80L33 81L35 74Z" fill="#0076A8"/>
+              <path d="M53 73L66 69L61 81L49 82L53 73Z" fill="#0089BC"/>
+              <path d="M29 24C44 37 61 47 78 53C96 48 114 40 132 30C127 37 119 43 109 47C115 47 121 46 126 44C118 51 107 55 95 57C87 62 79 68 71 72C66 74 60 75 55 75L42 83L39 76L26 78L31 70L18 68L36 62C27 58 20 53 15 47C26 51 37 53 48 53C38 48 29 41 22 33C31 37 40 40 50 41C41 36 34 30 29 24Z" fill="#FF7F00"/>
+              <path d="M58 46C68 49 77 51 86 50C98 46 110 40 122 33C110 42 97 49 83 54L74 61L65 56L58 46Z" fill="#00A8D6"/>
+              <path d="M77 52C84 49 92 49 98 53C95 55 91 56 88 57L91 60L84 62L86 65L78 66L80 61L74 61L77 56L73 55L77 52Z" fill="#FFFFFF"/>
+              <path d="M89 53.5L94 53L92.5 55.2L89 54.8Z" fill="#0B1E33"/>
+              <path d="M96 53.2C101 53.8 104 56.5 103.5 60.5C102 58.2 99.5 57.2 96 57.2L96 53.2Z" fill="#0076A8"/>
             </g>
+            <text x="115" y="84" fill="#00A8D6" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="56" letter-spacing="0.02em">CONDOR</text>
+            <text x="242" y="109" fill="#FF7F00" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="22" letter-spacing="0.16em">VIRTUAL</text>
           </svg>
-          <p class="text-xs text-condor-taupe dark:text-stone-400">
-            Part of <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="font-semibold text-condor-espresso dark:text-condor-beach underline decoration-condor-beach underline-offset-4 hover:opacity-80">JR Sim Solutions</a>
+          <p class="text-xs text-brand-slateText dark:text-slate-400">
+            Part of <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-blue dark:text-brand-cyan underline decoration-brand-orange underline-offset-4 hover:opacity-80">JR Sim Solutions</a>
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-xs font-display font-semibold text-condor-taupe dark:text-stone-300">
-          <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">Join vCFG</a>
-          <a href="https://discord.gg/TPK8KuSmFV" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">Discord</a>
-          <a href="https://mynextairline.com/airlines/condor-virtual" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">My Next Airline</a>
-          <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="hover:text-condor-espresso dark:hover:text-condor-beach transition-colors">JR Sim Solutions</a>
+        <div class="flex flex-wrap items-center gap-6 text-xs font-display font-bold text-brand-slateText dark:text-slate-300">
+          <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">Join vCFG</a>
+          <a href="https://discord.gg/TPK8KuSmFV" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">Discord</a>
+          <a href="https://mynextairline.com/airlines/condor-virtual" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">My Next Airline</a>
+          <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">JR Sim Solutions</a>
         </div>
       </div>
 
-      <div class="rounded-3xl bg-condor-cream dark:bg-condor-darkBg p-6 sm:p-8 space-y-3 text-xs text-condor-taupe dark:text-stone-400 leading-relaxed">
-        <p class="font-display font-bold text-condor-espresso dark:text-stone-200" data-i18n="legal_heading">
+      <div class="rounded-3xl bg-brand-ice dark:bg-brand-darkBg border border-sky-100/80 dark:border-slate-800 p-6 sm:p-8 space-y-3 text-xs text-brand-slateText dark:text-slate-400 leading-relaxed">
+        <p class="font-display font-bold text-brand-navy dark:text-slate-200" data-i18n="legal_heading">
           Non-Affiliation &amp; Non-Commercial Statement
         </p>
         <p data-i18n="legal_non_affiliation">
@@ -757,24 +916,21 @@
         </p>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-condor-taupe/80 dark:text-stone-500">
-        <span>© <span id="current-year">2025</span> Condor Virtual (vCFG) • <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="hover:underline">JR Sim Solutions</a></span>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-slateText/80 dark:text-slate-500">
+        <span>© <span id="current-year">2026</span> Condor Virtual (vCFG) • <a href="https://jrsimsolutions.nl/" target="_blank" rel="noopener noreferrer" class="hover:underline">JR Sim Solutions</a></span>
         <span class="tabular" id="utc-clock">UTC --:--</span>
       </div>
     </div>
 
     <div class="w-full h-1.5 flex" aria-hidden="true">
-      <div class="flex-1 bg-condor-island"></div>
-      <div class="flex-1 bg-condor-sunshine"></div>
-      <div class="flex-1 bg-condor-sea"></div>
-      <div class="flex-1 bg-condor-passion"></div>
-      <div class="flex-1 bg-condor-beach"></div>
+      <div class="flex-1 bg-brand-blue"></div>
+      <div class="flex-1 bg-brand-cyan"></div>
+      <div class="flex-1 bg-brand-orange"></div>
     </div>
   </footer>
 
   <!-- Application Logic & vAOMS Public API Integration -->
   <script>
-    // Your dedicated Cloudflare Worker proxy for vAOMS API (resolves 403/CORS issues)
     const VAOMS_WORKER_PROXY = 'https://vcfg-api.jrsolutionsgroup-ops.workers.dev';
     const VAOMS_API_BASE = 'https://api.vaoms.io/v1';
     const VAOMS_API_KEY = 'd1ea8756-70b9-4d34-860d-89bbd30484f0';
@@ -812,7 +968,7 @@
         efb_tab1: 'Multi-Device Suite',
         efb_tab2: 'Flight Deck App',
         efb_tab3: 'Mobile Companion',
-        efb_banner_copy: 'OFP, checklists, live weather, ACARS and your logbook, built for Condor Virtual pilots. Works directly in your browser on PC, tablet, or phone—no install file needed.',
+        efb_banner_copy: 'OFP, checklists, live weather, ACARS, reports and your logbook, built for Condor Virtual pilots. On your PC, tablet or phone.',
         efb_mobile_title: 'Use your iPad or smartphone as a dedicated cockpit EFB.',
         efb_mobile_desc: 'Keep your simulator monitor uncluttered. Open the Condor Virtual Flight Deck EFB on any tablet or phone on your network to monitor fuel burn, run checklists, read METARs, and handle Hoppie CPDLC messages touch-first.',
         live_kicker: 'Live Radar Feed',
@@ -877,7 +1033,7 @@
         efb_tab1: 'Multi-Device Suite',
         efb_tab2: 'Flight Deck App',
         efb_tab3: 'Mobile Companion',
-        efb_banner_copy: 'OFP, Checklisten, Live-Wetter, ACARS und dein Logbuch – entwickelt für Condor Virtual Piloten. Läuft direkt im Browser auf PC, Tablet oder Smartphone ohne Installation.',
+        efb_banner_copy: 'OFP, Checklisten, Live-Wetter, ACARS, Berichte und dein Logbuch – entwickelt für Condor Virtual Piloten. Auf PC, Tablet oder Smartphone.',
         efb_mobile_title: 'Nutze dein iPad oder Smartphone als eigenes Cockpit-EFB.',
         efb_mobile_desc: 'Halte deinen Simulator-Bildschirm frei. Öffne das Condor Virtual Flight Deck EFB auf einem beliebigen Tablet oder Smartphone im Netzwerk für Checklisten, Wetterdaten und Hoppie CPDLC.',
         live_kicker: 'Live-Radar-Feed',
@@ -912,7 +1068,6 @@
       }
     };
 
-    // Active Condor Fleet (Planespotters.net active fleet only — excluding On order aircraft)
     const ACTIVE_CONDOR_FLEET = [
       // Long Haul — Airbus A330-900neo (18 active)
       { registration: 'D-ANRA', type: 'Airbus A330-900neo', subtype: 'A330-900neo', category: 'LONG', seats: '310 (C30 W64 Y216)', livery: 'Island Green', location: 'EDDF' },
@@ -1000,8 +1155,8 @@
 
       const btnEn = document.getElementById('lang-en');
       const btnDe = document.getElementById('lang-de');
-      const activeClasses = ['bg-white', 'dark:bg-condor-darkCard', 'text-condor-espresso', 'dark:text-condor-beach', 'shadow-sm'];
-      const inactiveClasses = ['text-condor-taupe', 'dark:text-stone-400'];
+      const activeClasses = ['bg-white', 'dark:bg-brand-darkCard', 'text-brand-blue', 'dark:text-brand-cyan', 'shadow-sm'];
+      const inactiveClasses = ['text-brand-slateText', 'dark:text-slate-400'];
 
       if (btnEn && btnDe) {
         if (lang === 'en') {
@@ -1056,12 +1211,12 @@
         if (panel && tab) {
           if (v === view) {
             panel.classList.remove('hidden');
-            tab.classList.add('bg-condor-beach', 'text-condor-espresso');
-            tab.classList.remove('text-stone-300');
+            tab.classList.add('bg-brand-cyan', 'text-white', 'font-bold');
+            tab.classList.remove('text-slate-300', 'font-semibold');
           } else {
             panel.classList.add('hidden');
-            tab.classList.remove('bg-condor-beach', 'text-condor-espresso');
-            tab.classList.add('text-stone-300');
+            tab.classList.remove('bg-brand-cyan', 'text-white', 'font-bold');
+            tab.classList.add('text-slate-300', 'font-semibold');
           }
         }
       });
@@ -1089,12 +1244,16 @@
       if (clockEl) clockEl.textContent = `UTC ${hh}:${mm}`;
     }
 
-    // Fetch via your Cloudflare Worker first, then direct vAOMS API fallback
     async function vaomsFetch(endpoint) {
       if (VAOMS_WORKER_PROXY) {
         const workerUrl = `${VAOMS_WORKER_PROXY.replace(/\/$/, '')}${endpoint}`;
-        const res = await fetch(workerUrl, { headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(`Worker HTTP ${res.status}`);
+        const res = await fetch(workerUrl, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
         return await res.json();
       }
 
@@ -1129,7 +1288,6 @@
       if (manual && refreshIcon) refreshIcon.classList.add('animate-spin');
 
       let connected = false;
-      let lastErrorMsg = '';
 
       // 1. GET /stats
       try {
@@ -1151,8 +1309,7 @@
         if (aircraftEl) aircraftEl.textContent = aircraftVal !== undefined ? Number(aircraftVal).toLocaleString() : String(ACTIVE_CONDOR_FLEET.length);
         if (flightsEl && flightsVal !== undefined) flightsEl.textContent = Number(flightsVal).toLocaleString();
         if (hoursEl && hoursVal !== undefined) hoursEl.textContent = Math.round(Number(hoursVal)).toLocaleString();
-      } catch (err) {
-        lastErrorMsg = err.message || 'API error';
+      } catch (_) {
         const aircraftEl = document.getElementById('stat-aircraft');
         if (aircraftEl && aircraftEl.textContent === '--') {
           aircraftEl.textContent = String(ACTIVE_CONDOR_FLEET.length);
@@ -1166,13 +1323,12 @@
         connected = true;
         liveFlightsData = Array.isArray(flights) ? flights : [];
         renderLiveFlights(liveFlightsData);
-      } catch (err) {
-        if (!lastErrorMsg) lastErrorMsg = err.message || 'API error';
+      } catch (_) {
         liveFlightsData = [];
         renderLiveFlights([]);
       }
 
-      // 3. GET /fleet (Enrich real active fleet locations if available in vAOMS)
+      // 3. GET /fleet
       try {
         const rawFleet = await vaomsFetch('/fleet');
         const apiFleet = unwrapApiPayload(rawFleet);
@@ -1192,7 +1348,7 @@
         }
       } catch (_) {}
 
-      // 4. GET /staff (Staff members not marked hidden: first_name, title, department, photo)
+      // 4. GET /staff
       try {
         const rawStaff = await vaomsFetch('/staff');
         const staffList = unwrapApiPayload(rawStaff);
@@ -1206,13 +1362,13 @@
 
       if (statusDot && statusText) {
         if (connected) {
-          statusDot.classList.remove('bg-condor-sunshine', 'bg-condor-passion');
-          statusDot.classList.add('bg-condor-island');
+          statusDot.classList.remove('bg-brand-orange');
+          statusDot.classList.add('bg-brand-island');
           statusText.textContent = I18N[currentLang].stats_live_label;
         } else {
-          statusDot.classList.remove('bg-condor-island');
-          statusDot.classList.add('bg-condor-sunshine');
-          statusText.textContent = `vAOMS Live API (${lastErrorMsg})`;
+          statusDot.classList.remove('bg-brand-island');
+          statusDot.classList.add('bg-brand-orange');
+          statusText.textContent = 'vAOMS Live Feed (Standby)';
         }
       }
 
@@ -1227,7 +1383,7 @@
 
       if (!flights || flights.length === 0) {
         container.innerHTML = `
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 text-center text-sm text-brand-slateText dark:text-slate-400 shadow-sky">
             ${I18N[currentLang].no_flights}
           </div>`;
         return;
@@ -1248,25 +1404,25 @@
         const phase = f.phase || f.status || 'Enroute';
 
         return `
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard px-6 py-4 shadow-warm flex flex-wrap items-center justify-between gap-4">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 px-6 py-4 shadow-sky flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <span class="px-3.5 py-1.5 rounded-full bg-condor-beachSoft dark:bg-stone-800 font-display font-bold text-xs text-condor-espresso dark:text-condor-beach tabular">
+              <span class="px-3.5 py-1.5 rounded-full bg-brand-skySoft dark:bg-slate-800 font-display font-bold text-xs text-brand-blue dark:text-brand-cyan tabular">
                 ${callsign}
               </span>
               <div>
-                <div class="font-display font-bold text-base text-condor-espresso dark:text-white tracking-wide">
-                  ${dep} <span class="text-condor-beachHover mx-1">→</span> ${arr}
+                <div class="font-display font-bold text-base text-brand-navy dark:text-white tracking-wide">
+                  ${dep} <span class="text-brand-orange mx-1">→</span> ${arr}
                 </div>
-                <div class="text-xs text-condor-taupe dark:text-stone-400">
+                <div class="text-xs text-brand-slateText dark:text-slate-400">
                   ${pilotLabel} ${ac ? `• ${ac}` : ''} ${reg ? `(${reg})` : ''}
                 </div>
               </div>
             </div>
 
             <div class="flex items-center gap-4 tabular text-xs">
-              ${telemetry ? `<span class="text-condor-taupe dark:text-stone-400 font-medium">${telemetry}</span>` : ''}
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-condor-island/15 text-condor-island font-display font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-condor-island"></span>
+              ${telemetry ? `<span class="text-brand-slateText dark:text-slate-400 font-medium">${telemetry}</span>` : ''}
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-island/15 text-brand-island font-display font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-island"></span>
                 ${phase}
               </span>
             </div>
@@ -1283,11 +1439,11 @@
         const btn = document.getElementById(`fleet-cat-${cat}`);
         if (!btn) return;
         if (cat === category) {
-          btn.classList.add('bg-condor-beach', 'text-condor-espresso', 'font-bold');
-          btn.classList.remove('text-condor-taupe', 'dark:text-stone-300', 'font-semibold');
+          btn.classList.add('bg-brand-cyan', 'text-white', 'font-bold');
+          btn.classList.remove('text-brand-slateText', 'dark:text-slate-300', 'font-semibold');
         } else {
-          btn.classList.remove('bg-condor-beach', 'text-condor-espresso', 'font-bold');
-          btn.classList.add('text-condor-taupe', 'dark:text-stone-300', 'font-semibold');
+          btn.classList.remove('bg-brand-cyan', 'text-white', 'font-bold');
+          btn.classList.add('text-brand-slateText', 'dark:text-slate-300', 'font-semibold');
         }
       });
 
@@ -1343,13 +1499,13 @@
           : fleetData.filter((a) => a.subtype === opt.id).length;
 
         const cls = isActive
-          ? 'bg-condor-espresso dark:bg-condor-beach text-white dark:text-condor-espresso font-bold shadow-sm'
-          : 'bg-white dark:bg-condor-darkCard text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white font-semibold shadow-warm';
+          ? 'bg-brand-orange text-white font-bold shadow-sm'
+          : 'bg-white dark:bg-brand-darkCard border border-sky-100 dark:border-slate-800 text-brand-slateText dark:text-slate-300 hover:text-brand-navy dark:hover:text-white font-semibold shadow-sky';
 
         return `
           <button type="button" onclick="setSubFleetType('${opt.id}')"
                   class="px-4 py-1.5 rounded-full text-xs font-display transition-all ${cls}">
-            ${opt.label} <span class="opacity-70">(${count})</span>
+            ${opt.label} <span class="opacity-75">(${count})</span>
           </button>
         `;
       }).join('');
@@ -1382,42 +1538,42 @@
       }
 
       const stripeColorMap = {
-        'Island Green': 'bg-condor-island',
-        'Sea Blue': 'bg-condor-sea',
-        'Beach Beige': 'bg-condor-beach',
-        'Passion Red': 'bg-condor-passion',
-        'Sunshine Yellow': 'bg-condor-sunshine',
-        'Retro Hans': 'bg-condor-beachHover',
-        'German Airways': 'bg-condor-taupe'
+        'Island Green': 'bg-emerald-500',
+        'Sea Blue': 'bg-brand-blue',
+        'Beach Beige': 'bg-amber-200 border border-amber-400',
+        'Passion Red': 'bg-brand-passion',
+        'Sunshine Yellow': 'bg-amber-400',
+        'Retro Hans': 'bg-brand-cyan',
+        'German Airways': 'bg-brand-orange'
       };
 
       grid.innerHTML = filtered.map((ac) => {
-        const dotColor = stripeColorMap[ac.livery] || 'bg-condor-beach';
+        const dotColor = stripeColorMap[ac.livery] || 'bg-brand-cyan';
         const operatedBadge = ac.operatedBy
-          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-bold text-condor-espresso dark:text-condor-beach">
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orangeSoft dark:bg-slate-800 text-[11px] font-display font-bold text-brand-orange">
                ${I18N[currentLang].e190_badge}
              </div>`
           : '';
 
         return `
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm flex flex-col justify-between gap-4">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/80 dark:border-slate-800 p-6 shadow-sky flex flex-col justify-between gap-4 hover:border-brand-cyan/50 transition-colors">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <span class="font-display font-extrabold text-lg text-condor-espresso dark:text-white tracking-tight tabular">${ac.registration}</span>
-                <div class="text-xs font-medium text-condor-taupe dark:text-stone-400 mt-0.5">${ac.type}</div>
+                <span class="font-display font-extrabold text-lg text-brand-navy dark:text-white tracking-tight tabular">${ac.registration}</span>
+                <div class="text-xs font-medium text-brand-slateText dark:text-slate-400 mt-0.5">${ac.type}</div>
                 ${operatedBadge}
               </div>
-              <span class="px-3 py-1 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-bold text-condor-espresso dark:text-condor-beach tabular shrink-0">
+              <span class="px-3 py-1 rounded-full bg-brand-skySoft dark:bg-slate-800 text-[11px] font-display font-bold text-brand-blue dark:text-brand-cyan tabular shrink-0">
                 ${ac.location}
               </span>
             </div>
 
-            <div class="flex items-center justify-between pt-3 border-t border-stone-100 dark:border-stone-800/80 text-xs text-condor-taupe dark:text-stone-400">
+            <div class="flex items-center justify-between pt-3 border-t border-sky-50 dark:border-slate-800/80 text-xs text-brand-slateText dark:text-slate-400">
               <span class="inline-flex items-center gap-2 font-medium">
                 <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
                 ${ac.livery}
               </span>
-              <span class="tabular font-medium">${ac.seats} ${I18N[currentLang].seats_label}</span>
+              <span class="tabular font-semibold text-brand-navy dark:text-slate-200">${ac.seats} ${I18N[currentLang].seats_label}</span>
             </div>
           </div>
         `;
@@ -1437,7 +1593,7 @@
       if (!staffData || staffData.length === 0) {
         if (filtersEl) filtersEl.classList.add('hidden');
         grid.innerHTML = `
-          <div class="col-span-full rounded-3xl bg-white dark:bg-condor-darkCard p-8 text-center text-sm text-condor-taupe dark:text-stone-400 shadow-warm">
+          <div class="col-span-full rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/70 dark:border-slate-800 p-8 text-center text-sm text-brand-slateText dark:text-slate-400 shadow-sky">
             ${I18N[currentLang].staff_empty}
           </div>`;
         return;
@@ -1455,8 +1611,8 @@
           filtersEl.innerHTML = deptButtons.map((btn) => {
             const active = currentStaffDept === btn.id;
             const cls = active
-              ? 'bg-condor-beach text-condor-espresso font-bold'
-              : 'text-condor-taupe dark:text-stone-300 hover:text-condor-espresso dark:hover:text-white font-semibold';
+              ? 'bg-brand-cyan text-white font-bold'
+              : 'text-brand-slateText dark:text-slate-300 hover:text-brand-navy dark:hover:text-white font-semibold';
             return `
               <button type="button" onclick="setStaffDepartment('${btn.id.replace(/'/g, "\\'")}')"
                       class="px-3.5 py-1.5 rounded-full text-xs font-display transition-all ${cls}">
@@ -1480,17 +1636,17 @@
         const initial = name.charAt(0).toUpperCase();
 
         const avatarHtml = photo
-          ? `<img src="${photo}" alt="${name}" class="w-14 h-14 rounded-2xl object-cover bg-condor-beachSoft dark:bg-stone-800 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-             <div style="display:none;" class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display font-extrabold text-lg items-center justify-center shrink-0">${initial}</div>`
-          : `<div class="w-14 h-14 rounded-2xl bg-condor-beachSoft dark:bg-stone-800 text-condor-espresso dark:text-condor-beach font-display font-extrabold text-lg flex items-center justify-center shrink-0">${initial}</div>`;
+          ? `<img src="${photo}" alt="${name}" class="w-14 h-14 rounded-2xl object-cover bg-brand-skySoft dark:bg-slate-800 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             <div style="display:none;" class="w-14 h-14 rounded-2xl bg-brand-skySoft dark:bg-slate-800 text-brand-blue dark:text-brand-cyan font-display font-extrabold text-lg items-center justify-center shrink-0">${initial}</div>`
+          : `<div class="w-14 h-14 rounded-2xl bg-brand-skySoft dark:bg-slate-800 text-brand-blue dark:text-brand-cyan font-display font-extrabold text-lg flex items-center justify-center shrink-0">${initial}</div>`;
 
         return `
-          <div class="rounded-3xl bg-white dark:bg-condor-darkCard p-6 shadow-warm flex items-center gap-4">
+          <div class="rounded-3xl bg-white dark:bg-brand-darkCard border border-sky-100/80 dark:border-slate-800 p-6 shadow-sky flex items-center gap-4">
             ${avatarHtml}
             <div class="min-w-0 flex-1">
-              <div class="font-display font-bold text-base text-condor-espresso dark:text-white truncate">${name}</div>
-              ${title ? `<div class="text-xs font-medium text-condor-taupe dark:text-stone-300 truncate mt-0.5">${title}</div>` : ''}
-              ${dept ? `<span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-condor-beachSoft dark:bg-stone-800 text-[11px] font-display font-semibold text-condor-espresso dark:text-condor-beach">${dept}</span>` : ''}
+              <div class="font-display font-bold text-base text-brand-navy dark:text-white truncate">${name}</div>
+              ${title ? `<div class="text-xs font-medium text-brand-slateText dark:text-slate-300 truncate mt-0.5">${title}</div>` : ''}
+              ${dept ? `<span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-brand-orangeSoft dark:bg-slate-800 text-[11px] font-display font-bold text-brand-orange">${dept}</span>` : ''}
             </div>
           </div>
         `;
@@ -1505,9 +1661,7 @@
     renderSubTabs();
     renderFleet();
     fetchVaomsData(false);
-    // Refresh live flights every 30 seconds in line with vAOMS API limits
     setInterval(() => fetchVaomsData(false), 30000);
   </script>
 </body>
 </html>
-```
