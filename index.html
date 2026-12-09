@@ -776,6 +776,8 @@
         staff_title: "Staff & Management",
         staff_subtitle: "Voluntary team keeping Condor Virtual running smoothly • Live synced via vAOMS.",
         staff_all_depts: "All Departments",
+        discord_title: "Join our Crew Room on Discord",
+        discord_desc: "Connect with fellow pilots in English and German, join weekly group flights, and get fast assistance with vAOMS and the Flight Deck EFB.",
         discord_btn: "Open Discord Invite",
 
         vote_title: "Vote for Condor Virtual",
@@ -839,6 +841,8 @@
         staff_title: "Staff & Management",
         staff_subtitle: "Unser ehrenamtliches Team hinter Condor Virtual • Live synchronisiert über vAOMS.",
         staff_all_depts: "Alle Abteilungen",
+        discord_title: "Tritt unserem Crew Room auf Discord bei",
+        discord_desc: "Tausche dich auf Englisch und Deutsch mit anderen Piloten aus, fliege bei Gruppenflügen mit und erhalte schnelle Hilfe zu vAOMS und dem EFB.",
         discord_btn: "Discord-Einladung öffnen",
 
         vote_title: "Für Condor Virtual abstimmen",
@@ -889,11 +893,14 @@
       renderStaffFilters();
       renderStaffGrid();
     }
+
     // =========================================================================
     // vAOMS PUBLIC API INTEGRATION (HONEST LIVE DATA — ZERO FAKE FALLBACKS)
     // =========================================================================
     const VAOMS_API_BASE = "https://api.vaoms.io/v1";
     const VAOMS_API_KEY = "d1ea8756-70b9-4d34-860d-89bbd30484f0";
+    // Optional: Paste your free Cloudflare Worker URL here (e.g. "https://vcfg-api.yourname.workers.dev")
+    const VAOMS_WORKER_PROXY = "";
 
     // Active Condor Fleet Reference (Planespotters.net active fleet — strictly excluding 'On order')
     const ACTIVE_CONDOR_FLEET = [
@@ -976,6 +983,7 @@
     let activeStaffDept = 'ALL';
     let liveVaomsFleetMap = new Map();
     let apiReachable = false;
+    let lastApiError = "";
     let activeFleetCategory = 'ALL'; // 'ALL' | 'LONG' | 'SHORT'
     let activeFleetSubType = 'ALL';  // 'ALL' | 'A330-900neo' | 'A320ceo' | 'A321ceo' | 'A320neo' | 'A321neo' | 'E190'
 
@@ -989,23 +997,35 @@
         }
       };
 
-      // Attempt 1: Direct request to api.vaoms.io
+      // Attempt 1: Custom Cloudflare Worker if configured
+      if (VAOMS_WORKER_PROXY) {
+        const workerUrl = `${VAOMS_WORKER_PROXY.replace(/\/$/, "")}${endpoint}`;
+        const workerRes = await fetch(workerUrl, { headers: { "Accept": "application/json" } });
+        if (workerRes.ok) {
+          return await workerRes.json();
+        }
+        throw new Error(`Worker HTTP ${workerRes.status}`);
+      }
+
+      // Attempt 2: Direct request to api.vaoms.io
       try {
         const directRes = await fetch(targetUrl, options);
         if (directRes.ok) {
           return await directRes.json();
         }
+        lastApiError = `HTTP ${directRes.status}`;
       } catch (directErr) {
-        // Likely CORS blocked in sandboxed/external browser; try CORS proxy fallback
+        lastApiError = "CORS / Network";
       }
 
-      // Attempt 2: Transparent CORS relay fallback preserving X-VAOMS-Key header
-      const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
-      const proxyRes = await fetch(proxyUrl, options);
-      if (!proxyRes.ok) {
-        throw new Error(`HTTP ${proxyRes.status}`);
+      // Attempt 3: Header-forwarding CORS relay fallback
+      const relayUrl = `https://thingproxy.freeboard.io/fetch/${targetUrl}`;
+      const relayRes = await fetch(relayUrl, options);
+      if (!relayRes.ok) {
+        lastApiError = `HTTP ${relayRes.status}`;
+        throw new Error(lastApiError);
       }
-      return await proxyRes.json();
+      return await relayRes.json();
     }
 
     async function fetchVaomsData() {
@@ -1059,11 +1079,12 @@
 
       } catch (err) {
         apiReachable = false;
+        const errDetail = lastApiError || err?.message || "Blocked";
         if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-condor-sunshine";
         if (statusText) {
           statusText.textContent = currentLang === 'de'
-            ? "vAOMS Live-Feed nicht erreichbar (Browser-CORS)"
-            : "vAOMS Live Feed Unavailable (Browser CORS)";
+            ? `vAOMS Live-Feed nicht erreichbar (${errDetail})`
+            : `vAOMS Live Feed Unavailable (${errDetail})`;
         }
 
         // Honest dashes — never show fake statistics or fake active flights
