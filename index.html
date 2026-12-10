@@ -34,7 +34,6 @@
 
   <style>
     :root {
-      /* Official Condor Palette */
       --condor-beach: #CBB994;
       --condor-beach-dark: #AE9A72;
       --condor-beach-soft: rgba(203, 185, 148, 0.16);
@@ -50,7 +49,6 @@
       --brand-surface-dark: #141619;
       --brand-surface-elevated: #1B1F25;
 
-      /* Calm Rounded Light Theme */
       --bg-page: #FAF9F6;
       --bg-surface: #FFFFFF;
       --bg-surface-muted: #F4F2EC;
@@ -85,38 +83,38 @@
       border-bottom: 1px solid rgba(203, 185, 148, 0.24);
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.14);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 20px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 16px; }
     .brand-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
-    .brand-logo { height: 46px; width: auto; max-width: 230px; object-fit: contain; display: block; }
+    .brand-logo { height: 46px; width: auto; max-width: 220px; object-fit: contain; display: block; }
 
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { color: #E5E7EB; text-decoration: none; font-size: 0.95rem; font-weight: 700; transition: color 0.2s ease; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: #E5E7EB; text-decoration: none; font-size: 0.94rem; font-weight: 700; transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--condor-beach); }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .lang-switcher { display: inline-flex; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(203, 185, 148, 0.28); border-radius: 999px; padding: 3px; }
-    .lang-btn { background: transparent; border: none; color: #D1D5DB; font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; }
+    .lang-btn { background: transparent; border: none; color: #D1D5DB; font-family: inherit; font-size: 0.76rem; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; }
     .lang-btn.active { background-color: var(--condor-beach); color: #141619; }
 
-    .theme-toggle {
+    .icon-pill-btn {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(203, 185, 148, 0.28);
       color: #F5F5F4;
       border-radius: 999px;
       padding: 7px 13px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: border-color 0.2s ease;
     }
+    .icon-pill-btn:hover { border-color: var(--condor-beach); }
 
-    /* Rounded Condor Passion Notice Bar BELOW Header with spacing */
-    .passion-wrapper {
-      padding-top: 22px;
-    }
+    /* Rounded Condor Passion Notice Bar BELOW Header */
+    .passion-wrapper { padding-top: 22px; }
     .passion-bar {
       background-color: var(--condor-passion);
       color: #FFFFFF;
@@ -129,17 +127,8 @@
     }
     .passion-bar a { color: #FFFFFF; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Condor Color Accent Ribbon */
-    .condor-ribbon {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-    .condor-ribbon span {
-      height: 6px;
-      width: 34px;
-      border-radius: 999px;
-    }
+    .condor-ribbon { display: flex; gap: 6px; margin-bottom: 18px; }
+    .condor-ribbon span { height: 6px; width: 34px; border-radius: 999px; }
 
     /* Buttons */
     .btn {
@@ -158,13 +147,16 @@
       transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-sm { padding: 9px 18px; font-size: 0.875rem; }
+    .btn-sm { padding: 9px 17px; font-size: 0.85rem; }
+    .btn-xs { padding: 6px 12px; font-size: 0.78rem; }
     .btn-beach { background-color: var(--condor-beach); color: #141619; box-shadow: 0 6px 18px rgba(203, 185, 148, 0.35); }
     .btn-beach:hover { background-color: var(--condor-beach-dark); }
     .btn-discord { background-color: #5865F2; color: #FFFFFF; box-shadow: 0 6px 18px rgba(88, 101, 242, 0.25); }
     .btn-discord:hover { background-color: #4752C4; }
     .btn-outline { background-color: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-subtle); }
     .btn-outline:hover { border-color: var(--condor-beach); }
+    .btn-danger { background-color: var(--condor-passion-soft); color: var(--condor-passion); }
+    .btn-danger:hover { background-color: var(--condor-passion); color: #FFFFFF; }
 
     /* Hero Section */
     .hero { padding: 48px 0 44px; }
@@ -188,7 +180,6 @@
     .hero p { font-size: 1.08rem; color: var(--text-secondary); max-width: 560px; margin-bottom: 30px; }
     .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; }
 
-    /* Clean Icon-Only Hero Card */
     .hero-symbol-card {
       background: linear-gradient(145deg, var(--brand-surface-dark) 0%, var(--brand-surface-elevated) 100%);
       border-radius: 30px;
@@ -200,15 +191,9 @@
       justify-content: center;
       min-height: 290px;
     }
-    .hero-symbol-card img.symbol-img {
-      width: 100%;
-      max-width: 270px;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
+    .hero-symbol-card img.symbol-img { width: 100%; max-width: 270px; height: auto; object-fit: contain; display: block; }
 
-    /* Stats Strip (Empty when API is unavailable) */
+    /* Stats Strip */
     .stats-section { padding: 12px 0 44px; }
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .stat-card {
@@ -232,7 +217,7 @@
 
     /* Sections */
     section { padding: 52px 0; }
-    .section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
     .section-kicker { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--condor-beach-dark); margin-bottom: 4px; }
     [data-theme="dark"] .section-kicker { color: var(--condor-beach); }
     .section-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
@@ -256,9 +241,11 @@
     .status-cruise { background: var(--condor-island-soft); color: var(--condor-island); }
     .status-climb { background: var(--condor-sea-soft); color: var(--condor-sea); }
     .status-order { background: var(--condor-sunshine-soft); color: #B47109; }
+    .status-retired { background: var(--condor-passion-soft); color: var(--condor-passion); }
+    .status-inactive { background: rgba(107, 114, 128, 0.15); color: #6B7280; }
 
-    /* Fleet Filter Chips & Search */
-    .fleet-toolbar {
+    /* Filter Chips & Search */
+    .toolbar-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -266,11 +253,7 @@
       gap: 14px;
       margin-bottom: 24px;
     }
-    .filter-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-btn {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -286,48 +269,74 @@
     .chip-btn:hover { border-color: var(--condor-beach); color: var(--text-primary); }
     .chip-btn.active { background-color: var(--condor-beach); color: #141619; border-color: var(--condor-beach); }
 
-    .search-input { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px 18px; border-radius: 999px; font-family: inherit; font-size: 0.9rem; min-width: 270px; outline: none; }
-    .search-input:focus { border-color: var(--condor-beach); }
+    .search-input, .form-input, .form-select {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input { border-radius: 999px; min-width: 260px; }
+    .search-input:focus, .form-input:focus, .form-select:focus { border-color: var(--condor-beach); }
 
+    /* Fleet Grid */
     .fleet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 18px; }
     .fleet-card { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-card); transition: border-color 0.2s ease, transform 0.15s ease; cursor: pointer; }
     .fleet-card:hover { border-color: var(--condor-beach); transform: translateY(-2px); }
+    .fleet-card.is-retired, .fleet-card.is-inactive { opacity: 0.72; }
     .fleet-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .reg-badge { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.92rem; padding: 4px 12px; border-radius: 999px; background-color: var(--condor-beach-soft); border: 1px solid rgba(203, 185, 148, 0.45); }
     .livery-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
     .livery-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    .aircraft-note { font-size: 0.78rem; font-weight: 700; color: var(--condor-sea); margin-top: 4px; }
+    .aircraft-note { font-size: 0.78rem; font-weight: 700; color: var(--condor-sea); margin-top: 6px; }
 
     /* Staff Grid */
-    .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-    .staff-card { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-card); display: flex; align-items: center; gap: 16px; }
-    .staff-avatar { width: 56px; height: 56px; border-radius: 16px; background-color: var(--brand-surface-dark); padding: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(203, 185, 148, 0.35); }
+    .staff-group-block { margin-bottom: 28px; }
+    .staff-group-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dept-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .staff-card { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-card); display: flex; align-items: center; gap: 16px; }
+    .staff-avatar { width: 54px; height: 54px; border-radius: 16px; background-color: var(--brand-surface-dark); padding: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(203, 185, 148, 0.35); }
     .staff-avatar img { width: 100%; height: 100%; object-fit: contain; }
-    .staff-role { font-size: 0.8rem; font-weight: 800; color: var(--condor-beach-dark); }
+    .staff-role { font-size: 0.82rem; font-weight: 800; color: var(--condor-beach-dark); }
     [data-theme="dark"] .staff-role { color: var(--condor-beach); }
+    .staff-name { font-weight: 800; font-size: 1.04rem; }
+    .staff-name.is-vacant { color: var(--text-secondary); font-style: italic; font-weight: 600; }
+    .dept-badge { display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--bg-surface-muted); color: var(--text-secondary); }
 
     /* API Status Pill */
     .api-indicator { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); background: var(--bg-surface); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-subtle); }
     .pill-dot.offline { background-color: var(--condor-sunshine); }
 
-    /* Empty State Box */
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--text-secondary); font-size: 0.95rem; }
 
-    /* Modal for Fleet {Registration} */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(14, 16, 19, 0.65); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(14, 16, 19, 0.68); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 26px; max-width: 520px; width: 100%; padding: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .modal-close { background: var(--bg-surface-muted); border: none; color: var(--text-primary); width: 36px; height: 36px; border-radius: 999px; cursor: pointer; font-weight: 800; }
+    .modal-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 26px; max-width: 520px; width: 100%; padding: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); max-height: 90vh; overflow-y: auto; }
+    .modal-box.modal-wide { max-width: 920px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+    .modal-close { background: var(--bg-surface-muted); border: none; color: var(--text-primary); width: 36px; height: 36px; border-radius: 999px; cursor: pointer; font-weight: 800; flex-shrink: 0; }
     .detail-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
     .detail-item { background: var(--bg-surface-muted); padding: 12px 16px; border-radius: 16px; }
     .detail-item span { display: block; font-size: 0.75rem; color: var(--text-secondary); }
     .detail-item strong { font-size: 0.95rem; }
+
+    /* Admin Panel Styling */
+    .admin-tabs { display: flex; gap: 10px; margin-bottom: 22px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px; flex-wrap: wrap; }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background: var(--bg-surface-muted); padding: 18px; border-radius: 20px; margin-bottom: 20px; }
+    .admin-list-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 10px; background: var(--bg-surface); }
+    .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     /* Footer */
     footer { background-color: var(--brand-surface-dark); color: #F5F5F4; border-top: 1px solid rgba(203, 185, 148, 0.25); padding: 56px 0 44px; margin-top: 40px; }
@@ -380,9 +389,14 @@
           <button type="button" class="lang-btn" data-lang="de">DE</button>
         </div>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+        <button class="icon-pill-btn" id="themeToggle" type="button" aria-label="Toggle theme">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">Dark</span>
+        </button>
+
+        <button class="icon-pill-btn" id="openAdminBtn" type="button" aria-label="Open Admin Panel">
+          <span>⚙️</span>
+          <span>Admin</span>
         </button>
 
         <a href="https://vaoms.io/vcfg/register" target="_blank" rel="noopener noreferrer" class="btn btn-beach btn-sm" data-i18n="btn_join">
@@ -441,28 +455,28 @@
       </div>
     </section>
 
-    <!-- Live Statistics (Only populated when VAOMS API responds) -->
+    <!-- Live Statistics -->
     <section class="stats-section" aria-label="Airline Statistics">
       <div class="container">
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-label" data-i18n="stat_pilots_label">Active Pilots</div>
             <div class="stat-value" id="statPilots">—</div>
-            <div class="stat-sub" id="statPilotsSub" data-i18n="stat_api_wait">Awaiting VAOMS API</div>
+            <div class="stat-sub" id="statPilotsSub" data-i18n="stat_api_wait">Unavailable (CORS / API offline)</div>
           </div>
           <div class="stat-card">
             <div class="stat-label" data-i18n="stat_flights_label">Completed Flights</div>
             <div class="stat-value" id="statFlights">—</div>
-            <div class="stat-sub" id="statFlightsSub" data-i18n="stat_api_wait">Awaiting VAOMS API</div>
+            <div class="stat-sub" id="statFlightsSub" data-i18n="stat_api_wait">Unavailable (CORS / API offline)</div>
           </div>
           <div class="stat-card">
             <div class="stat-label" data-i18n="stat_hours_label">Hours Flown</div>
             <div class="stat-value" id="statHours">—</div>
-            <div class="stat-sub" id="statHoursSub" data-i18n="stat_api_wait">Awaiting VAOMS API</div>
+            <div class="stat-sub" id="statHoursSub" data-i18n="stat_api_wait">Unavailable (CORS / API offline)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label" data-i18n="stat_fleet_label">Fleet Size</div>
-            <div class="stat-value" id="statFleet">66</div>
+            <div class="stat-label" data-i18n="stat_fleet_label">Active Fleet</div>
+            <div class="stat-value" id="statFleet">59</div>
             <div class="stat-sub" id="statFleetSub" data-i18n="stat_fleet_sub">A320 / A321 / A330neo / E190</div>
           </div>
         </div>
@@ -500,7 +514,7 @@
       </div>
     </section>
 
-    <!-- Live Flights (Only displays live API data; shows empty state on CORS/error) -->
+    <!-- Live Flights -->
     <section id="live-flights">
       <div class="container">
         <div class="section-header">
@@ -536,7 +550,7 @@
       </div>
     </section>
 
-    <!-- Fleet & Fleet {Registration} Lookup -->
+    <!-- Fleet & Aircraft Type Filter -->
     <section id="fleet">
       <div class="container">
         <div class="section-header">
@@ -546,17 +560,8 @@
           </div>
         </div>
 
-        <div class="fleet-toolbar">
-          <div class="filter-chips" id="fleetChips">
-            <button type="button" class="chip-btn active" data-type="ALL">All (66)</button>
-            <button type="button" class="chip-btn" data-type="A320ceo">A320ceo</button>
-            <button type="button" class="chip-btn" data-type="A320neo">A320neo</button>
-            <button type="button" class="chip-btn" data-type="A321ceo">A321ceo</button>
-            <button type="button" class="chip-btn" data-type="A321neo">A321neo</button>
-            <button type="button" class="chip-btn" data-type="A330neo">A330neo</button>
-            <button type="button" class="chip-btn" data-type="E190">E190 (German Airways)</button>
-          </div>
-
+        <div class="toolbar-row">
+          <div class="filter-chips" id="fleetTypeChips"></div>
           <input
             type="text"
             id="fleetSearch"
@@ -570,13 +575,23 @@
       </div>
     </section>
 
-    <!-- Staff Team (Only displays live API data; shows empty state on CORS/error) -->
+    <!-- Staff Team with Department Selector & Full Overview -->
     <section id="staff">
       <div class="container">
         <div class="section-header">
           <div>
             <div class="section-kicker" data-i18n="staff_kicker">Management &amp; Operations</div>
             <h2 class="section-title">Condor Virtual Staff</h2>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="filter-chips" id="deptFilterChips">
+            <button type="button" class="chip-btn active" data-dept="ALL" data-i18n="dept_all">All Departments (Full Overview)</button>
+            <button type="button" class="chip-btn" data-dept="Executive Management">Executive Management</button>
+            <button type="button" class="chip-btn" data-dept="Operations Department">Operations Department</button>
+            <button type="button" class="chip-btn" data-dept="Marketing Department">Marketing Department</button>
+            <button type="button" class="chip-btn" data-dept="Technical Department">Technical Department</button>
           </div>
         </div>
 
@@ -597,6 +612,86 @@
       </div>
       <p id="modalRegSub" style="color:var(--text-secondary); font-size:0.95rem;"></p>
       <div class="detail-list" id="modalRegDetails"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div>
+          <div class="section-kicker" style="margin-bottom:2px;">Condor Virtual Control Center</div>
+          <h3 id="adminModalTitle" style="font-size:1.5rem;">Admin Panel — Fleet &amp; Staff</h3>
+        </div>
+        <button class="modal-close" id="closeAdminModal" type="button" aria-label="Close Admin">✕</button>
+      </div>
+
+      <!-- Login Gate -->
+      <div id="adminLoginView" style="padding: 16px 0;">
+        <p style="color:var(--text-secondary); margin-bottom:14px;">Enter the staff admin passcode to manage fleet aircraft, retirements, and staff members.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="password" id="adminPassInput" class="form-input" placeholder="Admin passcode (default: vcfg2026)" style="min-width:260px;" />
+          <button type="button" id="adminLoginSubmit" class="btn btn-beach btn-sm">Unlock Admin Panel</button>
+        </div>
+        <p id="adminLoginError" style="color:var(--condor-passion); font-size:0.85rem; margin-top:8px; display:none;">Incorrect passcode.</p>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminContentView" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" class="chip-btn active" data-admin-tab="fleet">✈️ Manage Fleet</button>
+          <button type="button" class="chip-btn" data-admin-tab="staff">👥 Manage Staff</button>
+          <button type="button" class="btn btn-outline btn-xs" id="exportConfigBtn" style="margin-left:auto;">⬇️ Export JSON</button>
+          <button type="button" class="btn btn-danger btn-xs" id="resetDefaultsBtn">↺ Reset Defaults</button>
+        </div>
+
+        <!-- Tab 1: Fleet Management -->
+        <div id="adminTabFleet">
+          <form id="addAircraftForm" class="admin-form-grid">
+            <input type="text" id="newReg" class="form-input" placeholder="Registration (e.g. D-ANRU)" required />
+            <select id="newType" class="form-select" required>
+              <option value="Airbus A320ceo|A320">Airbus A320ceo (A320)</option>
+              <option value="Airbus A320neo|A20N">Airbus A320neo (A20N)</option>
+              <option value="Airbus A321ceo|A321">Airbus A321ceo (A321)</option>
+              <option value="Airbus A321neo|A21N">Airbus A321neo (A21N)</option>
+              <option value="Airbus A330neo|A339">Airbus A330neo (A339)</option>
+              <option value="Embraer E190|E190">Embraer E190 (E190)</option>
+            </select>
+            <input type="text" id="newLivery" class="form-input" placeholder="Livery (e.g. Green Island)" required />
+            <input type="text" id="newName" class="form-input" placeholder="Note / Name (optional)" />
+            <select id="newStatus" class="form-select">
+              <option value="Active">Active</option>
+              <option value="On Order">On Order</option>
+              <option value="Inactive">Inactive / Maintenance</option>
+              <option value="Retired">Retired</option>
+            </select>
+            <button type="submit" class="btn btn-beach btn-sm">+ Add Aircraft</button>
+          </form>
+
+          <div style="margin-bottom:12px;">
+            <input type="text" id="adminFleetSearch" class="form-input" placeholder="Filter aircraft in admin list..." style="width:100%;" />
+          </div>
+          <div id="adminFleetList"></div>
+        </div>
+
+        <!-- Tab 2: Staff Management -->
+        <div id="adminTabStaff" style="display:none;">
+          <form id="addStaffForm" class="admin-form-grid">
+            <input type="text" id="newStaffRole" class="form-input" placeholder="Role (e.g. Events Manager)" required />
+            <input type="text" id="newStaffName" class="form-input" placeholder="Name (or Vacant)" required />
+            <select id="newStaffDept" class="form-select" required>
+              <option value="Executive Management">Executive Management</option>
+              <option value="Operations Department">Operations Department</option>
+              <option value="Marketing Department">Marketing Department</option>
+              <option value="Technical Department">Technical Department</option>
+            </select>
+            <input type="text" id="newStaffCallsign" class="form-input" placeholder="Callsign (optional, e.g. CFG005)" />
+            <button type="submit" class="btn btn-beach btn-sm">+ Add Staff</button>
+          </form>
+
+          <div id="adminStaffList"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -645,9 +740,9 @@
   </footer>
 
   <script>
-    /**
-     * Translations (Default: English)
-     */
+    /* Admin Passcode (Change this before pushing to public GitHub if desired) */
+    const ADMIN_PASSCODE = "vcfg2026";
+
     const TRANSLATIONS = {
       en: {
         nav_efb: "Flight Deck EFB",
@@ -661,7 +756,7 @@
         stat_pilots_label: "Active Pilots",
         stat_flights_label: "Completed Flights",
         stat_hours_label: "Hours Flown",
-        stat_fleet_label: "Fleet Size",
+        stat_fleet_label: "Active Fleet",
         stat_fleet_sub: "A320 / A321 / A330neo / E190",
         stat_api_live: "Live via VAOMS API",
         stat_api_wait: "Unavailable (CORS / API offline)",
@@ -683,7 +778,7 @@
         fleet_placeholder: "Search registration (e.g. D-ANLE) or livery...",
         fleet_empty: "No aircraft found matching your filter.",
         staff_kicker: "Management & Operations",
-        staff_unavailable: "Staff roster cannot be displayed right now (VAOMS API blocked by CORS or offline).",
+        dept_all: "All Departments (Full Overview)",
         modal_loading: "Fetching aircraft details from VAOMS Fleet API...",
         modal_reg: "Registration",
         modal_icao: "ICAO Type",
@@ -710,7 +805,7 @@
         stat_pilots_label: "Actieve Piloten",
         stat_flights_label: "Voltooide Vluchten",
         stat_hours_label: "Gevlogen Uren",
-        stat_fleet_label: "Vlootomvang",
+        stat_fleet_label: "Actieve Vloot",
         stat_fleet_sub: "A320 / A321 / A330neo / E190",
         stat_api_live: "Live via VAOMS API",
         stat_api_wait: "Niet beschikbaar (CORS / API offline)",
@@ -732,7 +827,7 @@
         fleet_placeholder: "Zoek op registratie (bijv. D-ANLE) of livery...",
         fleet_empty: "Geen toestellen gevonden voor deze selectie.",
         staff_kicker: "Management & Operations",
-        staff_unavailable: "Staff-overzicht wordt niet getoond omdat de VAOMS API door CORS geblokkeerd of offline is.",
+        dept_all: "Alle Departments (Groot Overzicht)",
         modal_loading: "Gegevens ophalen van VAOMS Fleet API...",
         modal_reg: "Registratie",
         modal_icao: "ICAO Type",
@@ -759,7 +854,7 @@
         stat_pilots_label: "Aktive Piloten",
         stat_flights_label: "Abgeschlossene Flüge",
         stat_hours_label: "Flugstunden",
-        stat_fleet_label: "Flottengröße",
+        stat_fleet_label: "Aktive Flotte",
         stat_fleet_sub: "A320 / A321 / A330neo / E190",
         stat_api_live: "Live über VAOMS API",
         stat_api_wait: "Nicht verfügbar (CORS / API offline)",
@@ -781,7 +876,7 @@
         fleet_placeholder: "Nach Registrierung (z. B. D-ANLE) oder Lackierung suchen...",
         fleet_empty: "Keine Flugzeuge für diese Auswahl gefunden.",
         staff_kicker: "Management & Operations",
-        staff_unavailable: "Das Team wird derzeit nicht angezeigt (VAOMS API durch CORS blockiert oder offline).",
+        dept_all: "Alle Abteilungen (Gesamtübersicht)",
         modal_loading: "Flugzeugdaten werden von der VAOMS Fleet API abgerufen...",
         modal_reg: "Registrierung",
         modal_icao: "ICAO-Typ",
@@ -798,13 +893,7 @@
       }
     };
 
-    /* Default language: English */
-    let currentLang = localStorage.getItem('vcfg_lang') || 'en';
-    let isApiLive = false;
-    let activeTypeFilter = 'ALL';
-
-    /* Complete 66-aircraft fleet from Condor Virtual Fleet Management.xlsx (will be overridden if VAOMS /fleet API succeeds) */
-    const EXCEL_FLEET = [
+    const DEFAULT_FLEET = [
       {registration:"D-AICG",type:"Airbus A320ceo",icao:"A320",livery:"Standard / TBA",name:"",status:"Active",color:"#CBB994"},
       {registration:"D-AICH",type:"Airbus A320ceo",icao:"A320",livery:"Retro",name:"Hans",status:"Active",color:"#D97706"},
       {registration:"D-AICI",type:"Airbus A320ceo",icao:"A320",livery:"Blue Sea",name:"",status:"Active",color:"#006CB7"},
@@ -873,8 +962,65 @@
       {registration:"D-ABKE",type:"Embraer E190",icao:"E190",livery:"Red Passion Tail",name:"Leased from German Airways",status:"Active",color:"#D62115"}
     ];
 
-    let currentFleetList = [...EXCEL_FLEET];
-    let fleetFromApi = false;
+    const DEFAULT_STAFF = [
+      { id: "st-1", role: "Chief Executive Officer", name: "Jeroen R.", department: "Executive Management", callsign: "CFG001" },
+      { id: "st-2", role: "Chief Operations Officer", name: "Sheldon H.", department: "Executive Management", callsign: "CFG002" },
+      { id: "st-3", role: "Chief Marketing Officer", name: "Vacant", department: "Executive Management", callsign: "CFG003" },
+      { id: "st-4", role: "Chief Technical Officer", name: "Jeroen R.", department: "Executive Management", callsign: "CFG004" },
+      { id: "st-5", role: "Chief Pilot", name: "Vacant", department: "Operations Department", callsign: "" },
+      { id: "st-6", role: "Area & Fleet Manager", name: "Vacant", department: "Operations Department", callsign: "" },
+      { id: "st-7", role: "Maintenance Manager", name: "Vacant", department: "Operations Department", callsign: "" },
+      { id: "st-8", role: "Marketing Manager", name: "Vacant", department: "Marketing Department", callsign: "" },
+      { id: "st-9", role: "Technical Manager", name: "Vacant", department: "Technical Department", callsign: "" }
+    ];
+
+    const DEPT_COLORS = {
+      "Executive Management": "#CBB994",
+      "Operations Department": "#006CB7",
+      "Marketing Department": "#F49E17",
+      "Technical Department": "#009B4D"
+    };
+
+    function detectLiveryColor(livery) {
+      const l = (livery || '').toLowerCase();
+      if (l.includes('island') || l.includes('green')) return '#009B4D';
+      if (l.includes('sunshine') || l.includes('yellow')) return '#F49E17';
+      if (l.includes('sea') || l.includes('blue')) return '#006CB7';
+      if (l.includes('passion') || l.includes('red')) return '#D62115';
+      if (l.includes('pink')) return '#E85D9E';
+      if (l.includes('black')) return '#1F2937';
+      if (l.includes('retro')) return '#D97706';
+      return '#CBB994';
+    }
+
+    function loadStoredFleet() {
+      try {
+        const saved = localStorage.getItem('vcfg_admin_fleet');
+        return saved ? JSON.parse(saved) : [...DEFAULT_FLEET];
+      } catch (_) { return [...DEFAULT_FLEET]; }
+    }
+
+    function saveStoredFleet(list) {
+      localStorage.setItem('vcfg_admin_fleet', JSON.stringify(list));
+    }
+
+    function loadStoredStaff() {
+      try {
+        const saved = localStorage.getItem('vcfg_admin_staff');
+        return saved ? JSON.parse(saved) : [...DEFAULT_STAFF];
+      } catch (_) { return [...DEFAULT_STAFF]; }
+    }
+
+    function saveStoredStaff(list) {
+      localStorage.setItem('vcfg_admin_staff', JSON.stringify(list));
+    }
+
+    let currentLang = localStorage.getItem('vcfg_lang') || 'en';
+    let isApiLive = false;
+    let activeTypeFilter = 'ALL';
+    let activeDeptFilter = 'ALL';
+    let currentFleetList = loadStoredFleet();
+    let currentStaffList = loadStoredStaff();
 
     function applyLanguage(lang) {
       currentLang = TRANSLATIONS[lang] ? lang : 'en';
@@ -907,10 +1053,7 @@
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         applyLanguage(btn.getAttribute('data-lang'));
-        if (!isApiLive) {
-          renderLiveFlightsUnavailable();
-          renderStaffUnavailable();
-        }
+        if (!isApiLive) renderLiveFlightsUnavailable();
       });
     });
 
@@ -925,13 +1068,150 @@
       themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
       themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
     }
-
     setTheme(localStorage.getItem('vcfg_theme') || 'light');
     themeToggle.addEventListener('click', () => {
       setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    /* VAOMS Public API Integration (No fake fallback numbers when blocked by CORS) */
+    /* Fleet Type Chips & Rendering */
+    function renderFleetTypeChips() {
+      const container = document.getElementById('fleetTypeChips');
+      const types = [
+        { key: 'ALL', label: `All (${currentFleetList.length})` },
+        { key: 'Airbus A320ceo', label: `A320ceo (${currentFleetList.filter(a => a.type === 'Airbus A320ceo').length})` },
+        { key: 'Airbus A320neo', label: `A320neo (${currentFleetList.filter(a => a.type === 'Airbus A320neo').length})` },
+        { key: 'Airbus A321ceo', label: `A321ceo (${currentFleetList.filter(a => a.type === 'Airbus A321ceo').length})` },
+        { key: 'Airbus A321neo', label: `A321neo (${currentFleetList.filter(a => a.type === 'Airbus A321neo').length})` },
+        { key: 'Airbus A330neo', label: `A330neo (${currentFleetList.filter(a => a.type === 'Airbus A330neo').length})` },
+        { key: 'Embraer E190', label: `E190 (${currentFleetList.filter(a => a.type === 'Embraer E190').length})` }
+      ];
+
+      container.innerHTML = types.map(tp => `
+        <button type="button" class="chip-btn ${activeTypeFilter === tp.key ? 'active' : ''}" data-type="${tp.key}">${tp.label}</button>
+      `).join('');
+
+      container.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTypeFilter = btn.getAttribute('data-type');
+          renderFleetTypeChips();
+          filterAndRenderFleet();
+        });
+      });
+
+      const activeCount = currentFleetList.filter(a => (a.status || 'Active').toLowerCase() === 'active').length;
+      document.getElementById('statFleet').textContent = activeCount;
+    }
+
+    function getStatusBadgeClass(status) {
+      const s = (status || 'Active').toLowerCase();
+      if (s === 'on order') return 'status-order';
+      if (s === 'retired') return 'status-retired';
+      if (s === 'inactive') return 'status-inactive';
+      return 'status-cruise';
+    }
+
+    function filterAndRenderFleet() {
+      const grid = document.getElementById('fleetGrid');
+      const t = TRANSLATIONS[currentLang];
+      const q = (document.getElementById('fleetSearch').value || '').trim().toLowerCase();
+
+      const filtered = currentFleetList.filter(ac => {
+        const matchesType = activeTypeFilter === 'ALL' || ac.type === activeTypeFilter;
+        const matchesQuery = !q ||
+          (ac.registration || '').toLowerCase().includes(q) ||
+          (ac.type || '').toLowerCase().includes(q) ||
+          (ac.livery || '').toLowerCase().includes(q) ||
+          (ac.name || '').toLowerCase().includes(q);
+        return matchesType && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">${t.fleet_empty}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ac => {
+        const statusLow = (ac.status || 'Active').toLowerCase();
+        return `
+          <div class="fleet-card is-${statusLow.replace(/\s+/g, '-')}" onclick="openRegistrationModal('${ac.registration}')">
+            <div class="fleet-card-top">
+              <span class="reg-badge">${ac.registration}</span>
+              <span class="status-pill ${getStatusBadgeClass(ac.status)}">${ac.status || 'Active'}</span>
+            </div>
+            <h3 style="font-size:1.06rem; font-weight:800; margin-bottom:4px;">${ac.type} <span class="mono" style="font-weight:500; color:var(--text-secondary);">(${ac.icao})</span></h3>
+            <div class="livery-pill">
+              <span class="livery-dot" style="background-color:${ac.color || detectLiveryColor(ac.livery)};"></span>
+              <span>${ac.livery || 'Condor Beach'}</span>
+            </div>
+            ${ac.name ? `<div class="aircraft-note">★ ${ac.name}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('fleetSearch').addEventListener('input', filterAndRenderFleet);
+
+    /* Staff Rendering (Full Overview grouped by Department OR Single Department) */
+    function renderStaffSection() {
+      const container = document.getElementById('staffContainer');
+      const departments = [
+        "Executive Management",
+        "Operations Department",
+        "Marketing Department",
+        "Technical Department"
+      ];
+
+      const renderCards = (members) => `<div class="staff-grid">` + members.map(m => {
+        const isVacant = (m.name || '').trim().toLowerCase() === 'vacant';
+        return `
+          <div class="staff-card">
+            <div class="staff-avatar">
+              <img src="assets/avatar-1024.png" alt="Condor Virtual Avatar" onerror="this.onerror=null; this.src=FALLBACK_SYMBOL_SVG;" />
+            </div>
+            <div>
+              <div class="staff-role">${m.role}</div>
+              <div class="staff-name ${isVacant ? 'is-vacant' : ''}">${m.name}</div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                <span class="dept-badge">${m.department}</span>
+                ${m.callsign ? `<span class="mono" style="font-size:0.74rem; color:var(--text-secondary);">${m.callsign}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+
+      if (activeDeptFilter !== 'ALL') {
+        const filtered = currentStaffList.filter(m => m.department === activeDeptFilter);
+        container.innerHTML = renderCards(filtered);
+        return;
+      }
+
+      // Full overview grouped by department
+      container.innerHTML = departments.map(dept => {
+        const members = currentStaffList.filter(m => m.department === dept);
+        if (members.length === 0) return '';
+        return `
+          <div class="staff-group-block">
+            <div class="staff-group-title">
+              <span class="dept-dot" style="background:${DEPT_COLORS[dept] || '#CBB994'};"></span>
+              <span>${dept}</span>
+            </div>
+            ${renderCards(members)}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#deptFilterChips .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#deptFilterChips .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeDeptFilter = btn.getAttribute('data-dept');
+        renderStaffSection();
+      });
+    });
+
+    /* Registration Modal */
     const VAOMS_BASE = 'https://vaoms.io/api/v1/public/vcfg';
 
     async function fetchJson(url) {
@@ -940,6 +1220,236 @@
       return res.json();
     }
 
+    async function openRegistrationModal(registration) {
+      const t = TRANSLATIONS[currentLang];
+      const modal = document.getElementById('regModal');
+      const title = document.getElementById('modalRegTitle');
+      const sub = document.getElementById('modalRegSub');
+      const details = document.getElementById('modalRegDetails');
+
+      title.textContent = registration;
+      sub.textContent = t.modal_loading;
+      details.innerHTML = '';
+      modal.classList.add('open');
+
+      let aircraft = currentFleetList.find(item => item.registration.toUpperCase() === registration.toUpperCase());
+      let sourceLabel = 'Condor Virtual Fleet Registry';
+
+      try {
+        const apiRes = await fetchJson(`${VAOMS_BASE}/fleet/${encodeURIComponent(registration)}`);
+        const data = apiRes.data || apiRes;
+        if (data && data.registration) {
+          aircraft = { ...aircraft, ...data, type: data.aircraft_type || data.type || aircraft?.type };
+          sourceLabel = 'VAOMS Fleet {Registration} API';
+        }
+      } catch (_) {}
+
+      if (!aircraft) return;
+      sub.textContent = `${aircraft.type} • ${aircraft.livery || 'Condor Beach'}`;
+      details.innerHTML = `
+        <div class="detail-item"><span>${t.modal_reg}</span><strong class="mono">${aircraft.registration}</strong></div>
+        <div class="detail-item"><span>${t.modal_icao}</span><strong class="mono">${aircraft.icao || '—'}</strong></div>
+        <div class="detail-item"><span>${t.modal_livery}</span><strong>${aircraft.livery || '—'}</strong></div>
+        <div class="detail-item"><span>${t.modal_status}</span><strong>${aircraft.status || 'Active'}</strong></div>
+        <div class="detail-item"><span>${t.modal_note}</span><strong>${aircraft.name || 'Condor Virtual'}</strong></div>
+        <div class="detail-item"><span>${t.modal_source}</span><strong>${sourceLabel}</strong></div>
+      `;
+    }
+
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('regModal').classList.remove('open'));
+    document.getElementById('regModal').addEventListener('click', (e) => {
+      if (e.target.id === 'regModal') document.getElementById('regModal').classList.remove('open');
+    });
+
+    /* Admin Panel Logic */
+    let adminUnlocked = sessionStorage.getItem('vcfg_admin_unlocked') === 'true';
+
+    function openAdminPanel() {
+      document.getElementById('adminModal').classList.add('open');
+      if (adminUnlocked) {
+        document.getElementById('adminLoginView').style.display = 'none';
+        document.getElementById('adminContentView').style.display = 'block';
+        renderAdminFleetList();
+        renderAdminStaffList();
+      }
+    }
+
+    document.getElementById('openAdminBtn').addEventListener('click', openAdminPanel);
+    document.getElementById('closeAdminModal').addEventListener('click', () => document.getElementById('adminModal').classList.remove('open'));
+    document.getElementById('adminModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminModal') document.getElementById('adminModal').classList.remove('open');
+    });
+
+    document.getElementById('adminLoginSubmit').addEventListener('click', () => {
+      const val = document.getElementById('adminPassInput').value;
+      if (val === ADMIN_PASSCODE) {
+        adminUnlocked = true;
+        sessionStorage.setItem('vcfg_admin_unlocked', 'true');
+        document.getElementById('adminLoginError').style.display = 'none';
+        openAdminPanel();
+      } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+      }
+    });
+
+    document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-admin-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.getAttribute('data-admin-tab');
+        document.getElementById('adminTabFleet').style.display = tab === 'fleet' ? 'block' : 'none';
+        document.getElementById('adminTabStaff').style.display = tab === 'staff' ? 'block' : 'none';
+      });
+    });
+
+    function renderAdminFleetList() {
+      const q = (document.getElementById('adminFleetSearch').value || '').trim().toLowerCase();
+      const container = document.getElementById('adminFleetList');
+      const filtered = currentFleetList.filter(a =>
+        !q || a.registration.toLowerCase().includes(q) || a.type.toLowerCase().includes(q) || (a.livery || '').toLowerCase().includes(q)
+      );
+
+      container.innerHTML = filtered.map(ac => `
+        <div class="admin-list-item">
+          <div>
+            <strong class="mono">${ac.registration}</strong> — <strong>${ac.type}</strong>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">${ac.livery} ${ac.name ? '• ' + ac.name : ''}</div>
+          </div>
+          <div class="admin-actions">
+            <select class="form-select" style="padding:6px 10px; font-size:0.8rem;" onchange="updateAircraftStatus('${ac.registration}', this.value)">
+              <option value="Active" ${ac.status === 'Active' ? 'selected' : ''}>Active</option>
+              <option value="On Order" ${ac.status === 'On Order' ? 'selected' : ''}>On Order</option>
+              <option value="Inactive" ${ac.status === 'Inactive' ? 'selected' : ''}>Inactive</option>
+              <option value="Retired" ${ac.status === 'Retired' ? 'selected' : ''}>Retired</option>
+            </select>
+            <button type="button" class="btn btn-danger btn-xs" onclick="deleteAircraft('${ac.registration}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('adminFleetSearch').addEventListener('input', renderAdminFleetList);
+
+    document.getElementById('addAircraftForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const reg = document.getElementById('newReg').value.trim().toUpperCase();
+      const [type, icao] = document.getElementById('newType').value.split('|');
+      const livery = document.getElementById('newLivery').value.trim();
+      const name = document.getElementById('newName').value.trim();
+      const status = document.getElementById('newStatus').value;
+
+      if (!reg) return;
+      currentFleetList.unshift({
+        registration: reg,
+        type,
+        icao,
+        livery,
+        name,
+        status,
+        color: detectLiveryColor(livery)
+      });
+
+      saveStoredFleet(currentFleetList);
+      renderFleetTypeChips();
+      filterAndRenderFleet();
+      renderAdminFleetList();
+      e.target.reset();
+    });
+
+    function updateAircraftStatus(reg, newStatus) {
+      const item = currentFleetList.find(a => a.registration === reg);
+      if (item) {
+        item.status = newStatus;
+        saveStoredFleet(currentFleetList);
+        renderFleetTypeChips();
+        filterAndRenderFleet();
+      }
+    }
+
+    function deleteAircraft(reg) {
+      currentFleetList = currentFleetList.filter(a => a.registration !== reg);
+      saveStoredFleet(currentFleetList);
+      renderFleetTypeChips();
+      filterAndRenderFleet();
+      renderAdminFleetList();
+    }
+
+    function renderAdminStaffList() {
+      const container = document.getElementById('adminStaffList');
+      container.innerHTML = currentStaffList.map(m => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${m.role}</strong> <span class="dept-badge">${m.department}</span>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">Current: <strong>${m.name}</strong> ${m.callsign ? '(' + m.callsign + ')' : ''}</div>
+          </div>
+          <div class="admin-actions">
+            <input type="text" class="form-input" style="padding:6px 10px; font-size:0.82rem; width:160px;" value="${m.name}" onchange="updateStaffName('${m.id}', this.value)" title="Edit member name" />
+            <button type="button" class="btn btn-danger btn-xs" onclick="deleteStaff('${m.id}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('addStaffForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = document.getElementById('newStaffRole').value.trim();
+      const name = document.getElementById('newStaffName').value.trim() || 'Vacant';
+      const department = document.getElementById('newStaffDept').value;
+      const callsign = document.getElementById('newStaffCallsign').value.trim().toUpperCase();
+
+      currentStaffList.push({
+        id: 'st-' + Date.now(),
+        role,
+        name,
+        department,
+        callsign
+      });
+
+      saveStoredStaff(currentStaffList);
+      renderStaffSection();
+      renderAdminStaffList();
+      e.target.reset();
+    });
+
+    function updateStaffName(id, newName) {
+      const member = currentStaffList.find(m => m.id === id);
+      if (member) {
+        member.name = newName.trim() || 'Vacant';
+        saveStoredStaff(currentStaffList);
+        renderStaffSection();
+      }
+    }
+
+    function deleteStaff(id) {
+      currentStaffList = currentStaffList.filter(m => m.id !== id);
+      saveStoredStaff(currentStaffList);
+      renderStaffSection();
+      renderAdminStaffList();
+    }
+
+    document.getElementById('exportConfigBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ fleet: currentFleetList, staff: currentStaffList }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'condor-virtual-config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      localStorage.removeItem('vcfg_admin_fleet');
+      localStorage.removeItem('vcfg_admin_staff');
+      currentFleetList = [...DEFAULT_FLEET];
+      currentStaffList = [...DEFAULT_STAFF];
+      renderFleetTypeChips();
+      filterAndRenderFleet();
+      renderStaffSection();
+      renderAdminFleetList();
+      renderAdminStaffList();
+    });
+
+    /* VAOMS Public API Fetch */
     function renderStatsUnavailable() {
       const t = TRANSLATIONS[currentLang];
       document.getElementById('statPilots').textContent = '—';
@@ -981,139 +1491,10 @@
       }).join('');
     }
 
-    function renderStaffUnavailable() {
-      const t = TRANSLATIONS[currentLang];
-      document.getElementById('staffContainer').innerHTML = `
-        <div class="card empty-state">${t.staff_unavailable}</div>
-      `;
-    }
-
-    function renderStaff(staffList) {
-      const container = document.getElementById('staffContainer');
-      if (!staffList || staffList.length === 0) {
-        renderStaffUnavailable();
-        return;
-      }
-      container.innerHTML = `<div class="staff-grid">` + staffList.map(member => `
-        <div class="staff-card">
-          <div class="staff-avatar">
-            <img
-              src="assets/avatar-1024.png"
-              alt="Condor Virtual Avatar"
-              onerror="this.onerror=null; this.src=FALLBACK_SYMBOL_SVG;"
-            />
-          </div>
-          <div>
-            <div class="staff-role">${member.role || member.title || 'Staff'}</div>
-            <div style="font-weight:800; font-size:1.02rem;">${member.name}</div>
-            <div class="mono" style="font-size:0.78rem; color:var(--text-secondary);">${member.callsign || 'vCFG'}</div>
-          </div>
-        </div>
-      `).join('') + `</div>`;
-    }
-
-    function filterAndRenderFleet() {
-      const grid = document.getElementById('fleetGrid');
-      const t = TRANSLATIONS[currentLang];
-      const q = (document.getElementById('fleetSearch').value || '').trim().toLowerCase();
-
-      const filtered = currentFleetList.filter(ac => {
-        const matchesType = activeTypeFilter === 'ALL' || (ac.type || '').toLowerCase().includes(activeTypeFilter.toLowerCase());
-        const matchesQuery = !q ||
-          (ac.registration || '').toLowerCase().includes(q) ||
-          (ac.type || '').toLowerCase().includes(q) ||
-          (ac.livery || '').toLowerCase().includes(q) ||
-          (ac.name || '').toLowerCase().includes(q);
-        return matchesType && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">${t.fleet_empty}</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(ac => {
-        const isOrder = (ac.status || '').toLowerCase() === 'on order';
-        return `
-          <div class="fleet-card" onclick="openRegistrationModal('${ac.registration}')">
-            <div class="fleet-card-top">
-              <span class="reg-badge">${ac.registration}</span>
-              <span class="status-pill ${isOrder ? 'status-order' : 'status-cruise'}">${ac.status || 'Active'}</span>
-            </div>
-            <h3 style="font-size:1.06rem; font-weight:800; margin-bottom:4px;">${ac.type} <span class="mono" style="font-weight:500; color:var(--text-secondary);">(${ac.icao})</span></h3>
-            <div class="livery-pill">
-              <span class="livery-dot" style="background-color:${ac.color || '#CBB994'};"></span>
-              <span>${ac.livery || 'Condor Beach'}</span>
-            </div>
-            ${ac.name ? `<div class="aircraft-note">★ ${ac.name}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    document.querySelectorAll('#fleetChips .chip-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#fleetChips .chip-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeTypeFilter = btn.getAttribute('data-type');
-        filterAndRenderFleet();
-      });
-    });
-
-    document.getElementById('fleetSearch').addEventListener('input', filterAndRenderFleet);
-
-    async function openRegistrationModal(registration) {
-      const t = TRANSLATIONS[currentLang];
-      const modal = document.getElementById('regModal');
-      const title = document.getElementById('modalRegTitle');
-      const sub = document.getElementById('modalRegSub');
-      const details = document.getElementById('modalRegDetails');
-
-      title.textContent = registration;
-      sub.textContent = t.modal_loading;
-      details.innerHTML = '';
-      modal.classList.add('open');
-
-      let aircraft = currentFleetList.find(item => item.registration.toUpperCase() === registration.toUpperCase());
-      let sourceLabel = fleetFromApi ? 'VAOMS Live API' : 'Condor Virtual Fleet Registry';
-
-      try {
-        const apiRes = await fetchJson(`${VAOMS_BASE}/fleet/${encodeURIComponent(registration)}`);
-        const data = apiRes.data || apiRes;
-        if (data && data.registration) {
-          aircraft = {
-            ...aircraft,
-            ...data,
-            type: data.aircraft_type || data.type || aircraft?.type,
-            livery: data.livery || aircraft?.livery,
-            status: data.status || aircraft?.status || 'Active'
-          };
-          sourceLabel = 'VAOMS Fleet {Registration} API';
-        }
-      } catch (_) {}
-
-      if (!aircraft) return;
-      sub.textContent = `${aircraft.type} • ${aircraft.livery || 'Condor Beach'}`;
-      details.innerHTML = `
-        <div class="detail-item"><span>${t.modal_reg}</span><strong class="mono">${aircraft.registration}</strong></div>
-        <div class="detail-item"><span>${t.modal_icao}</span><strong class="mono">${aircraft.icao || '—'}</strong></div>
-        <div class="detail-item"><span>${t.modal_livery}</span><strong>${aircraft.livery || '—'}</strong></div>
-        <div class="detail-item"><span>${t.modal_status}</span><strong>${aircraft.status || 'Active'}</strong></div>
-        <div class="detail-item"><span>${t.modal_note}</span><strong>${aircraft.name || 'Condor Virtual'}</strong></div>
-        <div class="detail-item"><span>${t.modal_source}</span><strong>${sourceLabel}</strong></div>
-      `;
-    }
-
-    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('regModal').classList.remove('open'));
-    document.getElementById('regModal').addEventListener('click', (e) => {
-      if (e.target.id === 'regModal') document.getElementById('regModal').classList.remove('open');
-    });
-
     async function initVaomsData() {
       isApiLive = false;
       const t = TRANSLATIONS[currentLang];
 
-      // 1. Airline Stats
       try {
         const info = await fetchJson(VAOMS_BASE);
         const d = info.data || info;
@@ -1128,7 +1509,6 @@
         renderStatsUnavailable();
       }
 
-      // 2. Live Flights
       try {
         const flightsRes = await fetchJson(`${VAOMS_BASE}/flights/live`);
         const flights = flightsRes.data || flightsRes;
@@ -1142,7 +1522,6 @@
         renderLiveFlightsUnavailable();
       }
 
-      // 3. Fleet (Uses live API if available, otherwise your 66-aircraft fleet)
       try {
         const fleetRes = await fetchJson(`${VAOMS_BASE}/fleet`);
         const fleet = fleetRes.data || fleetRes;
@@ -1154,29 +1533,15 @@
             livery: item.livery || 'Condor Beach',
             name: item.name || '',
             status: item.status || 'Active',
-            color: '#CBB994'
+            color: detectLiveryColor(item.livery)
           }));
-          document.getElementById('statFleet').textContent = currentFleetList.length;
-          fleetFromApi = true;
           isApiLive = true;
         }
       } catch (_) {}
+
+      renderFleetTypeChips();
       filterAndRenderFleet();
-
-      // 4. Staff
-      try {
-        const staffRes = await fetchJson(`${VAOMS_BASE}/staff`);
-        const staff = staffRes.data || staffRes;
-        if (Array.isArray(staff) && staff.length > 0) {
-          renderStaff(staff);
-          isApiLive = true;
-        } else {
-          renderStaffUnavailable();
-        }
-      } catch (_) {
-        renderStaffUnavailable();
-      }
-
+      renderStaffSection();
       applyLanguage(currentLang);
     }
 
